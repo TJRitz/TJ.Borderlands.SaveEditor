@@ -184,7 +184,11 @@ public static class LayoutLint
             foreach (var attrName in new[] { "Content", "Text", "Header" })
             {
                 var v = (string)el.Attribute(attrName);
+                // Icon glyphs (the message box "i") are symbols,
+                // not UI voice text.
+                string xname = (string)el.Attribute(X + "Name") ?? "";
                 if (v != null && v.Length > 0 && char.IsLower(v[0]) &&
+                    xname.Contains("Icon") == false && xname.Contains("Glyph") == false &&
                     (el.Name.LocalName == "Button" || el.Name.LocalName == "TjDropDownButton" ||
                      el.Name.LocalName == "CheckBox" || el.Name.LocalName == "TextBlock" ||
                      el.Name.LocalName == "Label" || el.Name.LocalName == "MenuItem"))
@@ -208,6 +212,51 @@ public static class LayoutLint
                     if (val.Contains("TjControlBackground") == false)
                         problems.Add(fileName + ": local Button style Background is " + val + " — the one face is TjControlBackground");
                 }
+            }
+        }
+
+        // Rule T: the ToolBar key-style trap (deep-test 762). WPF
+        // gives a Button/ComboBox that is a direct ToolBar child the
+        // style registered under ToolBar.ButtonStyleKey /
+        // ToolBar.ComboBoxStyleKey, never an implicit style from
+        // ToolBar.Resources — so spacing/sizing put in an implicit
+        // style there silently does nothing and the buttons touch
+        // edge-to-edge (the 756 "fix" that never landed on screen).
+        // Flag implicit Button/ComboBox styles inside ToolBar.Resources;
+        // the spacing itself lives on the theme key style (Rule T in
+        // LintTheme) or on the elements.
+        foreach (var resources in all.Where(e => e.Name.LocalName == "ToolBar.Resources"))
+        {
+            foreach (var style in resources.Elements(P + "Style"))
+            {
+                if (style.Attribute(X + "Key") != null) continue;
+                var tt = (string)style.Attribute("TargetType") ?? "";
+                if (tt == "Button" || tt == "{x:Type Button}" ||
+                    tt == "ComboBox" || tt == "{x:Type ComboBox}")
+                    problems.Add(fileName + ": implicit " + tt + " style inside ToolBar.Resources never applies to direct ToolBar children (WPF uses the ToolBar key styles) — put spacing on ToolBar.ButtonStyleKey in the theme or on the elements");
+            }
+        }
+
+        // Rule U: TjMessage.Attach Click wiring must sit on an element
+        // that actually has a Click event (deep-test 762: the Profile
+        // "Unlock All Heads, Skins & Vehicle Skins" Attach sat on the
+        // inner TextBlock, wired nothing, and the button was dead).
+        // Shorthand Attach (no [Event ...]) means Click too; Shortcut
+        // attaches are exempt (they wire keys, not Click).
+        foreach (var el in all)
+        {
+            foreach (var attr in el.Attributes())
+            {
+                if (attr.Name.LocalName != "TjMessage.Attach") continue;
+                string v = attr.Value;
+                bool click = v.Contains("[Event Click]") ||
+                    (v.Contains("[Event ") == false && v.Contains("[Shortcut ") == false);
+                if (click == false) continue;
+                string host = el.Name.LocalName;
+                if (host != "Button" && host != "MenuItem" &&
+                    host != "CheckBox" && host != "RadioButton" &&
+                    host != "ToggleButton")
+                    problems.Add(fileName + ": TjMessage.Attach Click on <" + host + "> wires nothing (no Click event on that element) — move it onto the Button");
             }
         }
 
@@ -255,6 +304,23 @@ public static class LayoutLint
         // outside click, and data grids wear the theme.
         if (dd != null && dd.Contains("StaysOpen=\"False\"") == false)
             problems.Add(fileName + ": TjDropDownButton PART_Popup does not close on outside click (StaysOpen=\"False\" missing)");
+        // Rule T (theme half, deep-test 762): toolbar buttons are
+        // spaced by the ToolBar.ButtonStyleKey style's right margin —
+        // the only style WPF applies to direct ToolBar Button
+        // children. Without it Open Save through Save Profile (and
+        // Fast Travel's Check All / Uncheck All) touch edge-to-edge.
+        int keyIdx = xaml.IndexOf("ToolBar.ButtonStyleKey", StringComparison.Ordinal);
+        if (keyIdx < 0)
+            problems.Add(fileName + ": no ToolBar.ButtonStyleKey style — toolbar buttons fall back to the system template");
+        else
+        {
+            int keyEnd = xaml.IndexOf("</Style>", keyIdx, StringComparison.Ordinal);
+            string keyBlock = keyEnd > keyIdx ? xaml.Substring(keyIdx, keyEnd - keyIdx) : "";
+            var margin = Regex.Match(keyBlock,
+                "Property=\"Margin\"\\s*\\n?\\s*Value=\"0,0,([0-9]+),0\"");
+            if (margin.Success == false || int.Parse(margin.Groups[1].Value) < 4)
+                problems.Add(fileName + ": ToolBar.ButtonStyleKey has no right-margin spacing (Margin=\"0,0,6,0\") — toolbar buttons will touch edge-to-edge");
+        }
         var dg = ExtractStyleBlock(xaml, "DataGrid");
         if (dg == null)
             problems.Add(fileName + ": no DataGrid style — grids show stock white (the BL1 grid bug)");

@@ -454,13 +454,18 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        // 0.85 star against the details column's 1 star
+        // (deep-test 762): at 0.55 the list left item names
+        // about 90px, so "Grenade Mods (2)" clipped and
+        // "Inflammable The Bee" broke mid-word in the
+        // Backpack + Bank view.
         public GridLength ListColumnWidth
         {
             get
             {
                 return this._UseOverlayDetails == true
                     ? new GridLength(1, GridUnitType.Star)
-                    : new GridLength(0.55, GridUnitType.Star);
+                    : new GridLength(0.85, GridUnitType.Star);
             }
         }
 

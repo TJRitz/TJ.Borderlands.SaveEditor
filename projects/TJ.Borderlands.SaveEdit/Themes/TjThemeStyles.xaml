@@ -630,6 +630,26 @@
                 Value="Center" />
         <Setter Property="Height"
                 Value="32" />
+        <!-- Spacing lives HERE, on the ToolBar key style, not in a
+             ToolBar.Resources implicit Button style: WPF gives a
+             Button that is a direct ToolBar child this key style and
+             never looks at the implicit one, so the Dec 19 2026
+             spacing put in ShellView's ToolBar.Resources changed
+             nothing and Open Save through Save Profile still touched
+             edge-to-edge (deep-test 762, verified in the 761 shots).
+             The right margin separates every toolbar button — the
+             top bar and Fast Travel's Check All / Uncheck All alike —
+             and MinWidth/Padding/FontSize are the uniform toolbar
+             button size the implicit style meant to set. LayoutLint
+             Rule T guards this margin so it cannot silently regress. -->
+        <Setter Property="Margin"
+                Value="0,0,6,0" />
+        <Setter Property="MinWidth"
+                Value="100" />
+        <Setter Property="Padding"
+                Value="6,3" />
+        <Setter Property="FontSize"
+                Value="12" />
     </Style>
     <Style x:Key="{x:Static ToolBar.SeparatorStyleKey}"
            TargetType="{x:Type Separator}">

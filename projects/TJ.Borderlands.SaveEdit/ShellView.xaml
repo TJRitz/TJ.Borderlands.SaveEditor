@@ -96,25 +96,22 @@
                      Spacing (Terry, Dec 19 2026): every toolbar
                      control carries a right margin so the buttons
                      read as separate rounded buttons instead of one
-                     overlapping strip sharing edges. -->
-                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                    <Setter Property="Height" Value="32" />
-                    <Setter Property="MinWidth" Value="100" />
-                    <Setter Property="Padding" Value="6,3" />
-                    <Setter Property="Margin" Value="0,0,6,0" />
-                    <Setter Property="FontSize" Value="12" />
-                    <Setter Property="VerticalAlignment" Value="Center" />
-                </Style>
+                     overlapping strip sharing edges. The plain
+                     Buttons and the pickers get that spacing from
+                     the theme's ToolBar.ButtonStyleKey /
+                     ToolBar.ComboBoxStyleKey styles plus the
+                     pickers' own margins — an implicit Button or
+                     ComboBox style in here never applies to direct
+                     ToolBar children (WPF uses the ToolBar key
+                     styles instead), which is why the first spacing
+                     fix changed nothing on screen (deep-test 762).
+                     Only the TjDropDownButton keeps a local style:
+                     it is a ContentControl, so its implicit style
+                     does apply. LayoutLint Rule T flags the trap. -->
                 <Style TargetType="{x:Type local:TjDropDownButton}" BasedOn="{StaticResource {x:Type local:TjDropDownButton}}">
                     <Setter Property="Height" Value="32" />
                     <Setter Property="MinWidth" Value="122" />
                     <Setter Property="Padding" Value="6,3" />
-                    <Setter Property="Margin" Value="0,0,6,0" />
-                    <Setter Property="FontSize" Value="12" />
-                    <Setter Property="VerticalAlignment" Value="Center" />
-                </Style>
-                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
-                    <Setter Property="Height" Value="32" />
                     <Setter Property="Margin" Value="0,0,6,0" />
                     <Setter Property="FontSize" Value="12" />
                     <Setter Property="VerticalAlignment" Value="Center" />

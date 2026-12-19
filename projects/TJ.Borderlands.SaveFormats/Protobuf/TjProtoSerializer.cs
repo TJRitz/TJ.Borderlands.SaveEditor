@@ -19,7 +19,16 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
     // - Optional fields write only when non-default, unless a
     //   ShouldSerialize<Property> method says otherwise.
     // - IsPacked numeric lists write one length-delimited field.
-    // - DataFormat.FixedSize writes fixed32.
+    // - DataFormat.FixedSize writes fixed32 (fixed64 for
+    //   long/ulong fields).
+    // - long/ulong write varint int64/uint64 (negatives sign-extend
+    //   to 10 bytes, like int), double writes fixed64, float
+    //   fixed32. These were missing from IsScalar until deep-test
+    //   762: a long field was treated as a nested message and
+    //   silently wrote empty (-9876543210 round-tripped to 0). No
+    //   current model declares them, but the serializer must never
+    //   silently corrupt a field type it does not know — unknown
+    //   primitive/value types now throw instead of writing empty.
     // - Fields write in field-number order.
     // - Unknown fields on read are skipped, exactly as before (the
     //   models never preserved extensions).
@@ -280,6 +289,17 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
                 return;
             }
 
+            if (type.IsPrimitive == true || type == typeof(decimal) ||
+                type == typeof(DateTime) || type == typeof(Guid))
+            {
+                // Never silently write an unknown scalar as an empty
+                // nested message (the long/ulong/double corruption).
+                throw new InvalidOperationException(
+                    "TjProtoSerializer does not know how to write " +
+                    type.FullName + " — add it to IsScalar with its " +
+                    "wire format instead of corrupting the save");
+            }
+
             // Nested message.
             using (var nested = new MemoryStream())
             {
@@ -298,6 +318,13 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
         private static int WireTypeOf(
             Type type, TjProtoMemberAttribute attribute)
         {
+            if (type == typeof(double) ||
+                (attribute.DataFormat == TjDataFormat.FixedSize &&
+                 (type == typeof(long) || type == typeof(ulong))))
+            {
+                return 1;
+            }
+
             if (type == typeof(float) ||
                 attribute.DataFormat == TjDataFormat.FixedSize)
             {
@@ -323,8 +350,34 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
                 return;
             }
 
+            if (type == typeof(double))
+            {
+                var bytes = BitConverter.GetBytes((double)value);
+                if (BitConverter.IsLittleEndian == false)
+                {
+                    Array.Reverse(bytes);
+                }
+
+                output.Write(bytes, 0, 8);
+                return;
+            }
+
             if (attribute.DataFormat == TjDataFormat.FixedSize)
             {
+                if (type == typeof(long) || type == typeof(ulong))
+                {
+                    var fixed64 = type == typeof(long)
+                        ? (ulong)(long)value
+                        : (ulong)value;
+                    for (var i = 0; i < 8; i++)
+                    {
+                        output.WriteByte((byte)(fixed64 & 0xFF));
+                        fixed64 >>= 8;
+                    }
+
+                    return;
+                }
+
                 var fixedValue = Convert.ToUInt32(value);
                 output.WriteByte((byte)(fixedValue & 0xFF));
                 output.WriteByte((byte)((fixedValue >> 8) & 0xFF));
@@ -342,7 +395,13 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
             {
                 varint = (ulong)(long)Convert.ToInt64(value);
             }
-            else if (type == typeof(int) || type == typeof(byte))
+            else if (type == typeof(long))
+            {
+                // Negative int64 sign-extends to a 10-byte varint.
+                varint = (ulong)Convert.ToInt64(value);
+            }
+            else if (type == typeof(int) || type == typeof(short) ||
+                     type == typeof(sbyte))
             {
                 // Negative ints sign-extend to 10-byte varints.
                 varint = (ulong)(long)Convert.ToInt32(value);
@@ -535,6 +594,35 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
                 return BitConverter.ToSingle(bytes, 0);
             }
 
+            if (type == typeof(double) || wireType == 1)
+            {
+                if (position + 8 > end)
+                {
+                    throw new InvalidDataException("Truncated fixed64");
+                }
+
+                var bytes = new byte[8];
+                Array.Copy(data, position, bytes, 0, 8);
+                position += 8;
+                if (type == typeof(double))
+                {
+                    if (BitConverter.IsLittleEndian == false)
+                    {
+                        Array.Reverse(bytes);
+                    }
+
+                    return BitConverter.ToDouble(bytes, 0);
+                }
+
+                ulong fixed64 = 0;
+                for (var i = 7; i >= 0; i--)
+                {
+                    fixed64 = (fixed64 << 8) | bytes[i];
+                }
+
+                return ConvertScalar(fixed64, type);
+            }
+
             if (attribute.DataFormat == TjDataFormat.FixedSize ||
                 wireType == 5)
             {
@@ -581,6 +669,31 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
             if (type == typeof(uint))
             {
                 return (uint)value;
+            }
+
+            if (type == typeof(long))
+            {
+                return (long)value;
+            }
+
+            if (type == typeof(ulong))
+            {
+                return value;
+            }
+
+            if (type == typeof(short))
+            {
+                return (short)value;
+            }
+
+            if (type == typeof(ushort))
+            {
+                return (ushort)value;
+            }
+
+            if (type == typeof(sbyte))
+            {
+                return (sbyte)value;
             }
 
             return Convert.ChangeType(value, type);
@@ -647,8 +760,11 @@ namespace TJ.Borderlands.SaveFormats.Protobuf
         private static bool IsScalar(Type type)
         {
             return type == typeof(int) || type == typeof(uint) ||
-                   type == typeof(byte) || type == typeof(bool) ||
-                   type == typeof(float) || type.IsEnum == true;
+                   type == typeof(long) || type == typeof(ulong) ||
+                   type == typeof(short) || type == typeof(ushort) ||
+                   type == typeof(byte) || type == typeof(sbyte) ||
+                   type == typeof(bool) || type == typeof(float) ||
+                   type == typeof(double) || type.IsEnum == true;
         }
     }
 }

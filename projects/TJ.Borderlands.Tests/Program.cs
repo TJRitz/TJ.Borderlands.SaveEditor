@@ -2884,10 +2884,17 @@ private static void RunTpsStatTests()
                   File.Exists(saveEditRoot + "/Helpers/TjDoubleUpDown.cs") &&
                   File.Exists(saveEditRoot + "/Helpers/TjColorPicker.cs") &&
                   File.Exists(saveEditRoot + "/Helpers/TjWatermarkTextBox.cs") &&
-                  File.Exists(saveEditRoot + "/Helpers/TjPropertyGrid.cs") &&
-                  File.Exists(saveEditRoot + "/TjPropertyGrid.xaml") &&
+                  // Deep-test 762: the TJ property grid was dead
+                  // code (zero instantiations since the Raw tab
+                  // retired) and is deleted; its dictionary's live
+                  // parts — the shared converter keys and the
+                  // implicit Expander style — moved into App.xaml.
+                  File.Exists(saveEditRoot + "/Helpers/TjPropertyGrid.cs") == false &&
+                  File.Exists(saveEditRoot + "/TjPropertyGrid.xaml") == false &&
+                  appXamlSrc.Contains("x:Key=\"BooleanToVisibilityConverter\"") &&
+                  appXamlSrc.Contains("ExpanderHeaderToggleButton") &&
                   File.Exists(saveEditRoot + "/AccessiblePropertyGrid.xaml") == false,
-                "xceed gone: TJ dropdown/decimal/colour/watermark/property-grid controls, no toolkit package");
+                "xceed gone: TJ dropdown/decimal/colour/watermark controls, dead property grid deleted, no toolkit package");
         }
 
         private static void RunBl1PatchTests()
@@ -5990,6 +5997,7 @@ private static void RunTpsStatTests()
             // Rule N runs on every view in the app (one UI voice).
             foreach (var viewPath in Directory.GetFiles(saveEditTabs, "*.xaml")
                          .Concat(Directory.GetFiles(shellRoot + "/Items", "*.xaml"))
+                         .Concat(Directory.GetFiles(shellRoot + "/Helpers", "*.xaml"))
                          .Concat(new[] { shellRoot + "/ShellView.xaml" }))
             {
                 string viewSrc = File.ReadAllText(viewPath);
@@ -6035,9 +6043,14 @@ private static void RunTpsStatTests()
                 "</StackPanel></DataTemplate></ListView.ItemTemplate></ListView>" +
                 "<Button Content=\"lowercase button\"/>" +
                 "<Button.Style><Style TargetType=\"{x:Type Button}\"><Setter Property=\"Template\"><Setter.Value><ControlTemplate><Border/></ControlTemplate></Setter.Value></Setter></Style></Button.Style>" +
+                // Deep-test 762: implicit Button style in
+                // ToolBar.Resources (never applies) + Click Attach
+                // on a TextBlock (wires nothing).
+                "<ToolBar><ToolBar.Resources><Style TargetType=\"Button\"><Setter Property=\"Margin\" Value=\"0,0,6,0\"/></Style></ToolBar.Resources>" +
+                "<Button><TextBlock Text=\"Unlock\" local:TjMessage.Attach=\"[Event Click] = [Action DoUnlock]\"/></Button></ToolBar>" +
                 "</UserControl>";
             var badProblems = LayoutLint.Lint(badXaml, "synthetic");
-            Check(badProblems.Count >= 8, "layout lint flags the Dec 4-5 screenshot bugs (" + badProblems.Count + " flagged)");
+            Check(badProblems.Count >= 10, "layout lint flags the Dec 4-5 screenshot bugs plus the toolbar-spacing and dead-button traps (" + badProblems.Count + " flagged)");
             Check(sectionSrc.Contains("BarNewWeapon") &&
                   sectionSrc.Contains("BarNewItem") &&
                   sectionSrc.Contains("SyncConfigPanel") &&

@@ -635,6 +635,20 @@ internal static partial class Program
         Check(corruptThrew == true,
             "[engine] cutover: bad SHA-1 still throws the editor corruption exception");
 
+        // Deep-test 762: TJ Tools verify-saves decompressed the
+        // body as one LZO stream and false-failed every multi-block
+        // save (>256 KiB uncompressed). It unwraps through the TJ
+        // container (block table included) now; the synthetic
+        // multi-block payload above proves the unwrap half, this
+        // keeps the tool wired to it.
+        string toolsSrc = File.ReadAllText(Path.Combine(
+            RepoPaths.Root, "projects", "TJ.Borderlands.Tools", "Program.cs"));
+        int verifyStart = toolsSrc.IndexOf("private static int VerifySaves", StringComparison.Ordinal);
+        string verifyBody = verifyStart >= 0 ? toolsSrc.Substring(verifyStart) : "";
+        Check(verifyBody.Contains("WillowTwoContainer.Unwrap") &&
+              verifyBody.Contains("Lzo1x.Decompress") == false,
+            "[engine] TJ Tools verify-saves unwraps through the container (multi-block saves verify)");
+
         Check(
             SaveDetector.Detect(new byte[] { 1, 2, 3, 4, 5 }) == SaveKind.Unknown &&
             SaveDetector.Detect(new byte[0]) == SaveKind.Unknown,
@@ -775,6 +789,40 @@ internal static partial class Program
             unknownBack.Skill == "GD_Skills.Test",
             "[engine] TjProto: unknown fields skip on read");
 
+        // Deep-test 762: long/ulong/double were missing from
+        // IsScalar, so an int64 field was treated as a nested
+        // message and silently wrote empty (-9876543210 came back
+        // as 0). Round-trip the extremes, packed lists, and
+        // FixedSize fixed64 so that can never regress silently.
+        var scalars = new TjProtoScalarProbe
+        {
+            Signed64 = -9876543210L,
+            Unsigned64 = ulong.MaxValue,
+            Signed64Min = long.MinValue,
+            Real64 = -1234.5678,
+            Fixed64 = -42L,
+            Packed64 = new List<long> { long.MinValue, -1L, 0L, long.MaxValue },
+            PackedReal = new List<double> { 0.0, -0.5, double.MaxValue },
+        };
+        byte[] scalarBytes;
+        using (var memory = new MemoryStream())
+        {
+            TjProtoSerializer.Serialize(memory, scalars);
+            scalarBytes = memory.ToArray();
+        }
+
+        var scalarsBack = TjProtoSerializer.Deserialize<TjProtoScalarProbe>(
+            new MemoryStream(scalarBytes));
+        Check(
+            scalarsBack.Signed64 == -9876543210L &&
+            scalarsBack.Unsigned64 == ulong.MaxValue &&
+            scalarsBack.Signed64Min == long.MinValue &&
+            scalarsBack.Real64 == -1234.5678 &&
+            scalarsBack.Fixed64 == -42L &&
+            scalarsBack.Packed64.SequenceEqual(scalars.Packed64) &&
+            scalarsBack.PackedReal.SequenceEqual(scalars.PackedReal),
+            "[engine] TjProto: long/ulong/double extremes, packed lists and fixed64 round-trip (no silent empty write)");
+
         // FileFormats shell gate: TJ stream value IO byte order.
         byte[] ioBytes;
         using (var memory = new MemoryStream())
@@ -799,4 +847,32 @@ internal static partial class Program
             "[engine] TJ stream IO: endian values, string and swap round-trip");
 
     }
+}
+
+// Probe model for the TjProto scalar round-trip check above
+// (deep-test 762). No shipped model declares long/ulong/double
+// fields today; this keeps the serializer honest if one ever does.
+[TjProtoContract]
+public class TjProtoScalarProbe
+{
+    [TjProtoMember(1, IsRequired = true)]
+    public long Signed64 { get; set; }
+
+    [TjProtoMember(2, IsRequired = true)]
+    public ulong Unsigned64 { get; set; }
+
+    [TjProtoMember(3, IsRequired = true)]
+    public long Signed64Min { get; set; }
+
+    [TjProtoMember(4, IsRequired = true)]
+    public double Real64 { get; set; }
+
+    [TjProtoMember(5, IsRequired = true, DataFormat = TjDataFormat.FixedSize)]
+    public long Fixed64 { get; set; }
+
+    [TjProtoMember(6, IsPacked = true)]
+    public List<long> Packed64 { get; set; }
+
+    [TjProtoMember(7, IsPacked = true)]
+    public List<double> PackedReal { get; set; }
 }

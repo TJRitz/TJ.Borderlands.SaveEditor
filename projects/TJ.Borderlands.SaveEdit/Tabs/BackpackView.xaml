@@ -207,7 +207,8 @@
                                             <Expander IsExpanded="True">
                                                 <Expander.Header>
                                                     <TextBlock FontSize="15"
-                                                               FontWeight="Bold">
+                                                               FontWeight="Bold"
+                                                               TextWrapping="Wrap">
                                                         <Run Text="{Binding Path=Name, Mode=OneWay}" />
                                                         <Run Text=" (" />
                                                         <Run Text="{Binding Path=ItemCount, Mode=OneWay}" />
@@ -242,7 +243,8 @@
                                             <Expander IsExpanded="True">
                                                 <Expander.Header>
                                                     <TextBlock FontSize="13"
-                                                               FontWeight="Bold">
+                                                               FontWeight="Bold"
+                                                               TextWrapping="Wrap">
                                                         <Run Text="{Binding Path=Name, Mode=OneWay}" />
                                                         <Run Text=" (" />
                                                         <Run Text="{Binding Path=ItemCount, Mode=OneWay}" />

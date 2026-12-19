@@ -164,11 +164,16 @@
                 <TextBlock Margin="3"
                            TextWrapping="Wrap"
                            Text="{Binding Path=CustomizationsStatusText}" />
+                <!-- Attach on the Button itself: it used to sit on the
+                     inner TextBlock, which has no Click event, so the
+                     action wired nothing and the button was dead
+                     (deep-test 762). LayoutLint Rule U guards this. -->
                 <Button Margin="3"
                         HorizontalAlignment="Left"
                         IsEnabled="{Binding Path=CanUnlockCustomizations}"
+                        local:TjMessage.Attach="[Event Click] = [Action DoUnlockAllCustomizations]"
                         ToolTip="Unlock every head, character skin and vehicle skin for this game in the open profile — Fight for Sanctuary items included. Applies when you save the profile.">
-                    <TextBlock Text="Unlock All Heads, Skins &amp; Vehicle Skins"  local:TjMessage.Attach="[Event Click] = [Action DoUnlockAllCustomizations]"/>
+                    <TextBlock Text="Unlock All Heads, Skins &amp; Vehicle Skins" />
                     
                 </Button>
                 <TextBlock Margin="3"

@@ -208,18 +208,30 @@ namespace TJ.Borderlands.Tools
                 try
                 {
                     var bytes = File.ReadAllBytes(path);
-                    var readHash = bytes.Take(20).ToArray();
-                    byte[] computedHash;
-                    using (var sha1 = System.Security.Cryptography.SHA1.Create())
-                        computedHash = sha1.ComputeHash(bytes, 20, bytes.Length - 20);
-                    if (readHash.SequenceEqual(computedHash) == false)
-                    { Console.WriteLine("{0}: failed (SHA1 mismatch)", name); failures++; continue; }
-                    using (var data = new MemoryStream(bytes, 20, bytes.Length - 20))
+                    // Unwrap through TJ's container, which verifies
+                    // the SHA-1 and reads the block table. The old
+                    // hand-rolled path decompressed the body as one
+                    // LZO stream, so every save over 256 KiB
+                    // uncompressed (multi-block) false-failed with
+                    // "LZO match offset out of range" (deep-test 762).
+                    // LZO is the PC/Xbox scheme; zlib covers the
+                    // PlayStation-family saves.
+                    byte[] uncompressedBytes;
+                    try
                     {
-                        var uncompressedSize = data.ReadValueU32(Endian.Big);
-                        var compressedBytes = data.ReadBytes((int)(data.Length - 4));
-                        var uncompressedBytes = Lzo1x.Decompress(compressedBytes, 0,
-                            compressedBytes.Length, (int)uncompressedSize);
+                        uncompressedBytes = WillowTwoContainer.Unwrap(
+                            bytes, WillowTwoCompression.Lzo, false);
+                    }
+                    catch (SaveCorruptionException)
+                    {
+                        throw;
+                    }
+                    catch (Exception)
+                    {
+                        uncompressedBytes = WillowTwoContainer.Unwrap(
+                            bytes, WillowTwoCompression.Zlib, false);
+                    }
+                    {
                         using (var outerData = new MemoryStream(uncompressedBytes))
                         {
                             var innerSize = outerData.ReadValueU32(Endian.Big);
