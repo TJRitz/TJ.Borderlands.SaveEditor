@@ -652,11 +652,12 @@ internal static partial class Program
         // Deep-test 762 follow-up: after dirty-guard Cancel
         // during a game switch, the picker label stayed on the
         // newly picked game while the old profile stayed open.
-        // A synchronous Notify inside the GameIndex setter
-        // loses to the ComboBox finishing its own selection
-        // change, so the cancel path must re-assert through
-        // the deferred helper — and that helper must only
-        // notify, never re-enter the switch or prompt again.
+        // Neither a synchronous nor a deferred Notify moves
+        // the ComboBox (build 763 proved it on the Dell), so
+        // the cancel path raises GamePickerReassertRequested
+        // and ShellView sets GamePicker.SelectedIndex back
+        // directly, deferred — never re-entering the switch
+        // or prompting again.
         string shellSrc = File.ReadAllText(Path.Combine(
             RepoPaths.Root, "projects", "TJ.Borderlands.SaveEdit",
             "ShellViewModel.cs"));
@@ -672,12 +673,16 @@ internal static partial class Program
         string helperBody = helperStart >= 0
             ? shellSrc.Substring(helperStart, Math.Min(900, shellSrc.Length - helperStart))
             : "";
+        string shellViewSrc = File.ReadAllText(Path.Combine(
+            RepoPaths.Root, "projects", "TJ.Borderlands.SaveEdit",
+            "ShellView.xaml.cs"));
         Check(cancelBody.Contains("ReassertGamePickerSelection()") &&
-              helperBody.Contains("DispatcherPriority.Background") &&
-              helperBody.Contains("NotifyOfPropertyChange(nameof(GameIndex))") &&
+              helperBody.Contains("GamePickerReassertRequested") &&
               helperBody.Contains("ConfirmDiscardChanges") == false &&
-              helperBody.Contains("SetCurrent") == false,
-            "[shell] cancelled game switch re-asserts the picker label deferred, without re-prompting");
+              helperBody.Contains("SetCurrent") == false &&
+              shellViewSrc.Contains("GamePicker.SelectedIndex = shell.GameIndex") &&
+              shellViewSrc.Contains("DispatcherPriority.Background"),
+            "[shell] cancelled game switch re-asserts the picker label in the view, without re-prompting");
 
         Check(
             SaveDetector.Detect(new byte[] { 1, 2, 3, 4, 5 }) == SaveKind.Unknown &&

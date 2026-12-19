@@ -67,6 +67,7 @@ namespace TJ.Borderlands.SaveEdit
 
             this.SaveEmptyState.IsVisibleChanged += this.OnOverlayVisibleChanged;
             this.ProfileEmptyState.IsVisibleChanged += this.OnOverlayVisibleChanged;
+            this.DataContextChanged += this.OnShellDataContextChanged;
             this.Loaded += this.OnShellLoaded;
             this.PreviewKeyDown += this.OnShellPreviewKeyDown;
 
@@ -109,6 +110,49 @@ namespace TJ.Borderlands.SaveEdit
                     model == null ? -1 : model.SelectedSectionIndex,
                     model == null ? "?" : model.IsActiveSectionEnabled.ToString()));
             };
+        }
+
+        // Game picker label revert (deep-test 762/763): when
+        // a game switch is cancelled at the dirty guard, the
+        // view model asks the view to snap the picker back
+        // to the game still open. A PropertyChanged notify
+        // alone never moves the ComboBox off the picked
+        // item, so set SelectedIndex directly — deferred to
+        // Background priority so the control's own selection
+        // change (and the modal prompt) has fully settled.
+        // The write re-enters the GameIndex setter with the
+        // current kind, which returns without prompting.
+        private void OnShellDataContextChanged(
+            object sender, DependencyPropertyChangedEventArgs e)
+        {
+            var oldShell = e.OldValue as ShellViewModel;
+            if (oldShell != null)
+            {
+                oldShell.GamePickerReassertRequested -=
+                    this.OnGamePickerReassertRequested;
+            }
+
+            var newShell = e.NewValue as ShellViewModel;
+            if (newShell != null)
+            {
+                newShell.GamePickerReassertRequested +=
+                    this.OnGamePickerReassertRequested;
+            }
+        }
+
+        private void OnGamePickerReassertRequested()
+        {
+            this.Dispatcher.BeginInvoke(
+                new Action(() =>
+                {
+                    var shell = this.DataContext as ShellViewModel;
+                    if (shell != null &&
+                        this.GamePicker.SelectedIndex != shell.GameIndex)
+                    {
+                        this.GamePicker.SelectedIndex = shell.GameIndex;
+                    }
+                }),
+                System.Windows.Threading.DispatcherPriority.Background);
         }
 
         // Startup input diagnostics (2026-12-03): dump the

@@ -1573,33 +1573,30 @@ namespace TJ.Borderlands.SaveEdit
         // Snap the game picker back to the game still open
         // after a cancelled switch (deep-test 762: the guard
         // held the data, but the picker label stayed on the
-        // newly picked game). Notifying synchronously inside
-        // the GameIndex setter loses: this setter runs in the
-        // middle of the ComboBox's own selection change, so
-        // the control finishes applying the picked item after
-        // the setter returns and overwrites the revert. The
-        // deferred notify at Background priority runs after
-        // that selection change (and its binding transfers)
-        // have settled, making the revert the last writer.
-        // It only notifies — the getter re-reads the still-
-        // open game when it fires — so it can never re-enter
-        // the switch or prompt again: the binding pushes the
-        // current index back into the setter, which sees the
-        // same kind and returns.
+        // newly picked game). Neither a synchronous notify
+        // inside the GameIndex setter nor a deferred one
+        // moves the ComboBox: the setter runs in the middle
+        // of the control's own selection change, and the
+        // binding never pushes the still-open index back
+        // over the picked item (proven on the Dell with
+        // build 763 — the label stayed on Borderlands 3
+        // after Cancel). So the view re-asserts the
+        // selection directly: ShellView listens for this
+        // event and sets GamePicker.SelectedIndex to
+        // GameIndex once the selection change has settled.
+        // That write re-enters this setter with the current
+        // kind, which returns at once — it can never
+        // re-enter the switch or prompt again.
+        public event Action GamePickerReassertRequested;
+
         private void ReassertGamePickerSelection()
         {
             this.NotifyOfPropertyChange(nameof(GameIndex));
             this.NotifyOfPropertyChange(nameof(CurrentGameName));
-            var application = Application.Current;
-            if (application != null)
+            var handler = this.GamePickerReassertRequested;
+            if (handler != null)
             {
-                application.Dispatcher.BeginInvoke(
-                    new Action(() =>
-                    {
-                        this.NotifyOfPropertyChange(nameof(GameIndex));
-                        this.NotifyOfPropertyChange(nameof(CurrentGameName));
-                    }),
-                    System.Windows.Threading.DispatcherPriority.Background);
+                handler();
             }
         }
 
