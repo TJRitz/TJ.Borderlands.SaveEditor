@@ -202,7 +202,7 @@ namespace TJ.Borderlands.SaveEdit
                             "INPUT GamePicker reassert: selected={0} game={1}",
                             this.GamePicker.SelectedIndex,
                             shell.GameIndex));
-                        this.GamePicker.SelectedIndex = shell.GameIndex;
+                        this.ForceGamePickerSelection(shell);
                     }),
                     priority);
             }
@@ -230,13 +230,14 @@ namespace TJ.Borderlands.SaveEdit
                     this._GamePickerReassertTicks++;
                     var shell = this.DataContext as ShellViewModel;
                     if (shell != null &&
-                        this.GamePicker.SelectedIndex != shell.GameIndex)
+                        (this._GamePickerReassertTicks == 1 ||
+                         this.GamePicker.SelectedIndex != shell.GameIndex))
                     {
                         ErrorLog.LogAction(string.Format(
                             "INPUT GamePicker late-apply revert: selected={0} game={1}",
                             this.GamePicker.SelectedIndex,
                             shell.GameIndex));
-                        this.GamePicker.SelectedIndex = shell.GameIndex;
+                        this.ForceGamePickerSelection(shell);
                     }
 
                     if (this._GamePickerReassertTicks >= 30)
@@ -254,6 +255,20 @@ namespace TJ.Borderlands.SaveEdit
         private System.Windows.Threading.DispatcherTimer
             _GamePickerReassertTimer;
         private int _GamePickerReassertTicks;
+
+        // Setting SelectedIndex to the value it already holds
+        // is a no-op and never clears the picked item's
+        // selected state (build 767: index read as the old
+        // game throughout, label stayed on the picked game).
+        // Force through -1 so the control rebuilds its
+        // selection around the game still open. Both writes
+        // re-enter the GameIndex setter with the current
+        // kind and return, so neither can prompt.
+        private void ForceGamePickerSelection(ShellViewModel shell)
+        {
+            this.GamePicker.SelectedIndex = -1;
+            this.GamePicker.SelectedIndex = shell.GameIndex;
+        }
 
         // Startup input diagnostics (2026-12-03): dump the
         // enablement state the 1.1.0 launch freeze hunt needs —
