@@ -213,8 +213,9 @@ namespace TJ.Borderlands.SaveEdit
             // picked item landed; SelectionChanged never
             // fired for it). Poll briefly after a cancelled
             // switch and snap any late-applied selection back
-            // to the game still open. Three seconds is far
-            // past the observed apply delay; a real switch in
+            // to the game still open. Fifteen seconds covers
+            // the apply delay observed on the loaded Dell
+            // (still unapplied after three); a real switch in
             // that window moves GameIndex to match, so the
             // poll can never fight the user.
             if (this._GamePickerReassertTimer == null)
@@ -240,7 +241,7 @@ namespace TJ.Borderlands.SaveEdit
                         this.ForceGamePickerSelection(shell);
                     }
 
-                    if (this._GamePickerReassertTicks >= 30)
+                    if (this._GamePickerReassertTicks >= 150)
                     {
                         this._GamePickerReassertTimer.Stop();
                     }
