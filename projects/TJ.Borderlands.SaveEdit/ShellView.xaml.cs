@@ -142,17 +142,41 @@ namespace TJ.Borderlands.SaveEdit
 
         private void OnGamePickerReassertRequested()
         {
-            this.Dispatcher.BeginInvoke(
-                new Action(() =>
-                {
-                    var shell = this.DataContext as ShellViewModel;
-                    if (shell != null &&
-                        this.GamePicker.SelectedIndex != shell.GameIndex)
+            // Unconditional, twice: the first callback can run
+            // before the ComboBox finishes applying the picked
+            // item (the request is raised inside the GameIndex
+            // setter, mid-selection-change), when SelectedIndex
+            // still reads as the old game and a guarded set
+            // would no-op — then the control applies the picked
+            // item over it. The ApplicationIdle pass runs after
+            // every queued selection/binding update, so it is
+            // the last writer either way. Setting the current
+            // index re-enters the setter with the current kind
+            // and returns, so neither pass can prompt.
+            ErrorLog.LogAction("INPUT GamePicker reassert requested");
+            foreach (var priority in new[]
+            {
+                System.Windows.Threading.DispatcherPriority.Background,
+                System.Windows.Threading.DispatcherPriority.ApplicationIdle,
+            })
+            {
+                this.Dispatcher.BeginInvoke(
+                    new Action(() =>
                     {
+                        var shell = this.DataContext as ShellViewModel;
+                        if (shell == null)
+                        {
+                            return;
+                        }
+
+                        ErrorLog.LogAction(string.Format(
+                            "INPUT GamePicker reassert: selected={0} game={1}",
+                            this.GamePicker.SelectedIndex,
+                            shell.GameIndex));
                         this.GamePicker.SelectedIndex = shell.GameIndex;
-                    }
-                }),
-                System.Windows.Threading.DispatcherPriority.Background);
+                    }),
+                    priority);
+            }
         }
 
         // Startup input diagnostics (2026-12-03): dump the
