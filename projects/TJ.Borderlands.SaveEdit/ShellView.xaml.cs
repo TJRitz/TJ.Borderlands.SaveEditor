@@ -206,7 +206,54 @@ namespace TJ.Borderlands.SaveEdit
                     }),
                     priority);
             }
+
+            // The ComboBox applies the picked item later than
+            // every dispatcher priority tried (build 765/766
+            // traces: both passes saw the old index, then the
+            // picked item landed; SelectionChanged never
+            // fired for it). Poll briefly after a cancelled
+            // switch and snap any late-applied selection back
+            // to the game still open. Three seconds is far
+            // past the observed apply delay; a real switch in
+            // that window moves GameIndex to match, so the
+            // poll can never fight the user.
+            if (this._GamePickerReassertTimer == null)
+            {
+                this._GamePickerReassertTimer =
+                    new System.Windows.Threading.DispatcherTimer(
+                        System.Windows.Threading.DispatcherPriority.Background,
+                        this.Dispatcher);
+                this._GamePickerReassertTimer.Interval =
+                    TimeSpan.FromMilliseconds(100);
+                this._GamePickerReassertTimer.Tick += (sender, args) =>
+                {
+                    this._GamePickerReassertTicks++;
+                    var shell = this.DataContext as ShellViewModel;
+                    if (shell != null &&
+                        this.GamePicker.SelectedIndex != shell.GameIndex)
+                    {
+                        ErrorLog.LogAction(string.Format(
+                            "INPUT GamePicker late-apply revert: selected={0} game={1}",
+                            this.GamePicker.SelectedIndex,
+                            shell.GameIndex));
+                        this.GamePicker.SelectedIndex = shell.GameIndex;
+                    }
+
+                    if (this._GamePickerReassertTicks >= 30)
+                    {
+                        this._GamePickerReassertTimer.Stop();
+                    }
+                };
+            }
+
+            this._GamePickerReassertTicks = 0;
+            this._GamePickerReassertTimer.Stop();
+            this._GamePickerReassertTimer.Start();
         }
+
+        private System.Windows.Threading.DispatcherTimer
+            _GamePickerReassertTimer;
+        private int _GamePickerReassertTicks;
 
         // Startup input diagnostics (2026-12-03): dump the
         // enablement state the 1.1.0 launch freeze hunt needs —
