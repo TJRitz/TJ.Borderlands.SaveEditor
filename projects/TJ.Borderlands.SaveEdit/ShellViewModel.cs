@@ -1525,8 +1525,9 @@ namespace TJ.Borderlands.SaveEdit
                 // nothing was edited).
                 if (this.ConfirmDiscardChanges("switching games") == false)
                 {
-                    // Snap the picker back to the game still open.
-                    this.NotifyOfPropertyChange(nameof(GameIndex));
+                    // Cancel (or a failed save): the old game is
+                    // still open, so the picker must say so.
+                    this.ReassertGamePickerSelection();
                     return;
                 }
 
@@ -1566,6 +1567,39 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     this._DlcUnlocks.Refresh();
                 }
+            }
+        }
+
+        // Snap the game picker back to the game still open
+        // after a cancelled switch (deep-test 762: the guard
+        // held the data, but the picker label stayed on the
+        // newly picked game). Notifying synchronously inside
+        // the GameIndex setter loses: this setter runs in the
+        // middle of the ComboBox's own selection change, so
+        // the control finishes applying the picked item after
+        // the setter returns and overwrites the revert. The
+        // deferred notify at Background priority runs after
+        // that selection change (and its binding transfers)
+        // have settled, making the revert the last writer.
+        // It only notifies — the getter re-reads the still-
+        // open game when it fires — so it can never re-enter
+        // the switch or prompt again: the binding pushes the
+        // current index back into the setter, which sees the
+        // same kind and returns.
+        private void ReassertGamePickerSelection()
+        {
+            this.NotifyOfPropertyChange(nameof(GameIndex));
+            this.NotifyOfPropertyChange(nameof(CurrentGameName));
+            var application = Application.Current;
+            if (application != null)
+            {
+                application.Dispatcher.BeginInvoke(
+                    new Action(() =>
+                    {
+                        this.NotifyOfPropertyChange(nameof(GameIndex));
+                        this.NotifyOfPropertyChange(nameof(CurrentGameName));
+                    }),
+                    System.Windows.Threading.DispatcherPriority.Background);
             }
         }
 

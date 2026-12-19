@@ -649,6 +649,36 @@ internal static partial class Program
               verifyBody.Contains("Lzo1x.Decompress") == false,
             "[engine] TJ Tools verify-saves unwraps through the container (multi-block saves verify)");
 
+        // Deep-test 762 follow-up: after dirty-guard Cancel
+        // during a game switch, the picker label stayed on the
+        // newly picked game while the old profile stayed open.
+        // A synchronous Notify inside the GameIndex setter
+        // loses to the ComboBox finishing its own selection
+        // change, so the cancel path must re-assert through
+        // the deferred helper — and that helper must only
+        // notify, never re-enter the switch or prompt again.
+        string shellSrc = File.ReadAllText(Path.Combine(
+            RepoPaths.Root, "projects", "TJ.Borderlands.SaveEdit",
+            "ShellViewModel.cs"));
+        int cancelStart = shellSrc.IndexOf(
+            "ConfirmDiscardChanges(\"switching games\") == false",
+            StringComparison.Ordinal);
+        string cancelBody = cancelStart >= 0
+            ? shellSrc.Substring(cancelStart, Math.Min(400, shellSrc.Length - cancelStart))
+            : "";
+        int helperStart = shellSrc.IndexOf(
+            "private void ReassertGamePickerSelection()",
+            StringComparison.Ordinal);
+        string helperBody = helperStart >= 0
+            ? shellSrc.Substring(helperStart, Math.Min(900, shellSrc.Length - helperStart))
+            : "";
+        Check(cancelBody.Contains("ReassertGamePickerSelection()") &&
+              helperBody.Contains("DispatcherPriority.Background") &&
+              helperBody.Contains("NotifyOfPropertyChange(nameof(GameIndex))") &&
+              helperBody.Contains("ConfirmDiscardChanges") == false &&
+              helperBody.Contains("SetCurrent") == false,
+            "[shell] cancelled game switch re-asserts the picker label deferred, without re-prompting");
+
         Check(
             SaveDetector.Detect(new byte[] { 1, 2, 3, 4, 5 }) == SaveKind.Unknown &&
             SaveDetector.Detect(new byte[0]) == SaveKind.Unknown,
