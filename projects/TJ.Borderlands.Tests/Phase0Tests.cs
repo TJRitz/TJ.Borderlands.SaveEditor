@@ -681,6 +681,7 @@ internal static partial class Program
               helperBody.Contains("ConfirmDiscardChanges") == false &&
               helperBody.Contains("SetCurrent") == false &&
               shellViewSrc.Contains("GamePicker.SelectedIndex = shell.GameIndex") &&
+              shellViewSrc.Contains("OnGamePickerSelectionChanged") &&
               shellViewSrc.Contains("DispatcherPriority.Background"),
             "[shell] cancelled game switch re-asserts the picker label in the view, without re-prompting");
 

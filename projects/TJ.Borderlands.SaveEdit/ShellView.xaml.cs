@@ -68,6 +68,8 @@ namespace TJ.Borderlands.SaveEdit
             this.SaveEmptyState.IsVisibleChanged += this.OnOverlayVisibleChanged;
             this.ProfileEmptyState.IsVisibleChanged += this.OnOverlayVisibleChanged;
             this.DataContextChanged += this.OnShellDataContextChanged;
+            this.GamePicker.SelectionChanged +=
+                this.OnGamePickerSelectionChanged;
             this.Loaded += this.OnShellLoaded;
             this.PreviewKeyDown += this.OnShellPreviewKeyDown;
 
@@ -138,6 +140,33 @@ namespace TJ.Borderlands.SaveEdit
                 newShell.GamePickerReassertRequested +=
                     this.OnGamePickerReassertRequested;
             }
+        }
+
+        // The deterministic half of the revert: by the time
+        // SelectionChanged fires, the GameIndex setter has
+        // already run — a real switch moved the current game
+        // to match the picked item, a cancelled switch left
+        // it behind. Any disagreement here is the cancelled
+        // case (build 765 trace: both deferred reasserts ran
+        // while SelectedIndex still read as the old game,
+        // then the ComboBox applied the picked item over
+        // them). Snap back to the view model's game.
+        private void OnGamePickerSelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+        {
+            var shell = this.DataContext as ShellViewModel;
+            if (shell == null ||
+                this.GamePicker.SelectedIndex < 0 ||
+                this.GamePicker.SelectedIndex == shell.GameIndex)
+            {
+                return;
+            }
+
+            ErrorLog.LogAction(string.Format(
+                "INPUT GamePicker selection disagrees: selected={0} game={1}, reverting",
+                this.GamePicker.SelectedIndex,
+                shell.GameIndex));
+            this.OnGamePickerReassertRequested();
         }
 
         private void OnGamePickerReassertRequested()
