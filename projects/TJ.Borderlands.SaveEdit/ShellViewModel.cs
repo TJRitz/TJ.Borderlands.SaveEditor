@@ -1484,6 +1484,19 @@ namespace TJ.Borderlands.SaveEdit
             // not enum order: index maps through the module list.
             get
             {
+                // While a switch attempt is pending, report the
+                // picked index (build 770 trace: reporting the
+                // still-open game let the binding push that
+                // index back into the ComboBox mid-selection,
+                // desyncing SelectedIndex from the selected
+                // item permanently). The attempt clears the
+                // override when it resolves either way.
+                if (this._GameSwitchPending == true &&
+                    this._PendingGameIndex.HasValue == true)
+                {
+                    return this._PendingGameIndex.Value;
+                }
+
                 var index = 0;
                 foreach (var module in GameModules.All)
                 {
@@ -1499,6 +1512,11 @@ namespace TJ.Borderlands.SaveEdit
             }
             set
             {
+                if (value < 0)
+                {
+                    return;
+                }
+
                 var kind = GameModules.Current.Kind;
                 var index = 0;
                 foreach (var module in GameModules.All)
@@ -1532,11 +1550,13 @@ namespace TJ.Borderlands.SaveEdit
                 if (this._GameSwitchPending == true)
                 {
                     this._PendingGameKind = kind;
+                    this._PendingGameIndex = value;
                     return;
                 }
 
                 this._GameSwitchPending = true;
                 this._PendingGameKind = kind;
+                this._PendingGameIndex = value;
                 var application = Application.Current;
                 if (application == null)
                 {
@@ -1553,13 +1573,15 @@ namespace TJ.Borderlands.SaveEdit
 
         private bool _GameSwitchPending;
         private GameKind _PendingGameKind;
+        private int? _PendingGameIndex;
 
         private void AttemptGameSwitch()
         {
             var kind = this._PendingGameKind;
-            this._GameSwitchPending = false;
             if (kind == GameModules.Current.Kind)
             {
+                this._GameSwitchPending = false;
+                this._PendingGameIndex = null;
                 this.ReassertGamePickerSelection();
                 return;
             }
@@ -1575,6 +1597,8 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     // Cancel (or a failed save): the old game is
                     // still open, so the picker must say so.
+                    this._GameSwitchPending = false;
+                    this._PendingGameIndex = null;
                     this.ReassertGamePickerSelection();
                     return;
                 }
@@ -1586,6 +1610,8 @@ namespace TJ.Borderlands.SaveEdit
                 }
 
                 GameModules.SetCurrent(kind);
+                this._GameSwitchPending = false;
+                this._PendingGameIndex = null;
                 // 1.4.1: Mods cards follow the shell's game
                 // (they used to keep showing the previous
                 // game's mods after a switch).
