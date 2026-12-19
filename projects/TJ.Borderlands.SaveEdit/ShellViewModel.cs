@@ -4717,7 +4717,13 @@ namespace TJ.Borderlands.SaveEdit
 
             // Phase 1: profile.bin lives in the active game's
             // save folder.
-            var profileFolder = SaveLoad.GameSavePath(GameModules.Current.Kind) ??
+            // Descend into the account subfolder that actually
+            // holds the saves (and profile.bin beside them);
+            // starting at the SaveData root left Terry staring
+            // at folders with profile.bin one level down
+            // (Dec 19, 2026 screenshot).
+            var profileFolder = SaveLibraryScanner.GameSaveFolder(GameModules.Current.Kind) ??
+                                SaveLoad.GameSavePath(GameModules.Current.Kind) ??
                                 this.SaveLoad.SavePath;
             if (string.IsNullOrEmpty(profileFolder) == false &&
                 Directory.Exists(profileFolder) == true)

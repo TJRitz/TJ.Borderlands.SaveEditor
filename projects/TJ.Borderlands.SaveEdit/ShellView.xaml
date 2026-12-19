@@ -87,7 +87,7 @@
                  narrow windows scroll the bar sideways
                  instead of overlapping content. -->
             <ScrollViewer Grid.Column="0"
-                          HorizontalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Hidden"
                           VerticalScrollBarVisibility="Disabled">
             <ToolBar Name="ButtonBar">
             <ToolBar.Resources>
