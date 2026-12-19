@@ -676,7 +676,8 @@ internal static partial class Program
         string shellViewSrc = File.ReadAllText(Path.Combine(
             RepoPaths.Root, "projects", "TJ.Borderlands.SaveEdit",
             "ShellView.xaml.cs"));
-        Check(cancelBody.Contains("ReassertGamePickerSelection()") &&
+        Check(shellSrc.Contains("new Action(this.AttemptGameSwitch)") &&
+              cancelBody.Contains("ReassertGamePickerSelection()") &&
               helperBody.Contains("GamePickerReassertRequested") &&
               helperBody.Contains("ConfirmDiscardChanges") == false &&
               helperBody.Contains("SetCurrent") == false &&

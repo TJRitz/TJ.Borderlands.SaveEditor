@@ -1517,6 +1517,54 @@ namespace TJ.Borderlands.SaveEdit
                     return;
                 }
 
+                // Never prompt inside this setter (deep-test
+                // 762-769, proven on the Dell): the setter runs
+                // in the middle of the ComboBox's own selection
+                // change, and a modal prompt there desyncs the
+                // control permanently — SelectedIndex reads as
+                // the old game while the picked item stays
+                // selected and labelled, and no notify, direct
+                // set, force-through--1, SelectionChanged hook
+                // or poll could move it back. Queue the switch
+                // attempt instead: the selection completes, then
+                // the guard prompts, and on Cancel the picker
+                // reverts from a settled state.
+                if (this._GameSwitchPending == true)
+                {
+                    this._PendingGameKind = kind;
+                    return;
+                }
+
+                this._GameSwitchPending = true;
+                this._PendingGameKind = kind;
+                var application = Application.Current;
+                if (application == null)
+                {
+                    this.AttemptGameSwitch();
+                }
+                else
+                {
+                    application.Dispatcher.BeginInvoke(
+                        new Action(this.AttemptGameSwitch),
+                        System.Windows.Threading.DispatcherPriority.Background);
+                }
+            }
+        }
+
+        private bool _GameSwitchPending;
+        private GameKind _PendingGameKind;
+
+        private void AttemptGameSwitch()
+        {
+            var kind = this._PendingGameKind;
+            this._GameSwitchPending = false;
+            if (kind == GameModules.Current.Kind)
+            {
+                this.ReassertGamePickerSelection();
+                return;
+            }
+
+            {
                 // Switching closes the open save, and a dirty
                 // profile prompts even when no character is
                 // open. With unsaved changes the guard offers
