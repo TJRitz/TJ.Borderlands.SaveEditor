@@ -681,9 +681,17 @@ namespace TJ.Borderlands.SaveEdit
             {
                 if (row.IsNew == true)
                 {
-                    save.AddItem(
+                    // Append exactly once: the row becomes an
+                    // existing item at its new index, so saving
+                    // again (or the unsaved-changes guard hashing
+                    // the save) rewrites that slot instead of
+                    // appending a second copy.
+                    row.Index = save.AddItem(
                         row.Location,
                         OakSerialCodec.EncodeEdited(row.Working));
+                    row.Original = row.Working.Clone();
+                    row.IsNew = false;
+                    row.RefreshStatus();
                 }
                 else if (row.IsDirty == true)
                 {
