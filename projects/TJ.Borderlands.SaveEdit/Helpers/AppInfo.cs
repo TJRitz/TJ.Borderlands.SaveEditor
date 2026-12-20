@@ -43,7 +43,7 @@ namespace TJ.Borderlands.SaveEdit
 {
     public static class AppInfo
     {
-        public const string CurrentVersion = "1.4.4";
+        public const string CurrentVersion = "1.5.0";
 
         private static string _EffectiveVersion;
 

@@ -8,6 +8,8 @@ those lines into that version's section.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-20
+
 ### Added
 - **Create Weapon for Borderlands 3 and Wonderlands: in Inventory (and your Profile bank and Lost Loot) pick a weapon from the Create Weapon list and I build it from nothing — the balance's own inventory data and manufacturer, one part per part type from that weapon's own pool with common parts first, at your selected item's level — then it sits in the list as New so you can edit its level, parts, Mayhem or Chaos tier before you save. Duplicate Selected copies the selected item as a new one the same way. Only the new item is appended on save; everything already in your backpack keeps its exact original bytes, and my editor still backs your save up automatically before it writes. Saving twice never appends it twice — after the first save it is a normal item in the list, which I caught and fixed while proving created weapons in game. I proved it in both games on the Dell: a created common Atlas assault rifle loaded in Borderlands 3 as the Adjusted N-System at level 2, and a created common Children Of The Vault assault rifle loaded in Wonderlands at level 40, with the backpack count up by exactly one in each game and every real save restored hash-exact afterward.**
 

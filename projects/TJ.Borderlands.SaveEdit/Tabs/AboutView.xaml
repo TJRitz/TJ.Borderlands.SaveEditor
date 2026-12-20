@@ -85,7 +85,7 @@
         <StackPanel Grid.Row="3"
                     Margin="4">
                                                 
-                                                <Expander Header="Unreleased" IsExpanded="True" Margin="0,4,0,4">
+                                                <Expander Header="What's new in v1.5.0" IsExpanded="True" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
                     <TextBlock Text="Top Buttons Spaced For Real, Profile Unlock Works" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
@@ -132,7 +132,7 @@
                     </TextBlock>
                 </StackPanel>
                                                 </Expander>
-                                                <Expander Header="What's new in v1.4.4" IsExpanded="True" Margin="0,4,0,4">
+                                                <Expander Header="What's new in v1.4.4" IsExpanded="False" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
                     <TextBlock Text="Framework update: .NET Framework 4.8" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
