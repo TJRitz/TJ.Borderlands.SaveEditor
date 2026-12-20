@@ -31,7 +31,6 @@ using System;
 using System.Collections.Generic;
 using TJ.Borderlands.GameInfo;
 using TJ.Borderlands.GameInfo.Oak;
-using TJ.Borderlands.SaveFormats.Common;
 
 namespace TJ.Borderlands.SaveFormats.Oak
 {
