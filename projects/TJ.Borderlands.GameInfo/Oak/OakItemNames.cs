@@ -23,7 +23,7 @@ namespace TJ.Borderlands.GameInfo.Oak
             {
                 { "ATL", "Atlas" }, { "Atlas", "Atlas" },
                 { "COV", "Children Of The Vault" },
-                { "DAL", "Dahl" }, { "DAHL", "Dahl" }, { "Dahl", "Dahl" },
+                { "DAL", "Dahl" }, { "DAHL", "Dahl" },
                 { "HYP", "Hyperion" }, { "Hyperion", "Hyperion" },
                 { "JAK", "Jakobs" }, { "Jakobs", "Jakobs" },
                 { "MAL", "Maliwan" }, { "Maliwan", "Maliwan" },
@@ -56,8 +56,7 @@ namespace TJ.Borderlands.GameInfo.Oak
                 { "Ele", "Elemental" }, { "Corr", "Corrosive" },
                 { "Mag", "Magazine" }, { "Acc", "Accessory" },
                 { "Mat", "Material" }, { "Aug", "Augment" },
-                { "LGD", "Legendary" }, { "Dmg", "Damage" },
-                { "DMG", "Damage" }, { "Crit", "Critical" },
+                { "LGD", "Legendary" }, { "Dmg", "Damage" }, { "Crit", "Critical" },
                 { "Manu", "Manufacturer" }, { "WT", "Weapon Type" },
                 { "ST", "Spell Type" }, { "SE", "Status Effect" },
                 { "CD", "Cooldown" }, { "XP", "XP" },
