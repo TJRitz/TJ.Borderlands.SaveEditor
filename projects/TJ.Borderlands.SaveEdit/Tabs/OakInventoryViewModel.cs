@@ -1,13 +1,14 @@
-// Borderlands 3 / Wonderlands Inventory panel (2026-12-18): the backpack
-// summary, the equipped slots, and the character SDU levels.
-// Item names and part editing need the serial decode tables
-// (a later stream), so gear itself is preserved exactly as
-// stored and this panel says so plainly instead of guessing
-// at names. SDU levels are real edits and land on save.
+// Borderlands 3 / Wonderlands Inventory panel: the backpack
+// items with plain names and real part editing (2026-12-20,
+// OakItemEditorViewModel), the equipped slots, and the
+// character SDU levels. Only items the user changed are
+// rewritten on save; untouched gear keeps its exact bytes.
 
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using TJ.Borderlands.GameInfo.Oak;
 using TJ.Borderlands.SaveFormats;
+using TJ.Borderlands.SaveFormats.Oak;
 
 namespace TJ.Borderlands.SaveEdit
 {
@@ -51,6 +52,9 @@ namespace TJ.Borderlands.SaveEdit
         public ObservableCollection<OakSduRow> SduRows { get; } =
             new ObservableCollection<OakSduRow>();
 
+        public OakItemEditorViewModel ItemEditor { get; } =
+            new OakItemEditorViewModel("Backpack Items");
+
         public string SummaryText
         {
             get { return this._SummaryText; }
@@ -66,6 +70,26 @@ namespace TJ.Borderlands.SaveEdit
 
         public void ImportData(OakSaveFile save)
         {
+            var equippedByIndex = new Dictionary<int, string>();
+            foreach (var slot in save.EquippedSlots)
+            {
+                if (slot.Enabled == true && slot.InventoryIndex >= 0)
+                {
+                    var name = OakData.SlotDisplayName(slot.SlotPath);
+                    if (save.Game == OakGame.Wonderlands && name == "Shield")
+                    {
+                        name = "Ward";
+                    }
+
+                    equippedByIndex[slot.InventoryIndex] = name;
+                }
+            }
+
+            this.ItemEditor.ImportData(
+                save,
+                new List<OakItemLocation> { OakItemLocation.Backpack },
+                equippedByIndex);
+
             this.EquippedSlots.Clear();
             int equipped = 0;
             foreach (var slot in save.EquippedSlots)
@@ -81,8 +105,10 @@ namespace TJ.Borderlands.SaveEdit
                 }
                 else
                 {
-                    itemText = "Item " + (slot.InventoryIndex + 1) +
-                               " In The Backpack";
+                    itemText = slot.InventoryIndex < this.ItemEditor.Items.Count
+                        ? this.ItemEditor.Items[slot.InventoryIndex].DisplayName
+                        : "Item " + (slot.InventoryIndex + 1) +
+                          " In The Backpack";
                     equipped++;
                 }
 
@@ -120,9 +146,11 @@ namespace TJ.Borderlands.SaveEdit
 
             this.SummaryText =
                 save.ItemCount + " Item(s) In The Backpack · " +
-                equipped + " Equipped · Gear Names And Part Editing " +
-                "Arrive With The Serial Decode Stream; Until Then " +
-                "Every Item Is Preserved Exactly As Stored.";
+                equipped + " Equipped · Pick An Item Below To Edit " +
+                "Its Level, Parts And " +
+                (save.Game == OakGame.Wonderlands
+                    ? "Enchantment And Chaos Tier."
+                    : "Anointment And Mayhem Level.");
         }
 
         public void ExportData(OakSaveFile save)
@@ -131,10 +159,13 @@ namespace TJ.Borderlands.SaveEdit
             {
                 save.SetSduLevel(row.Path, row.Level);
             }
+
+            this.ItemEditor.ExportData(save);
         }
 
         public void ClearData()
         {
+            this.ItemEditor.ClearData();
             this.EquippedSlots.Clear();
             this.SduRows.Clear();
             this.SummaryText = "No Save Open";

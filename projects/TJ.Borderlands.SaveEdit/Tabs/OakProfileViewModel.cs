@@ -15,6 +15,7 @@ using System.Windows;
 using Microsoft.Win32;
 using TJ.Borderlands.GameInfo.Oak;
 using TJ.Borderlands.SaveFormats;
+using TJ.Borderlands.SaveFormats.Oak;
 
 namespace TJ.Borderlands.SaveEdit
 {
@@ -97,6 +98,11 @@ namespace TJ.Borderlands.SaveEdit
 
         public ObservableCollection<OakMythPointRow> MythPointRows { get; } =
             new ObservableCollection<OakMythPointRow>();
+
+        // Bank + Lost Loot gear with the same plain-name part
+        // editor as the backpack (2026-12-20).
+        public OakItemEditorViewModel ItemEditor { get; } =
+            new OakItemEditorViewModel("Bank And Lost Loot Items");
 
         public bool IsWonderlands
         {
@@ -405,12 +411,21 @@ namespace TJ.Borderlands.SaveEdit
             }
 
             this.RefreshMythText();
+            this.ItemEditor.ImportData(
+                profile,
+                new List<OakItemLocation>
+                {
+                    OakItemLocation.Bank,
+                    OakItemLocation.LostLoot,
+                },
+                null);
             this.BankText =
                 profile.BankItemCount + " Item(s) In The Bank · " +
                 profile.LostLootItemCount + " Item(s) In Lost Loot · " +
                 profile.UnlockedCustomizationCount +
-                " Customization(s) Unlocked. Bank Gear Is Preserved " +
-                "Exactly As Stored Until The Serial Decode Stream Lands.";
+                " Customization(s) Unlocked. Bank And Lost Loot Gear " +
+                "Edits Below Save With The Profile; Only Items You " +
+                "Change Are Rewritten.";
             this.NotifyOfPropertyChange(nameof(CanEditProfile));
             this.ProfileStatus =
                 (this._IsWonderlands == true
@@ -478,6 +493,8 @@ namespace TJ.Borderlands.SaveEdit
             {
                 profile.SetSduLevel(row.Path, row.Level);
             }
+
+            this.ItemEditor.ExportData(profile);
         }
 
         private byte[] SerializeWithEdits()

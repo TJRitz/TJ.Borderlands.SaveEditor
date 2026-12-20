@@ -24,6 +24,15 @@
     <EmbeddedResource Include="Resources\Bl1\other-parts.json" />
     <EmbeddedResource Include="Resources\Bl1\quests.json" />
     <EmbeddedResource Include="Resources\parts-catalog.json" />
+    <!-- Added 2026-12-20: Borderlands 3 / Wonderlands item
+         serial database + balance part pools, derived from
+         Terry's own installed game data on the Dell
+         (InventorySerialNumberDatabase.dat and the balance
+         assets). Loaded by OakSerialDatabase. -->
+    <EmbeddedResource Include="Resources\oak-serial-db-bl3.json" />
+    <EmbeddedResource Include="Resources\oak-serial-db-wl.json" />
+    <EmbeddedResource Include="Resources\oak-balance-pools-bl3.json" />
+    <EmbeddedResource Include="Resources\oak-balance-pools-wl.json" />
     <EmbeddedResource Include="Resources\PartThumbs\*.png" />
     <EmbeddedResource Include="Resources\SkillIcons\skill-icons.json" />
     <EmbeddedResource Include="Resources\SkillIcons\bl1.png" />

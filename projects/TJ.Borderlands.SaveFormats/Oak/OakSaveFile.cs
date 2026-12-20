@@ -827,6 +827,90 @@ namespace TJ.Borderlands.SaveFormats
             get { return this.Payload.GetFields(138).Count; }
         }
 
+        // ---- Item serials (2026-12-20) ----
+        //
+        // Backpack items are protobuf messages in field 10:
+        // subfield 1 is the item serial, 2 the pickup order,
+        // 3 the flags. The profile bank holds raw serial
+        // bytes in BL3 (field 137) and item messages in
+        // Wonderlands (field 212); Lost Loot holds raw serial
+        // bytes in field 138 in both games. Only serials the
+        // user actually edited are ever written back, so
+        // untouched items keep their exact original bytes.
+
+        public List<OakItemEntry> GetItems(OakItemLocation location)
+        {
+            var items = new List<OakItemEntry>();
+            var fields = this.Payload.GetFields(this.ItemFieldNumber(location));
+            for (int i = 0; i < fields.Count; i++)
+            {
+                var entry = new OakItemEntry
+                {
+                    Location = location,
+                    Index = i,
+                };
+                if (this.LocationUsesMessages(location) == true)
+                {
+                    var message = fields[i].GetMessage();
+                    if (message != null)
+                    {
+                        entry.SerialBytes = message.GetBytes(1);
+                        entry.PickupOrder = message.GetInt32(2, 0);
+                        entry.Flags = message.GetInt32(3, 0);
+                    }
+                }
+                else
+                {
+                    entry.SerialBytes = fields[i].BytesValue;
+                }
+
+                items.Add(entry);
+            }
+
+            return items;
+        }
+
+        public void SetItemSerial(
+            OakItemLocation location, int index, byte[] serialBytes)
+        {
+            var fields = this.Payload.GetFields(this.ItemFieldNumber(location));
+            if (index < 0 || index >= fields.Count || serialBytes == null)
+            {
+                return;
+            }
+
+            if (this.LocationUsesMessages(location) == true)
+            {
+                var message = fields[index].GetMessage() ?? new ProtoMessage();
+                message.SetBytes(1, serialBytes);
+                fields[index].SetMessage(message);
+            }
+            else
+            {
+                fields[index].SetBytes(serialBytes);
+            }
+        }
+
+        private int ItemFieldNumber(OakItemLocation location)
+        {
+            switch (location)
+            {
+                case OakItemLocation.Bank:
+                    return this.Game == OakGame.Wonderlands ? 212 : 137;
+                case OakItemLocation.LostLoot:
+                    return 138;
+                default:
+                    return 10;
+            }
+        }
+
+        private bool LocationUsesMessages(OakItemLocation location)
+        {
+            return location == OakItemLocation.Backpack ||
+                   (location == OakItemLocation.Bank &&
+                    this.Game == OakGame.Wonderlands);
+        }
+
         public int UnlockedCustomizationCount
         {
             get { return this.Payload.GetFields(144).Count; }
@@ -980,5 +1064,21 @@ namespace TJ.Borderlands.SaveFormats
         public int CardId { get; set; }
         public int Experience { get; set; }
         public int Chests { get; set; }
+    }
+
+    public enum OakItemLocation
+    {
+        Backpack,
+        Bank,
+        LostLoot,
+    }
+
+    public sealed class OakItemEntry
+    {
+        public OakItemLocation Location { get; set; }
+        public int Index { get; set; }
+        public byte[] SerialBytes { get; set; }
+        public int PickupOrder { get; set; }
+        public int Flags { get; set; }
     }
 }

@@ -5485,6 +5485,7 @@ private static void RunTpsStatTests()
         RunAuditFixTests();
         RunOakBl3Tests();
         RunOakWonderlandsTests();
+        RunOakSerialTests();
         RunBl4Tests();
 
         Console.WriteLine(

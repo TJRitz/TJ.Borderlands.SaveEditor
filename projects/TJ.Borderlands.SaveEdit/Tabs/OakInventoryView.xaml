@@ -14,6 +14,9 @@
     </d:DesignerProperties.DesignStyle>
     <StackPanel Margin="4">
         <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <Expander Header="Backpack Items And Parts" IsExpanded="True" Margin="0,2,0,2">
+            <ContentControl x:Name="ItemEditorHost" />
+        </Expander>
         <Expander Header="Equipped Slots" IsExpanded="True" Margin="0,2,0,2">
             <DataGrid ItemsSource="{Binding Path=EquippedSlots}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="280">
                 <DataGrid.Columns>

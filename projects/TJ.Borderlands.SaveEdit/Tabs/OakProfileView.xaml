@@ -88,6 +88,7 @@
         <Expander Header="Bank And Lost Loot" IsExpanded="True" Margin="0,2,0,2">
             <StackPanel Margin="4">
                 <TextBlock Text="{Binding Path=BankText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                <ContentControl x:Name="ItemEditorHost" Margin="0,0,0,10" />
                 <DataGrid ItemsSource="{Binding Path=SduRows}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="240">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Profile SDU" Binding="{Binding Path=DisplayName}" IsReadOnly="True" Width="260" />
