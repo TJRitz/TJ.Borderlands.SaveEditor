@@ -79,6 +79,7 @@
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/Bl4SaveFields.cs" Link="SaveEdit/Bl4SaveFields.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Tabs/Bl4CharacterViewModel.cs" Link="SaveEdit/Bl4CharacterViewModel.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Tabs/Bl4InventoryViewModel.cs" Link="SaveEdit/Bl4InventoryViewModel.cs" />
+    <Compile Include="../TJ.Borderlands.SaveEdit/Tabs/Bl4ItemEditorViewModel.cs" Link="SaveEdit/Bl4ItemEditorViewModel.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Tabs/Bl4ProgressViewModel.cs" Link="SaveEdit/Bl4ProgressViewModel.cs" />
     <!-- Parts Guide sources land with their own stream;
          until then they compile only where present (local
