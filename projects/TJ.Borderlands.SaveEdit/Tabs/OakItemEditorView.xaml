@@ -17,6 +17,25 @@
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
         <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+        <Grid Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Label Grid.Column="0" Content="Create Weapon" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" Margin="0,0,8,0"
+                      ItemsSource="{Binding Path=CreateChoices}"
+                      SelectedItem="{Binding Path=SelectedCreateChoice, Mode=TwoWay}"
+                      DisplayMemberPath="DisplayName" />
+            <Button Grid.Column="2" Content="Create Weapon" Padding="14,4,14,4"
+                    IsEnabled="{Binding Path=CanCreateWeapon}"
+                    Click="OnCreateWeaponClick" />
+            <Button Grid.Column="3" Content="Duplicate Selected" Padding="14,4,14,4" Margin="8,0,0,0"
+                    IsEnabled="{Binding Path=CanDuplicate}"
+                    Click="OnDuplicateClick" />
+        </Grid>
         <DataGrid ItemsSource="{Binding Path=Items}"
                   SelectedItem="{Binding Path=SelectedItem, Mode=TwoWay}"
                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"

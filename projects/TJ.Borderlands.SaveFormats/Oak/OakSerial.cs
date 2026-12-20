@@ -405,6 +405,83 @@ namespace TJ.Borderlands.SaveFormats.Oak
             }
         }
 
+        // Create a brand-new weapon serial from nothing
+        // (2026-12-20): the balance's own inventory data and
+        // manufacturer, one part per part type from the
+        // balance's own pool with common parts first, no
+        // anointment/enchantment, no wear. Returns null when
+        // the balance is not a creatable weapon.
+        public static OakItemSerial CreateWeapon(
+            GameKind game, int balanceIndex, int level)
+        {
+            var database = OakSerialDatabase.For(game);
+            var info = database.CreateInfoForBalance(balanceIndex);
+            var pool = database.PoolForBalance(balanceIndex);
+            if (info == null || pool == null || pool.PartIndices.Count == 0)
+            {
+                return null;
+            }
+
+            var ranked = new List<KeyValuePair<int, int>>();
+            foreach (int partIndex in pool.PartIndices)
+            {
+                string path = database.AssetPath(
+                    pool.PartCategory, partIndex) ?? string.Empty;
+                int rank = 2;
+                if (path.IndexOf("Common", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    path.IndexOf("_01", StringComparison.Ordinal) >= 0)
+                {
+                    rank = 0;
+                }
+                else if (path.IndexOf("_Unique", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         path.IndexOf("Legendary", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    rank = 3;
+                }
+
+                ranked.Add(new KeyValuePair<int, int>(rank, partIndex));
+            }
+
+            ranked.Sort((left, right) =>
+                left.Key != right.Key
+                    ? left.Key.CompareTo(right.Key)
+                    : left.Value.CompareTo(right.Value));
+            var parts = new List<int>();
+            var seenTypes = new HashSet<string>();
+            foreach (var pair in ranked)
+            {
+                string path = database.AssetPath(pool.PartCategory, pair.Value);
+                string type = OakItemNames.PartTypeName(path);
+                if (type.Length == 0)
+                {
+                    type = path ?? pair.Value.ToString();
+                }
+
+                if (seenTypes.Add(type) == true)
+                {
+                    parts.Add(pair.Value);
+                }
+            }
+
+            bool wonderlands = game == GameKind.Wonderlands;
+            return new OakItemSerial
+            {
+                Game = game,
+                SerialVersion = (byte)(wonderlands == true ? 5 : 4),
+                DatabaseVersion = database.MaxDatabaseVersion,
+                BalanceIndex = balanceIndex,
+                InventoryDataIndex = info.InventoryDataIndex,
+                ManufacturerIndex = info.ManufacturerIndex,
+                Level = Math.Max(0, Math.Min(127, level)),
+                PartCategory = pool.PartCategory,
+                PartIndices = parts,
+                GenericIndices = new List<int>(),
+                ExtraBytes = new byte[0],
+                RerollCount = 0,
+                ChaosTier = wonderlands == true ? 0 : -1,
+            };
+        }
+
         // Encode an edited item with seed 0. The serial and
         // database versions, wear bytes, reroll count, and
         // Chaos tier carry over unless the caller changed them

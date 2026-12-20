@@ -35,6 +35,9 @@ namespace TJ.Borderlands.SaveEdit
         public OakItemSerial Original { get; set; }
         public OakItemSerial Working { get; set; }
         public string PreserveReason { get; set; }
+        // Created or duplicated in this session; appended on
+        // save instead of rewriting an existing slot.
+        public bool IsNew { get; set; }
 
         public bool IsEditable
         {
@@ -45,6 +48,11 @@ namespace TJ.Borderlands.SaveEdit
         {
             get
             {
+                if (this.IsNew == true)
+                {
+                    return this.Working != null;
+                }
+
                 if (this.Original == null || this.Working == null)
                 {
                     return false;
@@ -80,6 +88,7 @@ namespace TJ.Borderlands.SaveEdit
         {
             this.StatusText = this.IsEditable == false
                 ? "Safe Load — Preserved"
+                : this.IsNew == true ? "New — Created"
                 : this.IsDirty == true ? "Edited" : "Untouched";
             this.NotifyOfPropertyChange(nameof(StatusText));
         }
@@ -140,6 +149,12 @@ namespace TJ.Borderlands.SaveEdit
         }
     }
 
+    internal sealed class OakCreateChoice
+    {
+        public int BalanceIndex { get; set; }
+        public string DisplayName { get; set; }
+    }
+
     internal sealed class OakTierChoice
     {
         public int Value { get; set; }
@@ -157,6 +172,9 @@ namespace TJ.Borderlands.SaveEdit
         private string _WarningText = string.Empty;
         private OakTierChoice _SelectedMayhem;
         private OakTierChoice _SelectedChaosTier;
+        private OakCreateChoice _SelectedCreateChoice;
+        private OakItemLocation _CreateLocation = OakItemLocation.Backpack;
+        private bool _HasSave;
 
         public string Title { get; set; }
 
@@ -174,6 +192,9 @@ namespace TJ.Borderlands.SaveEdit
 
         public ObservableCollection<OakTierChoice> ChaosTierChoices { get; } =
             new ObservableCollection<OakTierChoice>();
+
+        public ObservableCollection<OakCreateChoice> CreateChoices { get; } =
+            new ObservableCollection<OakCreateChoice>();
 
         public OakItemEditorViewModel(string title)
         {
@@ -460,6 +481,86 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        public OakCreateChoice SelectedCreateChoice
+        {
+            get { return this._SelectedCreateChoice; }
+            set
+            {
+                if (this._SelectedCreateChoice != value)
+                {
+                    this._SelectedCreateChoice = value;
+                    this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
+                    this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
+                }
+            }
+        }
+
+        public bool CanCreateWeapon
+        {
+            get { return this._HasSave && this._SelectedCreateChoice != null; }
+        }
+
+        public bool CanDuplicate
+        {
+            get { return this.HasEditableSelection; }
+        }
+
+        // Create a brand-new weapon from nothing (2026-12-20):
+        // the balance's own inventory data and manufacturer,
+        // one part per part type from the balance's own pool
+        // (common parts first), no anointment/enchantment, at
+        // the selected item's level. Every part stays editable
+        // in the panel below before saving.
+        public void CreateWeapon()
+        {
+            if (this.CanCreateWeapon == false)
+            {
+                return;
+            }
+
+            int level = this.HasEditableSelection == true
+                ? this._SelectedItem.Working.Level
+                : 1;
+            var serial = OakSerialCodec.CreateWeapon(
+                this._Game, this._SelectedCreateChoice.BalanceIndex, level);
+            if (serial == null)
+            {
+                return;
+            }
+
+            this.AddNewRow(serial);
+        }
+
+        public void DuplicateSelected()
+        {
+            if (this.CanDuplicate == false)
+            {
+                return;
+            }
+
+            this.AddNewRow(this._SelectedItem.Working.Clone());
+        }
+
+        private void AddNewRow(OakItemSerial serial)
+        {
+            var row = new OakItemRow
+            {
+                Location = this._CreateLocation,
+                Index = -1,
+                LocationName = LocationDisplayName(this._CreateLocation),
+                Original = null,
+                Working = serial,
+                IsNew = true,
+                DisplayName = ItemDisplayName(serial),
+                DetailText = LocationDisplayName(this._CreateLocation) +
+                             " · Level " + serial.Level + " · Created In The Editor",
+            };
+            row.RefreshStatus();
+            this.Items.Add(row);
+            this.SelectedItem = row;
+            this.NotifyOfPropertyChange(nameof(CanDuplicate));
+        }
+
         public void ImportData(
             OakSaveFile save,
             IList<OakItemLocation> locations,
@@ -471,6 +572,11 @@ namespace TJ.Borderlands.SaveEdit
             this.NotifyOfPropertyChange(nameof(IsBorderlands3));
             this.NotifyOfPropertyChange(nameof(IsWonderlands));
             this.NotifyOfPropertyChange(nameof(GenericLabel));
+            this._HasSave = true;
+            this._CreateLocation = locations != null && locations.Count > 0
+                ? locations[0]
+                : OakItemLocation.Backpack;
+            this.BuildCreateChoices();
             this.Items.Clear();
             this._SelectedItem = null;
 
@@ -526,11 +632,60 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        private void BuildCreateChoices()
+        {
+            this.CreateChoices.Clear();
+            var database = OakSerialDatabase.For(this._Game);
+            var choices = new List<OakCreateChoice>();
+            foreach (var pair in database.WeaponCreate)
+            {
+                string balancePath = database.AssetPath(
+                    "InventoryBalanceData", pair.Key);
+                if (balancePath == null ||
+                    database.PoolForBalance(pair.Key) == null)
+                {
+                    continue;
+                }
+
+                string manufacturer = OakItemNames.ManufacturerPlainName(
+                    database.AssetPath("ManufacturerData", pair.Value.ManufacturerIndex));
+                string plain = OakItemNames.BalancePlainName(balancePath);
+                choices.Add(new OakCreateChoice
+                {
+                    BalanceIndex = pair.Key,
+                    DisplayName = plain.StartsWith(
+                        manufacturer, StringComparison.OrdinalIgnoreCase) == true
+                        ? plain
+                        : manufacturer + " " + plain,
+                });
+            }
+
+            choices.Sort((left, right) => string.Compare(
+                left.DisplayName, right.DisplayName,
+                StringComparison.OrdinalIgnoreCase));
+            foreach (var choice in choices)
+            {
+                this.CreateChoices.Add(choice);
+            }
+
+            this._SelectedCreateChoice = this.CreateChoices.Count > 0
+                ? this.CreateChoices[0]
+                : null;
+            this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
+            this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
+        }
+
         public void ExportData(OakSaveFile save)
         {
             foreach (var row in this.Items)
             {
-                if (row.IsDirty == true)
+                if (row.IsNew == true)
+                {
+                    save.AddItem(
+                        row.Location,
+                        OakSerialCodec.EncodeEdited(row.Working));
+                }
+                else if (row.IsDirty == true)
                 {
                     save.SetItemSerial(
                         row.Location, row.Index,
@@ -541,6 +696,11 @@ namespace TJ.Borderlands.SaveEdit
 
         public void ClearData()
         {
+            this._HasSave = false;
+            this.CreateChoices.Clear();
+            this._SelectedCreateChoice = null;
+            this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
+            this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
             this.Items.Clear();
             this._SelectedItem = null;
             this.SummaryText = "No Items Loaded";
@@ -618,6 +778,7 @@ namespace TJ.Borderlands.SaveEdit
             this.GenericRows.Clear();
             this.WarningText = string.Empty;
             this.NotifyOfPropertyChange(nameof(HasEditableSelection));
+            this.NotifyOfPropertyChange(nameof(CanDuplicate));
             this.NotifyOfPropertyChange(nameof(CanAddGeneric));
             this.NotifyOfPropertyChange(nameof(AddGenericLabel));
             this.NotifyOfPropertyChange(nameof(SelectedName));

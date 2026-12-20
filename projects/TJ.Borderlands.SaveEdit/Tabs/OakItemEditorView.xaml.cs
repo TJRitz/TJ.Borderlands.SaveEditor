@@ -10,6 +10,24 @@ namespace TJ.Borderlands.SaveEdit
             this.InitializeComponent();
         }
 
+        private void OnCreateWeaponClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.CreateWeapon();
+            }
+        }
+
+        private void OnDuplicateClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.DuplicateSelected();
+            }
+        }
+
         private void OnAddGenericClick(object sender, RoutedEventArgs e)
         {
             var viewModel = this.DataContext as OakItemEditorViewModel;

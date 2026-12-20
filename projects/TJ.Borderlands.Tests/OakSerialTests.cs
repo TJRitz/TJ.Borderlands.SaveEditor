@@ -249,5 +249,59 @@ internal static partial class Program
               reopenedProfile.GetItems(OakItemLocation.LostLoot)[0]
                   .SerialBytes.SequenceEqual(bl3Serial),
             "Bank and Lost Loot serials write and reopen byte-identically");
+
+        // Create Weapon from nothing (2026-12-20): the create
+        // tables load, a common weapon builds with its own
+        // inventory data/manufacturer and pool parts, encodes,
+        // decodes back, appends to a backpack, and reopens.
+        Check(bl3Database.WeaponCreate.Count > 400 &&
+              wlDatabase.WeaponCreate.Count > 200,
+            "Weapon create tables load for both games");
+        var createdBl3 = OakSerialCodec.CreateWeapon(
+            GameKind.Borderlands3, 114, 30); // Atlas AR common
+        Check(createdBl3 != null &&
+              createdBl3.InventoryDataIndex == 30 &&
+              createdBl3.ManufacturerIndex == 10 &&
+              createdBl3.PartIndices.Count >= 5,
+            "Created BL3 weapon carries its balance's own data and parts");
+        byte[] createdBl3Serial = OakSerialCodec.EncodeEdited(createdBl3);
+        var createdBl3Decoded = OakSerialCodec.TryDecode(
+            GameKind.Borderlands3, createdBl3Serial, out reason);
+        Check(createdBl3Decoded != null &&
+              createdBl3Decoded.BalanceIndex == 114 &&
+              createdBl3Decoded.Level == 30 &&
+              createdBl3Decoded.PartIndices.SequenceEqual(createdBl3.PartIndices),
+            "Created BL3 weapon serial decodes back cleanly");
+        var createdWl = OakSerialCodec.CreateWeapon(
+            GameKind.Wonderlands, 67, 40); // CoV AR common
+        byte[] createdWlSerial = createdWl == null
+            ? new byte[0]
+            : OakSerialCodec.EncodeEdited(createdWl);
+        var createdWlDecoded = OakSerialCodec.TryDecode(
+            GameKind.Wonderlands, createdWlSerial, out reason);
+        Check(createdWl != null && createdWlDecoded != null &&
+              createdWlDecoded.BalanceIndex == 67 &&
+              createdWlDecoded.Level == 40 &&
+              createdWlDecoded.ChaosTier == 0 &&
+              createdWlDecoded.PartIndices.SequenceEqual(createdWl.PartIndices),
+            "Created Wonderlands weapon serial decodes back cleanly");
+        Check(OakSerialCodec.CreateWeapon(
+                  GameKind.Borderlands3, 1, 10) == null ||
+              OakSerialCodec.CreateWeapon(
+                  GameKind.Borderlands3, 999999, 10) == null,
+            "Non-weapon balances are not creatable");
+
+        var appendSave = OakSaveFile.Deserialize(charBytes);
+        int appendedIndex = appendSave.AddItem(
+            OakItemLocation.Backpack, createdBl3Serial);
+        var appendedReopened = OakSaveFile.Deserialize(appendSave.Serialize());
+        var appendedItems = appendedReopened.GetItems(OakItemLocation.Backpack);
+        Check(appendedIndex == 2 && appendedItems.Count == 3 &&
+              appendedItems[2].SerialBytes.SequenceEqual(createdBl3Serial) &&
+              appendedItems[2].PickupOrder > appendedItems[0].PickupOrder,
+            "Created weapon appends to the backpack and reopens");
+        Check(appendedItems[0].SerialBytes.SequenceEqual(bl3Serial) &&
+              appendedItems[1].SerialBytes.SequenceEqual(untouchedSerial),
+            "Appending a created weapon leaves existing items byte-identical");
     }
 }

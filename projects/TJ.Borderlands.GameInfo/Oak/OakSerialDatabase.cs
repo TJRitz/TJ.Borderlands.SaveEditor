@@ -57,6 +57,17 @@ namespace TJ.Borderlands.GameInfo.Oak
         public List<int> GenericIndices { get; set; }
     }
 
+    // What a from-scratch weapon serial needs besides its
+    // balance and parts: the inventory-data and manufacturer
+    // indices the balance asset itself references (2026-12-20,
+    // derived from Terry's own Dell game data and validated
+    // against real weapons in his saves).
+    public sealed class OakWeaponCreateInfo
+    {
+        public int InventoryDataIndex { get; set; }
+        public int ManufacturerIndex { get; set; }
+    }
+
     public sealed class OakSerialDatabase
     {
         private static readonly Dictionary<GameKind, OakSerialDatabase> _Cache =
@@ -65,6 +76,7 @@ namespace TJ.Borderlands.GameInfo.Oak
         public GameKind Game { get; private set; }
         public Dictionary<string, OakSerialCategory> Categories { get; private set; }
         public Dictionary<int, OakBalancePool> BalancePools { get; private set; }
+        public Dictionary<int, OakWeaponCreateInfo> WeaponCreate { get; private set; }
         public int MaxDatabaseVersion { get; private set; }
 
         public static OakSerialDatabase For(GameKind game)
@@ -91,6 +103,7 @@ namespace TJ.Borderlands.GameInfo.Oak
                 Game = game,
                 Categories = new Dictionary<string, OakSerialCategory>(),
                 BalancePools = new Dictionary<int, OakBalancePool>(),
+                WeaponCreate = new Dictionary<int, OakWeaponCreateInfo>(),
             };
             if (root == null)
             {
@@ -167,6 +180,27 @@ namespace TJ.Borderlands.GameInfo.Oak
                 }
             }
 
+            var create = LoadResource("oak-weapon-create-" + suffix) as JObject;
+            if (create != null)
+            {
+                foreach (var property in create.Properties())
+                {
+                    int balanceIndex;
+                    var values = property.Value as JArray;
+                    if (int.TryParse(property.Name, out balanceIndex) == false ||
+                        values == null || values.Count < 2)
+                    {
+                        continue;
+                    }
+
+                    database.WeaponCreate[balanceIndex] = new OakWeaponCreateInfo
+                    {
+                        InventoryDataIndex = values[0].Value<int>(),
+                        ManufacturerIndex = values[1].Value<int>(),
+                    };
+                }
+            }
+
             return database;
         }
 
@@ -221,6 +255,14 @@ namespace TJ.Borderlands.GameInfo.Oak
             OakBalancePool pool;
             return this.BalancePools.TryGetValue(balanceIndex, out pool)
                 ? pool
+                : null;
+        }
+
+        public OakWeaponCreateInfo CreateInfoForBalance(int balanceIndex)
+        {
+            OakWeaponCreateInfo info;
+            return this.WeaponCreate.TryGetValue(balanceIndex, out info)
+                ? info
                 : null;
         }
     }

@@ -33,6 +33,8 @@
     <EmbeddedResource Include="Resources\oak-serial-db-wl.json" />
     <EmbeddedResource Include="Resources\oak-balance-pools-bl3.json" />
     <EmbeddedResource Include="Resources\oak-balance-pools-wl.json" />
+    <EmbeddedResource Include="Resources\oak-weapon-create-bl3.json" />
+    <EmbeddedResource Include="Resources\oak-weapon-create-wl.json" />
     <EmbeddedResource Include="Resources\PartThumbs\*.png" />
     <EmbeddedResource Include="Resources\SkillIcons\skill-icons.json" />
     <EmbeddedResource Include="Resources\SkillIcons\bl1.png" />

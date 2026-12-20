@@ -891,6 +891,47 @@ namespace TJ.Borderlands.SaveFormats
             }
         }
 
+        // Append a brand-new item (2026-12-20, Create Weapon /
+        // Duplicate). Backpack and Wonderlands bank entries are
+        // messages: serial, pickup order one past the current
+        // maximum, flags 0. Raw-byte locations append the
+        // serial itself. Existing items are never touched.
+        public int AddItem(OakItemLocation location, byte[] serialBytes)
+        {
+            if (serialBytes == null || serialBytes.Length == 0)
+            {
+                return -1;
+            }
+
+            int fieldNumber = this.ItemFieldNumber(location);
+            int index = this.Payload.GetFields(fieldNumber).Count;
+            if (this.LocationUsesMessages(location) == true)
+            {
+                int pickupOrder = 0;
+                foreach (var entry in this.GetItems(location))
+                {
+                    if (entry.PickupOrder >= pickupOrder)
+                    {
+                        pickupOrder = entry.PickupOrder + 1;
+                    }
+                }
+
+                var message = new ProtoMessage();
+                message.SetBytes(1, serialBytes);
+                message.SetInt32(2, pickupOrder);
+                message.SetInt32(3, 0);
+                this.Payload.Fields.Add(
+                    ProtoField.CreateMessage(fieldNumber, message));
+            }
+            else
+            {
+                this.Payload.Fields.Add(
+                    ProtoField.CreateBytes(fieldNumber, serialBytes));
+            }
+
+            return index;
+        }
+
         private int ItemFieldNumber(OakItemLocation location)
         {
             switch (location)
