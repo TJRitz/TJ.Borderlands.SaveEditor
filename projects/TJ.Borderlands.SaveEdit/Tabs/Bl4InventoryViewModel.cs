@@ -1,10 +1,11 @@
-// Borderlands 4 Inventory panel (2026-12-19): backpack,
-// equipped and Lost Loot item serials, shown decoded to
-// their token text and editable as serial text. Same
-// Inventory section slot as every other game. A changed
-// serial must round-trip through the serial codec exactly
-// before anything writes; part names and part editing are
-// a later stream, so gear is never guessed at.
+// Borderlands 4 Inventory panel: backpack, equipped and
+// Lost Loot items. Selecting an item opens the part editor
+// (Bl4ItemEditorViewModel) with its level and numbered
+// part slots; the serial grid stays for direct serial
+// edits. Same Inventory section slot as every other game.
+// Every change must round-trip through the serial codec
+// exactly before anything writes, and part names are never
+// guessed at without game data.
 
 using System;
 using System.Collections.ObjectModel;
@@ -16,6 +17,24 @@ namespace TJ.Borderlands.SaveEdit
     internal class Bl4InventoryViewModel : TjPropertyChangedBase
     {
         private string _SummaryText = string.Empty;
+        private Bl4SerialRow _SelectedRow;
+
+        public Bl4ItemEditorViewModel ItemEditor { get; } =
+            new Bl4ItemEditorViewModel();
+
+        public Bl4SerialRow SelectedRow
+        {
+            get { return this._SelectedRow; }
+            set
+            {
+                if (this._SelectedRow != value)
+                {
+                    this._SelectedRow = value;
+                    this.NotifyOfPropertyChange(nameof(SelectedRow));
+                    this.ItemEditor.SetRow(value);
+                }
+            }
+        }
         private int _ActiveSlot;
         private long _ImportedActiveSlot;
 
@@ -65,9 +84,10 @@ namespace TJ.Borderlands.SaveEdit
                 Bl4SaveFields.CountSerials(yaml, "Backpack") + " Backpack Item(s) · " +
                 Bl4SaveFields.CountSerials(yaml, "Equipped") + " Equipped Item(s) · " +
                 Bl4SaveFields.CountSerials(yaml, "Lost Loot") + " Lost Loot Item(s). " +
-                "Serials decode to their token text as stored; edit a serial and " +
-                "I prove it round-trips through the codec before saving. The bank " +
-                "lives in profile.sav, on the Profile section.";
+                "Select an item to edit its level and parts below, or edit a " +
+                "serial directly; either way I prove the change round-trips " +
+                "through the codec before saving. The bank lives in profile.sav, " +
+                "on the Profile section, with the same part editor.";
         }
 
         public void ExportData(Oak2SaveFile save)
@@ -81,6 +101,8 @@ namespace TJ.Borderlands.SaveEdit
 
         public void ClearData()
         {
+            this.SelectedRow = null;
+            this.ItemEditor.Clear();
             this.SerialRows.Clear();
             this.SummaryText = string.Empty;
             this._ActiveSlot = 0;

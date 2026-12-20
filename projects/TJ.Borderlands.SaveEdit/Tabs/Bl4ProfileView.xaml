@@ -32,15 +32,17 @@
         <Expander Header="Bank" IsExpanded="True" Margin="0,2,0,2">
             <StackPanel Margin="4">
                 <TextBlock Text="{Binding Path=BankText}" TextWrapping="Wrap" Margin="0,0,0,8" />
-                <DataGrid ItemsSource="{Binding Path=BankRows}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="420">
+                <DataGrid ItemsSource="{Binding Path=BankRows}" SelectedItem="{Binding Path=SelectedBankRow, Mode=TwoWay}" SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="420">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Slot" Binding="{Binding Path=SlotText}" IsReadOnly="True" Width="170" />
+                        <DataGridTextColumn Header="Item" Binding="{Binding Path=ItemText}" IsReadOnly="True" Width="260" />
                         <DataGridTextColumn Header="Serial" Binding="{Binding Path=Serial, UpdateSourceTrigger=PropertyChanged}" EditingElementStyle="{StaticResource TjGridEditingTextBoxStyle}" Width="*" />
                         <DataGridTextColumn Header="Decoded" Binding="{Binding Path=DecodedText}" IsReadOnly="True" Width="*" />
                     </DataGrid.Columns>
                 </DataGrid>
             </StackPanel>
         </Expander>
+        <ContentControl x:Name="ItemEditorHost" Margin="0,8,0,0" />
         <TextBlock Text="Saving Backs The Original Profile Up Automatically Before It Writes. You Do Not Have To Copy profile.sav Yourself First. Your Account Id Comes From The Save Folder Name And Is Never Logged Or Shown."
                    Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TjTextMuted}" />
     </StackPanel>

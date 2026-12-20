@@ -19,15 +19,17 @@
             <local:TjIntegerUpDown Width="180" Minimum="0" Maximum="100" Value="{Binding Path=ActiveSlot, UpdateSourceTrigger=PropertyChanged}" />
         </StackPanel>
         <Expander Header="Item Serials" IsExpanded="True" Margin="0,2,0,2">
-            <DataGrid ItemsSource="{Binding Path=SerialRows}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="520">
+            <DataGrid ItemsSource="{Binding Path=SerialRows}" SelectedItem="{Binding Path=SelectedRow, Mode=TwoWay}" SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="520">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Slot" Binding="{Binding Path=SlotText}" IsReadOnly="True" Width="170" />
+                    <DataGridTextColumn Header="Item" Binding="{Binding Path=ItemText}" IsReadOnly="True" Width="260" />
                     <DataGridTextColumn Header="Serial" Binding="{Binding Path=Serial, UpdateSourceTrigger=PropertyChanged}" EditingElementStyle="{StaticResource TjGridEditingTextBoxStyle}" Width="*" />
                     <DataGridTextColumn Header="Decoded" Binding="{Binding Path=DecodedText}" IsReadOnly="True" Width="*" />
                 </DataGrid.Columns>
             </DataGrid>
         </Expander>
-        <TextBlock Text="Decoded Shows The Serial Token Text As Stored — Part Indices, Not Invented Part Names. Part Names And Part Editing Arrive In A Later Stream."
+        <ContentControl x:Name="ItemEditorHost" Margin="0,8,0,0" />
+        <TextBlock Text="Decoded Shows The Serial Token Text As Stored — Part Ids, Not Invented Part Names. Part Names Need Borderlands 4 Game Data I Do Not Have Yet."
                    Margin="0,8,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TjTextMuted}" />
     </StackPanel>
 </UserControl>

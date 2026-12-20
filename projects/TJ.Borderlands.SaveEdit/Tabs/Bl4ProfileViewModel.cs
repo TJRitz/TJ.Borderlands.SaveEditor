@@ -95,6 +95,25 @@ namespace TJ.Borderlands.SaveEdit
         public ObservableCollection<Bl4SerialRow> BankRows { get; } =
             new ObservableCollection<Bl4SerialRow>();
 
+        private Bl4SerialRow _SelectedBankRow;
+
+        public Bl4ItemEditorViewModel ItemEditor { get; } =
+            new Bl4ItemEditorViewModel();
+
+        public Bl4SerialRow SelectedBankRow
+        {
+            get { return this._SelectedBankRow; }
+            set
+            {
+                if (this._SelectedBankRow != value)
+                {
+                    this._SelectedBankRow = value;
+                    this.NotifyOfPropertyChange(nameof(SelectedBankRow));
+                    this.ItemEditor.SetRow(value);
+                }
+            }
+        }
+
         public string ProfilePath
         {
             get { return this._ProfilePath; }
@@ -217,10 +236,13 @@ namespace TJ.Borderlands.SaveEdit
 
             Bl4SaveFields.FillSerialRows(
                 this.BankRows, yaml, slot => slot.Container == "Bank");
+            this.SelectedBankRow = null;
+            this.ItemEditor.Clear();
             this.BankText =
-                this.BankRows.Count + " Item(s) In The Bank. Bank serials decode " +
-                "to their token text as stored, and a changed serial must " +
-                "round-trip through the codec before saving.";
+                this.BankRows.Count + " Item(s) In The Bank. Select a bank item " +
+                "to edit its level and parts below, or edit a serial directly; " +
+                "either way the change must round-trip through the codec " +
+                "before saving.";
             this.NotifyOfPropertyChange(nameof(CanEditProfile));
             this.ProfileStatus =
                 "Borderlands 4 Profile Open. Saving Backs The Original Up " +

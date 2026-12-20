@@ -49,6 +49,7 @@ namespace TJ.Borderlands.SaveEdit
                     this._Serial = trimmed;
                     this.NotifyOfPropertyChange(nameof(Serial));
                     this.NotifyOfPropertyChange(nameof(DecodedText));
+                    this.NotifyOfPropertyChange(nameof(ItemText));
                 }
             }
         }
@@ -70,6 +71,21 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     return ex.Message;
                 }
+            }
+        }
+
+        // Plain item summary (type id, level, part count,
+        // stored text) when the serial decodes; honest
+        // about what the serial alone cannot prove.
+        public string ItemText
+        {
+            get
+            {
+                Oak2Item item;
+                string error;
+                return Oak2Item.TryParse(this._Serial, out item, out error) == true
+                    ? item.SummaryText
+                    : "Preserved As Stored";
             }
         }
 

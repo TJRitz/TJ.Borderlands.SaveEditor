@@ -97,6 +97,7 @@ internal static partial class Program
     {
         RunBl4YamlTests();
         RunBl4SerialTests();
+        RunBl4ItemEditTests();
         RunBl4AccountTests();
         RunBl4PanelTests();
         RunBl4RegistrationTests();
@@ -176,6 +177,120 @@ internal static partial class Program
             "BL4 serial: garbage serial refused, never written");
         Check(Oak2Serial.TryValidate(SyntheticSerial.Substring(0, 10), out error) == false,
             "BL4 serial: truncated serial refused by round-trip");
+    }
+
+
+    // Synthetic item in the donated-corpus header shape:
+    // type id, 0, 1, level, then plain / value / list parts
+    // and a stored text token. Invented ids throughout.
+    private static string SyntheticBl4ItemSerial()
+    {
+        var tokens = new System.Collections.Generic.List<Oak2SerialToken>
+        {
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarBit, Value = 292 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator2 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarInt, Value = 0 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator2 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarInt, Value = 1 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator2 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarInt, Value = 50 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator1 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarInt, Value = 2 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator2 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.VarInt, Value = 1234 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator1 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator1 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Part, PartKind = Oak2SerialPartKind.None, PartIndex = 8 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Part, PartKind = Oak2SerialPartKind.Integer, PartIndex = 247, PartValue = 76 },
+            new Oak2SerialToken
+            {
+                Kind = Oak2SerialTokenKind.Part,
+                PartKind = Oak2SerialPartKind.List,
+                PartIndex = 243,
+                PartValues = new System.Collections.Generic.List<Oak2SerialPartValue>
+                {
+                    new Oak2SerialPartValue { IsVarBit = false, Value = 84 },
+                    new Oak2SerialPartValue { IsVarBit = true, Value = 200 },
+                },
+            },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Text, Text = "Cosmetics_Weapon_Synthetic" },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator1 },
+            new Oak2SerialToken { Kind = Oak2SerialTokenKind.Separator1 },
+        };
+        return Oak2Serial.Encode(tokens);
+    }
+
+    private static void RunBl4ItemEditTests()
+    {
+        var serial = SyntheticBl4ItemSerial();
+        Oak2Item item;
+        string error;
+        Check(Oak2Item.TryParse(serial, out item, out error) == true &&
+              item.HasHeader && item.TypeId == 292 && item.Level == 50 &&
+              item.Parts.Count == 3 && item.Texts.Count == 1,
+            "BL4 item: header type id, level, parts and stored text decode in plain terms");
+        Check(item.SummaryText.Contains("Item Type 292") &&
+              item.SummaryText.Contains("Level 50") &&
+              item.SummaryText.Contains("3 Parts"),
+            "BL4 item: summary names type id and level, never an invented manufacturer");
+
+        string edited;
+        Check(item.TrySetLevel(70, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var levelled, out error) == true &&
+              levelled.Level == 70 && levelled.Parts.Count == 3,
+            "BL4 item: level edit re-decodes with the new level, parts untouched");
+        Check(item.TrySetLevel(0, out edited, out error) == false && edited == null && error != null,
+            "BL4 item: level below range refused plainly, nothing written");
+        Check(item.TrySetLevel(101, out edited, out error) == false && edited == null,
+            "BL4 item: level above range refused plainly, never clamped");
+
+        Check(item.TryReplacePart(0, 42, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var replaced, out error) == true &&
+              replaced.Parts[0].PartId == 42 && replaced.Parts[1].PartId == 247,
+            "BL4 item: part replace re-decodes with the new part id only");
+        Check(item.TryReplacePart(0, 65536, out edited, out error) == false && edited == null,
+            "BL4 item: part id past the stored field refused plainly");
+        Check(item.TryReplacePart(9, 42, out edited, out error) == false && edited == null,
+            "BL4 item: replacing a part slot that does not exist refused");
+
+        Check(item.TrySetPartValue(1, 99, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var valued, out error) == true &&
+              valued.Parts[1].Value == 99,
+            "BL4 item: part value edit re-decodes with the new value");
+        Check(item.TrySetPartValue(0, 99, out edited, out error) == false && edited == null,
+            "BL4 item: value edit on a plain part refused plainly");
+        Check(item.TrySetPartListValue(2, 1, 201, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var listed, out error) == true &&
+              listed.Parts[2].Values[1].Value == 201 &&
+              listed.Parts[2].Values[0].Value == 84,
+            "BL4 item: part list value edit re-decodes, siblings untouched");
+
+        Check(item.TryAddPart(15, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var added, out error) == true &&
+              added.Parts.Count == 4 && added.Parts[3].PartId == 15 &&
+              added.Level == 50,
+            "BL4 item: added plain part re-decodes in the part block");
+        Check(item.TryRemovePart(1, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var removed, out error) == true &&
+              removed.Parts.Count == 2 && removed.Parts[1].PartId == 243,
+            "BL4 item: removed part re-decodes with the rest intact");
+        Check(item.TryRemovePart(3, out edited, out error) == false && edited == null,
+            "BL4 item: removing a part slot that does not exist refused");
+
+        // A serial without the proven header shape still
+        // edits parts, but level is never guessed at.
+        Oak2Item bare;
+        Check(Oak2Item.TryParse(SyntheticSerial, out bare, out error) == true &&
+              bare.HasHeader == false && bare.Parts.Count == 3,
+            "BL4 item: unrecognised header still decodes its parts honestly");
+        Check(bare.TrySetLevel(50, out edited, out error) == false && edited == null,
+            "BL4 item: level edit without a proven header refused, never guessed");
+        Check(bare.TryReplacePart(0, 13, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var bareEdited, out error) == true &&
+              bareEdited.Parts[0].PartId == 13,
+            "BL4 item: part edit works without a proven header");
+        Check(Oak2Item.TryParse("@U!!!not a serial!!!", out bare, out error) == false && bare == null,
+            "BL4 item: garbage serial refused at parse, preserved as stored");
     }
 
     private static void RunBl4AccountTests()
