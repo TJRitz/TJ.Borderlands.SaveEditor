@@ -156,6 +156,34 @@ internal static partial class Program
               == "Barrel",
             "Part type reads Barrel for picker grouping");
 
+        // Real serials from Terry's own saves whose bogocrypt
+        // seeds have the top bit set. The seed shift is
+        // arithmetic; an unsigned shift garbles about half of
+        // all real gear and fails these checksums.
+        byte[] realBl3 = HexBytes(
+            "04ce50df0f3f83c27f8a33030b0cdb0abc3ac6289b71bba4c6");
+        var realBl3Decoded = OakSerialCodec.TryDecode(
+            GameKind.Borderlands3, realBl3, out reason);
+        Check(OakSerialCodec.ChecksumValid(realBl3) &&
+              realBl3Decoded != null &&
+              realBl3Decoded.BalanceIndex == 1462 &&
+              realBl3Decoded.Level == 2 &&
+              realBl3Decoded.PartIndices.SequenceEqual(
+                  new[] { 5, 13, 66, 122, 6, 6, 124 }),
+            "Real BL3 serial with a top-bit seed decodes (Cash Money grenade)");
+        byte[] realWl = HexBytes(
+            "05fb2c7e1df702386c70dcf75fb0b3f51bdc534921");
+        var realWlDecoded = OakSerialCodec.TryDecode(
+            GameKind.Wonderlands, realWl, out reason);
+        Check(OakSerialCodec.ChecksumValid(realWl) &&
+              realWlDecoded != null &&
+              realWlDecoded.BalanceIndex == 445 &&
+              realWlDecoded.Level == 40 &&
+              realWlDecoded.ChaosTier == 0 &&
+              realWlDecoded.PartIndices.SequenceEqual(
+                  new[] { 3, 5, 9, 11 }),
+            "Real Wonderlands serial with a top-bit seed decodes (First Melee axe)");
+
         // Safe Load: v3 and corrupt serials preserve, never guess.
         var v3 = (byte[])bl3Serial.Clone();
         v3[0] = 3;

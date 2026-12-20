@@ -213,6 +213,92 @@ namespace TJ.Borderlands.SaveEdit
             get { return this.IsWonderlands == true ? "Enchantments" : "Anointments"; }
         }
 
+        // One anointment/enchantment slot, like the game:
+        // replace it in the picker, add one when the item has
+        // none, or remove it entirely.
+        public bool CanAddGeneric
+        {
+            get
+            {
+                return this.HasEditableSelection == true &&
+                       this.GenericRows.Count == 0;
+            }
+        }
+
+        public string AddGenericLabel
+        {
+            get
+            {
+                return this.IsWonderlands == true
+                    ? "Add Enchantment"
+                    : "Add Anointment";
+            }
+        }
+
+        public void AddGenericPart()
+        {
+            if (this.CanAddGeneric == false)
+            {
+                return;
+            }
+
+            var item = this._SelectedItem.Working;
+            var database = OakSerialDatabase.For(this._Game);
+            var pool = database.PoolForBalance(item.BalanceIndex);
+            int chosen = -1;
+            if (pool != null)
+            {
+                foreach (int index in pool.GenericIndices)
+                {
+                    string path = database.AssetPath(
+                        "InventoryGenericPartData", index);
+                    if (path != null &&
+                        OakItemNames.IsMayhemGenericPart(path) == false)
+                    {
+                        chosen = index;
+                        break;
+                    }
+                }
+            }
+
+            if (chosen < 0)
+            {
+                var category = database.Category("InventoryGenericPartData");
+                if (category != null)
+                {
+                    for (int index = 1; index <= category.Assets.Count; index++)
+                    {
+                        if (OakItemNames.IsMayhemGenericPart(
+                                category.Assets[index - 1]) == false)
+                        {
+                            chosen = index;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (chosen > 0 && item.GenericIndices.Count < 15)
+            {
+                item.GenericIndices.Add(chosen);
+                this.RebuildEditor();
+                this.RefreshAfterEdit();
+            }
+        }
+
+        public void RemoveGenericPart(OakPartRow row)
+        {
+            if (this.HasEditableSelection == false || row == null)
+            {
+                return;
+            }
+
+            this.GenericRows.Remove(row);
+            this.ApplyGenericRows();
+            this.RebuildEditor();
+            this.RefreshAfterEdit();
+        }
+
         public string SummaryText
         {
             get { return this._SummaryText; }
@@ -532,6 +618,8 @@ namespace TJ.Borderlands.SaveEdit
             this.GenericRows.Clear();
             this.WarningText = string.Empty;
             this.NotifyOfPropertyChange(nameof(HasEditableSelection));
+            this.NotifyOfPropertyChange(nameof(CanAddGeneric));
+            this.NotifyOfPropertyChange(nameof(AddGenericLabel));
             this.NotifyOfPropertyChange(nameof(SelectedName));
             this.NotifyOfPropertyChange(nameof(SelectedDetail));
             this.NotifyOfPropertyChange(nameof(SelectedLevel));
@@ -874,6 +962,7 @@ namespace TJ.Borderlands.SaveEdit
 
         private void RefreshWarning()
         {
+            this.NotifyOfPropertyChange(nameof(CanAddGeneric));
             int hybrids = 0;
             foreach (var row in this.PartRows)
             {

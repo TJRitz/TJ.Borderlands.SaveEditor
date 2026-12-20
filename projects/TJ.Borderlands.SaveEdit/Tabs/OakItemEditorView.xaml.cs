@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 
 namespace TJ.Borderlands.SaveEdit
@@ -7,6 +8,25 @@ namespace TJ.Borderlands.SaveEdit
         public OakItemEditorView()
         {
             this.InitializeComponent();
+        }
+
+        private void OnAddGenericClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.AddGenericPart();
+            }
+        }
+
+        private void OnRemoveGenericClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            var button = sender as Button;
+            if (viewModel != null && button != null)
+            {
+                viewModel.RemoveGenericPart(button.Tag as OakPartRow);
+            }
         }
     }
 }

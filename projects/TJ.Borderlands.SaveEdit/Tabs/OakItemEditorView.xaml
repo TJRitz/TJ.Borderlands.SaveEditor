@@ -108,6 +108,7 @@
                             <ColumnDefinition Width="190" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="90" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
                         <ComboBox Grid.Column="1"
@@ -126,9 +127,15 @@
                         <TextBlock Grid.Column="2" Text="{Binding Path=WarningText}" Margin="10,0,0,0"
                                    VerticalAlignment="Center" TextWrapping="Wrap"
                                    Foreground="{DynamicResource TjTextMuted}" />
+                        <Button Grid.Column="3" Content="Remove" Margin="10,0,0,0"
+                                Tag="{Binding}" Click="OnRemoveGenericClick" />
                     </Grid>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        <Button Content="{Binding Path=AddGenericLabel}" Margin="0,6,0,0"
+                HorizontalAlignment="Left" Padding="14,4,14,4"
+                IsEnabled="{Binding Path=CanAddGeneric}"
+                Click="OnAddGenericClick" />
     </StackPanel>
 </UserControl>

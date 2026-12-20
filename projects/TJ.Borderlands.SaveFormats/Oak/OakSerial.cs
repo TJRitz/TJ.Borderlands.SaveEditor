@@ -531,10 +531,14 @@ namespace TJ.Borderlands.SaveFormats.Oak
 
         // Bogocrypt: XOR with a seeded stream, then rotate.
         // The same transform the BL2/TPS packed items use.
+        // The seed shift is arithmetic (signed): with an
+        // unsigned shift, every serial whose seed has the top
+        // bit set — about half of real BL3/Wonderlands gear —
+        // decrypts to garbage and fails its checksum.
         internal static byte[] BogocryptDecrypt(uint seed, byte[] data)
         {
             var temp = (byte[])data.Clone();
-            uint xor = seed >> 5;
+            uint xor = (uint)((int)seed >> 5);
             for (int i = 0; i < temp.Length; i++)
             {
                 xor = (uint)(((ulong)xor * 0x10A860C1UL) % 0xFFFFFFFBUL);
