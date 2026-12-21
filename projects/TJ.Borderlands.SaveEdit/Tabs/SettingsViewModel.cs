@@ -70,6 +70,7 @@ namespace TJ.Borderlands.SaveEdit
             "Profile",
             "Mods",
             "Updates",
+            "FAQ",
         };
 
         private static readonly string[] _ThemeOptionValues = new[]
@@ -2309,6 +2310,16 @@ namespace TJ.Borderlands.SaveEdit
             {
                 this.SetHidden("Updates", value);
                 this.NotifyOfPropertyChange(nameof(HideUpdates));
+            }
+        }
+
+        public bool HideFaq
+        {
+            get { return this.GetHidden("FAQ"); }
+            set
+            {
+                this.SetHidden("FAQ", value);
+                this.NotifyOfPropertyChange(nameof(HideFaq));
             }
         }
 

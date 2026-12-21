@@ -663,6 +663,10 @@
                       Margin="0,2,0,2"
                       Foreground="{DynamicResource TjText}"
                       IsChecked="{Binding Path=HideUpdates, Mode=TwoWay}" />
+            <CheckBox Content="FAQ"
+                      Margin="0,2,0,2"
+                      Foreground="{DynamicResource TjText}"
+                      IsChecked="{Binding Path=HideFaq, Mode=TwoWay}" />
             <CheckBox Content="Error Log"
                       Margin="0,2,0,2"
                       Foreground="{DynamicResource TjText}"

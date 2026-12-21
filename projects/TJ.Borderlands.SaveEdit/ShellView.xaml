@@ -237,6 +237,8 @@
                               Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideMods, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
                 <ComboBoxItem Content="Updates"
                               Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideUpdates, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
+                <ComboBoxItem Content="FAQ"
+                              Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideFaq, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
                 <ComboBoxItem Content="Settings" />
                 <ComboBoxItem Content="Error Log"
                               Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideErrorLog, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
@@ -578,6 +580,8 @@
                          Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideMods, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
             <ListBoxItem Content="Updates"
                          Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideUpdates, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
+            <ListBoxItem Content="FAQ"
+                         Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideFaq, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />
             <ListBoxItem Content="Settings" />
             <ListBoxItem Content="Error Log"
                          Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=HideErrorLog, Converter={StaticResource InverseBooleanToVisibilityConverter1}}" />

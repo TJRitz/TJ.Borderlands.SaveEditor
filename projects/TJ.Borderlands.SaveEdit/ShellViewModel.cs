@@ -52,6 +52,7 @@ namespace TJ.Borderlands.SaveEdit
         private TJRecommendationsViewModel _TJRecommendations;
         private FastTravelViewModel _FastTravel;
         private AboutViewModel _About;
+        private FaqViewModel _Faq;
         private ErrorLogViewModel _ErrorLog;
         private MissionViewModel _Mission;
         private SkillsViewModel _Skills;
@@ -182,6 +183,20 @@ namespace TJ.Borderlands.SaveEdit
             {
                 this._About = value;
                 this.NotifyOfPropertyChange(nameof(About));
+            }
+        }
+
+        // FAQ is its own section (Terry, 2026-12-21), right
+        // after Updates so people find it without hunting.
+        [TjImport(typeof(FaqViewModel))]
+        public FaqViewModel Faq
+        {
+            get { return this._Faq; }
+
+            set
+            {
+                this._Faq = value;
+                this.NotifyOfPropertyChange(nameof(Faq));
             }
         }
 
@@ -625,8 +640,9 @@ namespace TJ.Borderlands.SaveEdit
         private const int SectionProfile = 3;
         private const int SectionMods = 4; // Game Patches + Text Mods + SDK Mods (2026-12-05)
         private const int SectionUpdates = 5;
-        private const int SectionSettings = 6;
-        private const int SectionErrorLog = 7; // own section (Terry, 2026-12-03): buried at the bottom of Updates, nobody would find it
+        private const int SectionFaq = 6; // own section (Terry, 2026-12-21)
+        private const int SectionSettings = 7;
+        private const int SectionErrorLog = 8; // own section (Terry, 2026-12-03): buried at the bottom of Updates, nobody would find it
         private bool _steamCloudWarningShown;
         private bool _IsHybridSelected;
         private bool _IsTJRecommendationsSelected;
@@ -2140,6 +2156,7 @@ namespace TJ.Borderlands.SaveEdit
                                string.IsNullOrEmpty(this._ProfilePath) == false;
                     case SectionMods:
                     case SectionUpdates:
+                    case SectionFaq:
                     case SectionSettings:
                     case SectionErrorLog:
                         return true;
@@ -2170,6 +2187,7 @@ namespace TJ.Borderlands.SaveEdit
                 return this._SelectedSectionIndex != SectionProfile &&
                        this._SelectedSectionIndex != SectionMods &&
                        this._SelectedSectionIndex != SectionUpdates &&
+                       this._SelectedSectionIndex != SectionFaq &&
                        this._SelectedSectionIndex != SectionSettings &&
                        this._SelectedSectionIndex != SectionErrorLog;
             }
@@ -2337,6 +2355,7 @@ namespace TJ.Borderlands.SaveEdit
                 case SectionProfile: return this._ProfileSection;
                 case SectionMods: return this._Mods;
                 case SectionUpdates: return this._About;
+                case SectionFaq: return this._Faq;
                 case SectionSettings: return this._Settings;
                 case SectionErrorLog: return this._ErrorLog;
                 default: return null;

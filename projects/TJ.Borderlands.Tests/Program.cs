@@ -4569,7 +4569,7 @@ private static void RunTpsStatTests()
             "consolidation: Black Market lives in the Profile section (restructure)");
         Check(
             shellVm.Contains("SectionMods = 4") &&
-            shellVm.Contains("SectionSettings = 6") &&
+            shellVm.Contains("SectionSettings = 7") &&
             shellVm.Contains("_SelectedSectionIndex = 5"),
             "consolidation: seven sections with Mods, startup still opens Updates");
 
@@ -4923,8 +4923,8 @@ private static void RunTpsStatTests()
                 shellVmText.Contains("SectionProfile = 3") &&
                 shellVmText.Contains("SectionMods = 4") &&
                 shellVmText.Contains("SectionUpdates = 5") &&
-                shellVmText.Contains("SectionSettings = 6") &&
-                shellVmText.Contains("SectionErrorLog = 7"),
+                shellVmText.Contains("SectionSettings = 7") &&
+                shellVmText.Contains("SectionErrorLog = 8"),
                 "restructure: seven sections in order (Mods before Updates)");
             Check(
                 shellView.Contains("RawPropertyGrid") == false &&
@@ -5188,7 +5188,7 @@ private static void RunTpsStatTests()
                 shellXamlArrow.Contains("Value=\"1.5,0,0,0\"") == false,
                 "save library arrow: ink block centered in the box by construction, no transforms");
             Check(
-                File.ReadAllText(root + "/ShellViewModel.cs").Contains("SectionErrorLog = 7") &&
+                File.ReadAllText(root + "/ShellViewModel.cs").Contains("SectionErrorLog = 8") &&
                 shellXamlArrow.Contains("Content=\"Error Log\"") &&
                 File.ReadAllText(root + "/Tabs/AboutView.xaml").Contains("ErrorLogHost") == false &&
                 updaterHealText.Contains("spacedBase"),
@@ -5487,6 +5487,7 @@ private static void RunTpsStatTests()
         RunOakWonderlandsTests();
         RunOakSerialTests();
         RunBl4Tests();
+        RunFaqTests();
 
         Console.WriteLine(
             string.Format("=== TOTAL: {0}/{1} checks passed, {2} skipped, {3} pending ===", _Checks - _Failures - _Pendings, _Checks, _Skips, _Pendings));
@@ -6154,6 +6155,32 @@ private static void RunTpsStatTests()
     // reproduce his exact case through the editor's own load path and
     // the new parent routing, then round-trip the edited save through
     // the editor's writer and parser.
+    // FAQ section (Terry, 2026-12-21): its own section in the
+    // editor after Updates, hideable in Settings, short plain
+    // answers including the game cap.
+    private static void RunFaqTests()
+    {
+        var root = RepoPaths.Root + "/projects/TJ.Borderlands.SaveEdit";
+        var faqVm = File.ReadAllText(root + "/Tabs/FaqViewModel.cs");
+        var shellVm = File.ReadAllText(root + "/ShellViewModel.cs");
+        var shellView = File.ReadAllText(root + "/ShellView.xaml");
+        Check(
+            faqVm.Contains("Which games can you edit?") &&
+            faqVm.Contains("63 parts and 15 anointments") &&
+            faqVm.Contains("anything higher would crash the game") &&
+            faqVm.Contains("Part 1, Part 2") &&
+            faqVm.Contains("Create Weapon") &&
+            faqVm.Contains("backed up automatically"),
+            "FAQ answers cover games, backups, hybrid cap, BL4 parts, Create Weapon");
+        Check(
+            shellVm.Contains("SectionFaq = 6") &&
+            shellVm.Contains("case SectionFaq: return this._Faq;") &&
+            shellView.Contains("Content=\"FAQ\"") &&
+            File.ReadAllText(root + "/Tabs/SettingsViewModel.cs").Contains("HideFaq"),
+            "FAQ is its own section after Updates and hideable in Settings");
+    }
+
+
     private static void RunRealSaveTests()
     {
         string path = RepoPaths.LocalFixture("nesmaniac-test/Save0001.sav");

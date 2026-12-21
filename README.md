@@ -157,6 +157,8 @@ Every push runs the test harness in CI (the Tests workflow): 800+ behavior check
 
 ## FAQ
 
+The same FAQ lives in the editor as its own section, right after Updates.
+
 **Which games can you edit?**
 Borderlands 1, Borderlands 2, The Pre-Sequel, Borderlands 3, Wonderlands, and Borderlands 4, in the same Character, Inventory, Progress, and Profile sections.
 

@@ -1,0 +1,63 @@
+<UserControl x:Class="TJ.Borderlands.SaveEdit.FaqView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             mc:Ignorable="d"
+             d:DesignHeight="500"
+             d:DesignWidth="500">
+    <d:DesignerProperties.DesignStyle>
+        <Style TargetType="UserControl">
+            <Setter Property="Background"
+                    Value="White" />
+        </Style>
+    </d:DesignerProperties.DesignStyle>
+    <UserControl.Resources>
+        <Style x:Key="FaqCardStyle"
+               TargetType="{x:Type Border}">
+            <Setter Property="Background"
+                    Value="{DynamicResource TjSurface}" />
+            <Setter Property="BorderBrush"
+                    Value="{DynamicResource TjBorder}" />
+            <Setter Property="BorderThickness"
+                    Value="1" />
+            <Setter Property="CornerRadius"
+                    Value="8" />
+            <Setter Property="Padding"
+                    Value="12" />
+            <Setter Property="Margin"
+                    Value="0,0,0,12" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer Background="{DynamicResource TjBackground}"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12,8,12,12">
+            <TextBlock Text="FAQ"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TjText}" />
+            <TextBlock Text="Common questions, short answers."
+                       Margin="0,2,0,12"
+                       Foreground="{DynamicResource TjTextMuted}" />
+            <ItemsControl ItemsSource="{Binding Path=Entries}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource FaqCardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Path=Question}"
+                                           FontWeight="Bold"
+                                           FontSize="14"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TjAccent}" />
+                                <TextBlock Text="{Binding Path=Answer}"
+                                           Margin="0,4,0,0"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TjText}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
