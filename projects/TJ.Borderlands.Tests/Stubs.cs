@@ -242,6 +242,11 @@ namespace TJ.Borderlands.SaveEdit
     // itself is compiled for real (BL1 patch tests).
     internal static class SettingsViewModel
     {
+        internal static bool CurrentShowWeaponCard { get { return true; } }
+        internal static string CurrentWeaponCardStyle { get { return "Original Game"; } }
+        internal static bool CurrentWeaponCardIcons { get { return true; } }
+        internal static bool CurrentWeaponCardCompact { get { return false; } }
+
         internal static bool CurrentSyncAllCapChosen
         {
             get { return false; }
