@@ -28,6 +28,35 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        private void OnAddPartClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.AddPart();
+            }
+        }
+
+        private void OnDuplicatePartClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            var button = sender as Button;
+            if (viewModel != null && button != null)
+            {
+                viewModel.DuplicatePart(button.Tag as OakPartRow);
+            }
+        }
+
+        private void OnRemovePartClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            var button = sender as Button;
+            if (viewModel != null && button != null)
+            {
+                viewModel.RemovePart(button.Tag as OakPartRow);
+            }
+        }
+
         private void OnAddGenericClick(object sender, RoutedEventArgs e)
         {
             var viewModel = this.DataContext as OakItemEditorViewModel;

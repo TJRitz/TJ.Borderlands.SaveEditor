@@ -303,5 +303,49 @@ internal static partial class Program
         Check(appendedItems[0].SerialBytes.SequenceEqual(bl3Serial) &&
               appendedItems[1].SerialBytes.SequenceEqual(untouchedSerial),
             "Appending a created weapon leaves existing items byte-identical");
+
+        // Hybrid stacking: every slot the format can store
+        // is usable, duplicates included. 63 parts (6-bit
+        // count) and 15 generic parts (4-bit count)
+        // round-trip in both games; one past the format
+        // ceiling refuses plainly instead of wrapping.
+        foreach (var stacked in new[]
+                 {
+                     SyntheticBl3Item(), SyntheticWlItem(),
+                 })
+        {
+            int part = stacked.PartIndices[0];
+            int generic = stacked.GenericIndices[0];
+            stacked.PartIndices = Enumerable.Repeat(
+                part, OakSerialCodec.MaxPartCount).ToList();
+            stacked.GenericIndices = Enumerable.Repeat(
+                generic, OakSerialCodec.MaxGenericCount).ToList();
+            var stackedDecoded = OakSerialCodec.TryDecode(
+                stacked.Game,
+                OakSerialCodec.EncodeEdited(stacked), out reason);
+            Check(stackedDecoded != null &&
+                  stackedDecoded.PartIndices.Count ==
+                      OakSerialCodec.MaxPartCount &&
+                  stackedDecoded.PartIndices.All(i => i == part) &&
+                  stackedDecoded.GenericIndices.Count ==
+                      OakSerialCodec.MaxGenericCount,
+                "Hybrid stack fills every " + stacked.Game +
+                " format slot: 63 duplicate parts, 15 generics");
+            stacked.PartIndices.Add(part);
+            bool refused = false;
+            try { OakSerialCodec.EncodeEdited(stacked); }
+            catch (InvalidOperationException) { refused = true; }
+            Check(refused,
+                "One part past the " + stacked.Game +
+                " format ceiling refuses instead of wrapping");
+            stacked.PartIndices.RemoveAt(stacked.PartIndices.Count - 1);
+            stacked.GenericIndices.Add(generic);
+            refused = false;
+            try { OakSerialCodec.EncodeEdited(stacked); }
+            catch (InvalidOperationException) { refused = true; }
+            Check(refused,
+                "One generic past the " + stacked.Game +
+                " format ceiling refuses instead of wrapping");
+        }
     }
 }

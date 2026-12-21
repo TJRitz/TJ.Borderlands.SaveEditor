@@ -96,37 +96,7 @@
                             <ColumnDefinition Width="190" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="240" />
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
-                        <ComboBox Grid.Column="1"
-                                  ItemsSource="{Binding Path=Choices}"
-                                  SelectedItem="{Binding Path=SelectedChoice, Mode=TwoWay}">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{Binding Path=DisplayName}" />
-                                        <TextBlock Text="{Binding Path=PoolText}" Margin="10,0,0,0"
-                                                   Foreground="{DynamicResource TjTextMuted}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                        <TextBlock Grid.Column="2" Text="{Binding Path=WarningText}" Margin="10,0,0,0"
-                                   VerticalAlignment="Center" TextWrapping="Wrap"
-                                   Foreground="{DynamicResource TjTextMuted}" />
-                    </Grid>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-        <TextBlock Text="{Binding Path=GenericLabel}" FontWeight="Bold" Margin="0,10,0,4" />
-        <ItemsControl ItemsSource="{Binding Path=GenericRows}" IsEnabled="{Binding Path=HasEditableSelection}">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Grid Margin="0,2,0,2">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="190" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="90" />
                             <ColumnDefinition Width="90" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
@@ -146,7 +116,57 @@
                         <TextBlock Grid.Column="2" Text="{Binding Path=WarningText}" Margin="10,0,0,0"
                                    VerticalAlignment="Center" TextWrapping="Wrap"
                                    Foreground="{DynamicResource TjTextMuted}" />
-                        <Button Grid.Column="3" Content="Remove" Margin="10,0,0,0"
+                        <Button Grid.Column="3" Content="Duplicate" Margin="10,0,0,0"
+                                Tag="{Binding}" Click="OnDuplicatePartClick" />
+                        <Button Grid.Column="4" Content="Remove" Margin="10,0,0,0"
+                                Tag="{Binding}" Click="OnRemovePartClick" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+            <Button Content="Add Part" Padding="14,4,14,4"
+                    IsEnabled="{Binding Path=CanAddPart}"
+                    Click="OnAddPartClick" />
+            <Label Content="Stack Count" Margin="16,0,0,0" VerticalAlignment="Center" />
+            <TextBox Width="160" Margin="8,0,0,0" VerticalAlignment="Center"
+                     Text="{Binding Path=StackCountText, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Copies Per Add / Duplicate. No Editor Limit."
+                       Margin="10,0,0,0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TjTextMuted}" />
+        </StackPanel>
+        <TextBlock Text="{Binding Path=GenericLabel}" FontWeight="Bold" Margin="0,10,0,4" />
+        <ItemsControl ItemsSource="{Binding Path=GenericRows}" IsEnabled="{Binding Path=HasEditableSelection}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,2,0,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="90" />
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding Path=Choices}"
+                                  SelectedItem="{Binding Path=SelectedChoice, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Path=DisplayName}" />
+                                        <TextBlock Text="{Binding Path=PoolText}" Margin="10,0,0,0"
+                                                   Foreground="{DynamicResource TjTextMuted}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Grid.Column="2" Text="{Binding Path=WarningText}" Margin="10,0,0,0"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TjTextMuted}" />
+                        <Button Grid.Column="3" Content="Duplicate" Margin="10,0,0,0"
+                                Tag="{Binding}" Click="OnDuplicatePartClick" />
+                        <Button Grid.Column="4" Content="Remove" Margin="10,0,0,0"
                                 Tag="{Binding}" Click="OnRemoveGenericClick" />
                     </Grid>
                 </DataTemplate>

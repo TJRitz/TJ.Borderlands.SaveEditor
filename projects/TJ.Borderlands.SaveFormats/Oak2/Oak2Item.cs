@@ -410,6 +410,68 @@ namespace TJ.Borderlands.SaveFormats
             return TryGate(edited, out serial, out error);
         }
 
+        // Hybrid stacking: add the same plain part as many
+        // times as asked. The Borderlands 4 serial is a
+        // token stream with no part-count field, so the
+        // editor sets no limit of its own here; the game
+        // decides what it accepts in game. One gate proves
+        // the whole stack decodes back exactly.
+        public bool TryAddParts(long partId, long count, out string serial, out string error)
+        {
+            serial = null;
+            if (count < 1)
+            {
+                error = "Stack count must be at least 1, so nothing was changed.";
+                return false;
+            }
+            if (CheckStored(partId, "A part id", out error) == false)
+            {
+                return false;
+            }
+            var edited = this.CloneTokens();
+            int insertAt = edited.Count;
+            if (this.Parts.Count > 0)
+            {
+                insertAt = this.Parts[this.Parts.Count - 1].TokenIndex + 1;
+            }
+            for (long i = 0; i < count; i++)
+            {
+                edited.Insert(insertAt, new Oak2SerialToken
+                {
+                    Kind = Oak2SerialTokenKind.Part,
+                    PartKind = Oak2SerialPartKind.None,
+                    PartIndex = partId,
+                });
+            }
+            return TryGate(edited, out serial, out error);
+        }
+
+        // Duplicate an existing part (value and value list
+        // included) as many times as asked, right after the
+        // original. No editor limit; see TryAddParts.
+        public bool TryDuplicatePart(int partOrdinal, long count, out string serial, out string error)
+        {
+            serial = null;
+            error = null;
+            if (count < 1)
+            {
+                error = "Stack count must be at least 1, so nothing was changed.";
+                return false;
+            }
+            if (partOrdinal < 0 || partOrdinal >= this.Parts.Count)
+            {
+                error = "That part slot does not exist on this item, so nothing was changed.";
+                return false;
+            }
+            var edited = this.CloneTokens();
+            int tokenIndex = this.Parts[partOrdinal].TokenIndex;
+            for (long i = 0; i < count; i++)
+            {
+                edited.Insert(tokenIndex + 1, Clone(edited[tokenIndex]));
+            }
+            return TryGate(edited, out serial, out error);
+        }
+
         public bool TryRemovePart(int partOrdinal, out string serial, out string error)
         {
             serial = null;

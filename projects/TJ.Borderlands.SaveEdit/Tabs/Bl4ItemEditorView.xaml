@@ -40,6 +40,7 @@
                             <ColumnDefinition Width="170" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="90" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
                         <TextBlock Grid.Column="1" Text="{Binding Path=KindText}"
@@ -59,7 +60,9 @@
                             <TextBox Width="220" Text="{Binding Path=ValuesText, UpdateSourceTrigger=LostFocus}"
                                      Visibility="{Binding Path=HasValues, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         </StackPanel>
-                        <Button Grid.Column="4" Content="Remove" Margin="10,0,0,0"
+                        <Button Grid.Column="4" Content="Duplicate" Margin="10,0,0,0"
+                                Tag="{Binding}" Click="OnDuplicatePartClick" />
+                        <Button Grid.Column="5" Content="Remove" Margin="10,0,0,0"
                                 Tag="{Binding}" Click="OnRemovePartClick" />
                     </Grid>
                 </DataTemplate>
@@ -71,6 +74,12 @@
                                    Value="{Binding Path=NewPartId, UpdateSourceTrigger=PropertyChanged}" />
             <Button Content="Add Plain Part" Margin="10,0,0,0" Padding="14,4,14,4"
                     Click="OnAddPartClick" />
+            <Label Content="Stack Count" Margin="16,0,0,0" VerticalAlignment="Center" />
+            <TextBox Width="160" Margin="8,0,0,0" VerticalAlignment="Center"
+                     Text="{Binding Path=StackCountText, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Text="Copies Per Add / Duplicate. No Editor Limit."
+                       Margin="10,0,0,0" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TjTextMuted}" />
         </StackPanel>
         <TextBlock Text="{Binding Path=StatusText}" TextWrapping="Wrap" Margin="0,8,0,0"
                    Foreground="{DynamicResource TjTextMuted}" />

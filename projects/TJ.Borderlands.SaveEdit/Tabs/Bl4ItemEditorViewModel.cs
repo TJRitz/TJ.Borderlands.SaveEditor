@@ -146,6 +146,7 @@ namespace TJ.Borderlands.SaveEdit
         private string _StatusText = string.Empty;
         private int _Level;
         private int _NewPartId = 1;
+        private string _StackCountText = "1";
         private bool _Loading;
 
         public ObservableCollection<Bl4PartRow> PartRows { get; } =
@@ -233,6 +234,32 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        public string StackCountText
+        {
+            get { return this._StackCountText; }
+            set
+            {
+                if (this._StackCountText != value)
+                {
+                    this._StackCountText = value;
+                    this.NotifyOfPropertyChange(nameof(StackCountText));
+                }
+            }
+        }
+
+        private long StackCount
+        {
+            get
+            {
+                long count;
+                return long.TryParse(
+                           (this._StackCountText ?? string.Empty).Trim(),
+                           out count) == true && count > 0
+                    ? count
+                    : 1;
+            }
+        }
+
         public void SetRow(Bl4SerialRow row)
         {
             this._Row = row;
@@ -277,6 +304,7 @@ namespace TJ.Borderlands.SaveEdit
                 this.DetailText =
                     "Part names, manufacturer and rarity live in Borderlands 4 game data I do not have yet — I do not own the game — so parts are labelled Part 1, Part 2 and so on with their stored ids, never invented names. " +
                     "Every edit has to round-trip through my serial codec before it sticks; a refused edit changes nothing. " +
+                    "Hybrid stacking: add and duplicate parts freely, duplicates included — stack barrels on barrels. The editor sets no limit of its own; the game decides what it accepts and may ignore, drop or crash on a stack it cannot handle. " +
                     "Whether the game accepts a part it did not roll is an in-game question this panel cannot prove.";
                 this._Level = item.HasHeader ? (int)item.Level : 0;
                 this.NotifyOfPropertyChange(nameof(Level));
@@ -412,10 +440,25 @@ namespace TJ.Borderlands.SaveEdit
                 return;
             }
             string serial, error;
-            this._Item.TryAddPart(this._NewPartId, out serial, out error);
+            long count = this.StackCount;
+            this._Item.TryAddParts(this._NewPartId, count, out serial, out error);
             this.Apply(serial, error,
-                "Added plain part id " + this._NewPartId +
-                ", proven by serial round-trip. Whether the game keeps it is unproven until tested in game. Save to write it.");
+                "Added " + count + " copie(s) of plain part id " + this._NewPartId +
+                ", proven by serial round-trip. The editor set no limit; whether the game keeps the stack is unproven until tested in game. Save to write it.");
+        }
+
+        public void DuplicatePart(Bl4PartRow row)
+        {
+            if (this._Item == null || row == null)
+            {
+                return;
+            }
+            string serial, error;
+            long count = this.StackCount;
+            this._Item.TryDuplicatePart(row.Ordinal, count, out serial, out error);
+            this.Apply(serial, error,
+                "Stacked " + count + " more copie(s) of Part " + (row.Ordinal + 1) +
+                ", proven by serial round-trip. The editor set no limit; whether the game keeps the stack is unproven until tested in game. Save to write it.");
         }
 
         public void RemovePart(Bl4PartRow row)

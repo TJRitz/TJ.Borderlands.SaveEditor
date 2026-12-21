@@ -291,6 +291,26 @@ internal static partial class Program
             "BL4 item: part edit works without a proven header");
         Check(Oak2Item.TryParse("@U!!!not a serial!!!", out bare, out error) == false && bare == null,
             "BL4 item: garbage serial refused at parse, preserved as stored");
+
+        // Hybrid stacking: no editor limit. A thousand
+        // added copies and a hundred duplicates of a
+        // value-carrying part round-trip exactly; the game
+        // decides what it accepts in game.
+        Check(item.TryAddParts(15, 1000, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var stacked, out error) == true &&
+              stacked.Parts.Count == 1003 &&
+              stacked.Parts[1002].PartId == 15,
+            "BL4 item: 1000 stacked plain parts re-decode, no editor limit");
+        Check(item.TryDuplicatePart(1, 100, out edited, out error) == true &&
+              Oak2Item.TryParse(edited, out var duplicated, out error) == true &&
+              duplicated.Parts.Count == 103 &&
+              duplicated.Parts[1].PartId == 247 &&
+              duplicated.Parts[100].PartId == 247 &&
+              duplicated.Parts[100].Value == duplicated.Parts[1].Value,
+            "BL4 item: 100 duplicates of a value part keep id and value");
+        Check(item.TryAddParts(15, 0, out edited, out error) == false &&
+              edited == null,
+            "BL4 item: stack count below 1 refused plainly");
     }
 
     private static void RunBl4AccountTests()

@@ -144,6 +144,16 @@ namespace TJ.Borderlands.SaveFormats.Oak
 
     public static class OakSerialCodec
     {
+        // The serial format itself stores the part count in
+        // 6 bits and the generic-part count in 4 bits, so
+        // 63 parts and 15 generic parts are the format's own
+        // ceiling. The editor sets no lower limit of its
+        // own: hybrid stacking may use every slot the
+        // format can store, duplicates included, and the
+        // game decides what it accepts in game.
+        public const int MaxPartCount = 63;
+        public const int MaxGenericCount = 15;
+
         // Decode a serial. Returns null and sets reason when
         // the serial must be preserved untouched instead
         // (old format, newer database than the tables know,
@@ -501,7 +511,18 @@ namespace TJ.Borderlands.SaveFormats.Oak
             writer.Write(item.Level & 0x7F, 7);
 
             var parts = item.PartIndices ?? new List<int>();
-            writer.Write(parts.Count & 0x3F, 6);
+            if (parts.Count > MaxPartCount)
+            {
+                throw new InvalidOperationException(
+                    "This item carries " + parts.Count + " parts, but the " +
+                    "Borderlands 3 / Wonderlands serial stores the part " +
+                    "count in 6 bits, so " + MaxPartCount + " is the most " +
+                    "the format itself can hold. Remove " +
+                    (parts.Count - MaxPartCount) + " part(s) and save again; " +
+                    "nothing was written.");
+            }
+
+            writer.Write(parts.Count, 6);
             if (parts.Count > 0)
             {
                 int partBits = Bits(database, item.PartCategory, item.DatabaseVersion);
@@ -512,7 +533,18 @@ namespace TJ.Borderlands.SaveFormats.Oak
             }
 
             var generics = item.GenericIndices ?? new List<int>();
-            writer.Write(generics.Count & 0xF, 4);
+            if (generics.Count > MaxGenericCount)
+            {
+                throw new InvalidOperationException(
+                    "This item carries " + generics.Count + " anointment / " +
+                    "enchantment parts, but the serial stores that count " +
+                    "in 4 bits, so " + MaxGenericCount + " is the most the " +
+                    "format itself can hold. Remove " +
+                    (generics.Count - MaxGenericCount) +
+                    " and save again; nothing was written.");
+            }
+
+            writer.Write(generics.Count, 4);
             if (generics.Count > 0)
             {
                 int genericBits = Bits(

@@ -173,6 +173,7 @@ namespace TJ.Borderlands.SaveEdit
         private OakTierChoice _SelectedMayhem;
         private OakTierChoice _SelectedChaosTier;
         private OakCreateChoice _SelectedCreateChoice;
+        private string _StackCountText = "1";
         private OakItemLocation _CreateLocation = OakItemLocation.Backpack;
         private bool _HasSave;
 
@@ -234,15 +235,58 @@ namespace TJ.Borderlands.SaveEdit
             get { return this.IsWonderlands == true ? "Enchantments" : "Anointments"; }
         }
 
-        // One anointment/enchantment slot, like the game:
-        // replace it in the picker, add one when the item has
-        // none, or remove it entirely.
+        // Hybrid stacking: the editor sets no limit of its
+        // own. You can add, duplicate and remove parts and
+        // anointments/enchantments freely, duplicates
+        // included; the game decides what it accepts in
+        // game and may ignore, drop or crash on a stack it
+        // cannot handle. The only ceiling is the serial
+        // format itself (6-bit part count, 4-bit generic
+        // count), and that is said plainly, never assumed
+        // lower.
+        public string StackCountText
+        {
+            get { return this._StackCountText; }
+            set
+            {
+                if (this._StackCountText != value)
+                {
+                    this._StackCountText = value;
+                    this.NotifyOfPropertyChange(nameof(StackCountText));
+                }
+            }
+        }
+
+        private long StackCount
+        {
+            get
+            {
+                long count;
+                return long.TryParse(
+                           (this._StackCountText ?? string.Empty).Trim(),
+                           out count) == true && count > 0
+                    ? count
+                    : 1;
+            }
+        }
+
+        public bool CanAddPart
+        {
+            get
+            {
+                return this.HasEditableSelection == true &&
+                       this._SelectedItem.Working.PartIndices.Count <
+                           OakSerialCodec.MaxPartCount;
+            }
+        }
+
         public bool CanAddGeneric
         {
             get
             {
                 return this.HasEditableSelection == true &&
-                       this.GenericRows.Count == 0;
+                       this._SelectedItem.Working.GenericIndices.Count <
+                           OakSerialCodec.MaxGenericCount;
             }
         }
 
@@ -267,6 +311,20 @@ namespace TJ.Borderlands.SaveEdit
             var database = OakSerialDatabase.For(this._Game);
             var pool = database.PoolForBalance(item.BalanceIndex);
             int chosen = -1;
+            // Stacking: adding again duplicates the last
+            // anointment/enchantment already on the item, so
+            // the same one can be stacked as deep as the
+            // format holds; the picker can change any copy.
+            for (int i = item.GenericIndices.Count - 1; i >= 0; i--)
+            {
+                string existing = database.AssetPath(
+                    "InventoryGenericPartData", item.GenericIndices[i]);
+                if (OakItemNames.IsMayhemGenericPart(existing) == false)
+                {
+                    chosen = item.GenericIndices[i];
+                    break;
+                }
+            }
             if (pool != null)
             {
                 foreach (int index in pool.GenericIndices)
@@ -299,9 +357,16 @@ namespace TJ.Borderlands.SaveEdit
                 }
             }
 
-            if (chosen > 0 && item.GenericIndices.Count < 15)
+            if (chosen > 0)
             {
-                item.GenericIndices.Add(chosen);
+                long room = OakSerialCodec.MaxGenericCount -
+                            item.GenericIndices.Count;
+                long add = Math.Min(this.StackCount, room);
+                for (long i = 0; i < add; i++)
+                {
+                    item.GenericIndices.Add(chosen);
+                }
+
                 this.RebuildEditor();
                 this.RefreshAfterEdit();
             }
@@ -318,6 +383,96 @@ namespace TJ.Borderlands.SaveEdit
             this.ApplyGenericRows();
             this.RebuildEditor();
             this.RefreshAfterEdit();
+        }
+
+        public void AddPart()
+        {
+            if (this.CanAddPart == false)
+            {
+                return;
+            }
+
+            var item = this._SelectedItem.Working;
+            int chosen = item.PartIndices.Count > 0
+                ? item.PartIndices[item.PartIndices.Count - 1]
+                : -1;
+            if (chosen < 0)
+            {
+                var database = OakSerialDatabase.For(this._Game);
+                var pool = database.PoolForBalance(item.BalanceIndex);
+                if (pool != null && pool.PartIndices.Count > 0)
+                {
+                    chosen = pool.PartIndices[0];
+                }
+            }
+
+            if (chosen > 0)
+            {
+                long room = OakSerialCodec.MaxPartCount -
+                            item.PartIndices.Count;
+                long add = Math.Min(this.StackCount, room);
+                for (long i = 0; i < add; i++)
+                {
+                    item.PartIndices.Add(chosen);
+                }
+
+                this.RebuildEditor();
+                this.RefreshAfterEdit();
+            }
+        }
+
+        public void DuplicatePart(OakPartRow row)
+        {
+            if (this.HasEditableSelection == false || row == null ||
+                row.SelectedChoice == null)
+            {
+                return;
+            }
+
+            var item = this._SelectedItem.Working;
+            if (row.IsGeneric == true)
+            {
+                long room = OakSerialCodec.MaxGenericCount -
+                            item.GenericIndices.Count;
+                long add = Math.Min(this.StackCount, room);
+                for (long i = 0; i < add; i++)
+                {
+                    item.GenericIndices.Add(row.SelectedChoice.Index);
+                }
+            }
+            else
+            {
+                long room = OakSerialCodec.MaxPartCount -
+                            item.PartIndices.Count;
+                long add = Math.Min(this.StackCount, room);
+                int insertAt = Math.Min(
+                    row.Position + 1, item.PartIndices.Count);
+                for (long i = 0; i < add; i++)
+                {
+                    item.PartIndices.Insert(insertAt, row.SelectedChoice.Index);
+                }
+            }
+
+            this.RebuildEditor();
+            this.RefreshAfterEdit();
+        }
+
+        public void RemovePart(OakPartRow row)
+        {
+            if (this.HasEditableSelection == false || row == null ||
+                row.IsGeneric == true)
+            {
+                return;
+            }
+
+            var item = this._SelectedItem.Working;
+            if (row.Position >= 0 &&
+                row.Position < item.PartIndices.Count)
+            {
+                item.PartIndices.RemoveAt(row.Position);
+                this.RebuildEditor();
+                this.RefreshAfterEdit();
+            }
         }
 
         public string SummaryText
@@ -788,6 +943,7 @@ namespace TJ.Borderlands.SaveEdit
             this.NotifyOfPropertyChange(nameof(HasEditableSelection));
             this.NotifyOfPropertyChange(nameof(CanDuplicate));
             this.NotifyOfPropertyChange(nameof(CanAddGeneric));
+            this.NotifyOfPropertyChange(nameof(CanAddPart));
             this.NotifyOfPropertyChange(nameof(AddGenericLabel));
             this.NotifyOfPropertyChange(nameof(SelectedName));
             this.NotifyOfPropertyChange(nameof(SelectedDetail));
@@ -1132,6 +1288,7 @@ namespace TJ.Borderlands.SaveEdit
         private void RefreshWarning()
         {
             this.NotifyOfPropertyChange(nameof(CanAddGeneric));
+            this.NotifyOfPropertyChange(nameof(CanAddPart));
             int hybrids = 0;
             foreach (var row in this.PartRows)
             {
@@ -1149,11 +1306,28 @@ namespace TJ.Borderlands.SaveEdit
                 }
             }
 
-            this.WarningText = hybrids == 0
+            string stacking = this.HasEditableSelection == false
                 ? string.Empty
+                : "Hybrid Stacking: Add, Duplicate And Remove Parts And " +
+                  (this.IsWonderlands == true ? "Enchantments" : "Anointments") +
+                  " Freely, Duplicates Included — Stack Barrels On " +
+                  "Barrels. The Editor Sets No Limit Of " +
+                  "Its Own; The Game Decides What It Accepts And May " +
+                  "Ignore, Drop Or Crash On A Stack It Cannot Handle. " +
+                  "The Serial Format Itself Stores The Part Count In " +
+                  "6 Bits (" + OakSerialCodec.MaxPartCount + " Parts) And " +
+                  "The " + (this.IsWonderlands == true ? "Enchantment" : "Anointment") +
+                  " Count In 4 Bits (" + OakSerialCodec.MaxGenericCount +
+                  "), So That Is The Format's Ceiling, Not An Editor Rule. " +
+                  "This Item Carries " +
+                  this._SelectedItem.Working.PartIndices.Count + " Part(s) And " +
+                  this.GenericRows.Count + " " +
+                  (this.IsWonderlands == true ? "Enchantment(s)." : "Anointment(s).");
+            this.WarningText = hybrids == 0
+                ? stacking
                 : hybrids + " Hybrid Part(s) Outside This Item's Pool. " +
                   "That Is A Warning, Not A Block — The Game May " +
-                  "Show Odd Stats Or Names On Hybrid Gear.";
+                  "Show Odd Stats Or Names On Hybrid Gear. " + stacking;
         }
     }
 }
