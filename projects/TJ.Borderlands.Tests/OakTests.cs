@@ -338,16 +338,16 @@ internal static partial class Program
         string readme = File.ReadAllText(root + "/README.md");
         string changelog = File.ReadAllText(root + "/CHANGELOG.md");
         string about = File.ReadAllText(root + "/projects/TJ.Borderlands.SaveEdit/Tabs/AboutView.xaml");
-        Check(readme.Contains("Borderlands 3 is here") &&
-              changelog.Contains("Borderlands 3 is here") &&
-              about.Contains("Borderlands 3 is here") &&
+        Check(readme.Contains("Borderlands 3 support") &&
+              changelog.Contains("Borderlands 3 support") &&
+              about.Contains("Borderlands 3 support") &&
               readme.Contains("backs up your original save or profile automatically") &&
               changelog.Contains("backs up your original save or profile automatically") &&
               about.Contains("backs up your original save or profile automatically") &&
               readme.Contains("sample-verified") &&
               changelog.Contains("sample-verified") &&
               about.Contains("sample-verified"),
-            "BL3: README, CHANGELOG and Updates carry the same first-person scope and automatic-backup wording");
+            "BL3: README, CHANGELOG and Updates carry the same professional scope and automatic-backup wording");
     }
 
     private static void RunOakBl3PreservedTests()
@@ -655,13 +655,13 @@ internal static partial class Program
         string readme = File.ReadAllText(root + "/README.md");
         string changelog = File.ReadAllText(root + "/CHANGELOG.md");
         string about = File.ReadAllText(root + "/projects/TJ.Borderlands.SaveEdit/Tabs/AboutView.xaml");
-        Check(readme.Contains("Tiny Tina's Wonderlands is here too") &&
-              changelog.Contains("Tiny Tina's Wonderlands is here too") &&
-              about.Contains("Tiny Tina's Wonderlands is here too") &&
+        Check(readme.Contains("Tiny Tina's Wonderlands support") &&
+              changelog.Contains("Tiny Tina's Wonderlands support") &&
+              about.Contains("Tiny Tina's Wonderlands support") &&
               readme.Contains("sample-verified") &&
               changelog.Contains("sample-verified") &&
               about.Contains("sample-verified"),
-            "WL: README, CHANGELOG and Updates carry the same first-person scope");
+            "WL: README, CHANGELOG and Updates carry the same professional scope");
     }
 
     private static void RunOakWonderlandsPreservedTests()
