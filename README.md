@@ -160,22 +160,67 @@ Every push runs the test harness in CI (the Tests workflow): 800+ behavior check
 The same FAQ lives in the editor as its own section, right after Updates.
 
 **Which games can you edit?**
-Borderlands 1, Borderlands 2, The Pre-Sequel, Borderlands 3, Wonderlands, and Borderlands 4, in the same Character, Inventory, Progress, and Profile sections.
+Borderlands 1, Borderlands 2, The Pre-Sequel, Borderlands 3, Wonderlands, and Borderlands 4 — same Character, Inventory, Progress, and Profile sections for every game.
 
 **Are your saves backed up?**
-Yes. Your saves are backed up automatically every time you open them.
+Yes. Your saves are backed up automatically every time you open them, before anything writes. Settings > Your Files shows where the backups live.
 
-**Can you stack hybrid parts?**
-Yes. You can add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor.
+**Borderlands 1: original or GOTY Enhanced?**
+Both. Pick your edition beside the game selector. Golden Keys exist only in GOTY Enhanced, so the editor never writes them into an original-edition save.
 
-**Why do Borderlands 4 parts say Part 1, Part 2?**
+**Borderlands 1: what can you edit?**
+Your character, skills, proficiencies, missions, challenges, fast travel, backpack, and Moxxi's Underdome bank. Weapon and item parts use plain names and real part tables.
+
+**Borderlands 1: why did the game clamp my ammo or backpack?**
+The game has its own ammo and backpack limits. The editor warns in plain words when a number is over what the game can hold, instead of letting it overflow or crash.
+
+**Borderlands 2: what can you edit?**
+Your character, skills, missions, backpack, bank, profile, Golden Keys, Badass Rank, tokens, and bonus stats. Part rows say what each part does, and the weapon card rates the roll.
+
+**Borderlands 2: why did the game delete my hybrid gear?**
+Borderlands 2 runs a sanity check on load and deletes gear that could not drop. Mods > Game Patches can disable that check, with a backup first and Restore to undo it. Until then, keep hybrids in the Bank.
+
+**Borderlands 2 and Pre-Sequel: what is TJ's Perfect?**
+A one-click preset that sets the sight, grip, stock, and accessory choices TJ picked for each weapon type. It works on selected gear in Backpack and Bank.
+
+**Pre-Sequel: what is different?**
+Lasers and Oz Kits are in Inventory like any other gear, with plain part names and effects. Your profile, Golden Keys, Badass Rank, tokens, and bonus stats edit the same way as Borderlands 2.
+
+**Pre-Sequel: why did the game delete my hybrid gear?**
+The Pre-Sequel runs the same sanity check as Borderlands 2. Disable it in Mods > Game Patches, or keep hybrids in the Bank until you do.
+
+**Borderlands 2 and Pre-Sequel: can you use item codes?**
+Yes. Copy and paste codes for weapons and items, and convert saves between platforms the editor supports. Console containers still need to be unlocked outside the editor first.
+
+**Borderlands 3: what can you edit?**
+Your character, Money, Eridium, backpack, bank, Lost Loot, Mayhem, anointments, Guardian Rank, Golden Keys, Diamond Keys, and Vault Card keys. Skills-tree and mission editing arrive later.
+
+**Wonderlands: what can you edit?**
+Your Fate Maker, Money, Moon Orbs, Lost Souls, Hero Stats, backpack, bank, Lost Loot, Chaos level, enchantments, Skeleton Keys, and Myth Rank. Skills-tree and mission editing arrive later.
+
+**Wonderlands: can you set Ascended directly?**
+Yes. Pick Ascended in the Chaos tier picker. No rerolling needed.
+
+**Borderlands 3 and Wonderlands: can you create weapons?**
+Yes. Pick one from the Create Weapon list in Inventory, your Profile bank, or Lost Loot, then edit its level, parts, and Mayhem or Chaos tier before you save. Created weapons were tested in both games and loaded in the backpack.
+
+**Borderlands 4: what can you edit?**
+Your character, Cash, Eridium, ammo, specialization, backpack, equipped gear, Lost Loot, bank, difficulty, True Mode, Mayhem, Vault Hunter levels, and Vault Card tokens. Skills-tree and mission editing arrive later.
+
+**Borderlands 4: why do parts say Part 1, Part 2?**
 Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented.
 
-**Can you create weapons?**
-Yes, in Borderlands 3 and Wonderlands. Created weapons were tested in both games and loaded in the backpack.
+**Can you stack hybrid parts?**
+Yes. Add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor.
+
+**What does this part do?**
+Pick the gear and read the weapon card beside it. Every part row says what it adds in plain English, stacked copies counted, before you load into the game. Settings can move the card between Follow Theme, Original Game, and Modern colours.
+
+**Where are mods?**
+Mods holds Game Patches, Text Mods, and SDK Mods for the games they apply to. The Mods page follows the game you picked, so you never see another game's patches under your selection.
 
 **Is it free?**
-Yes. Donations are welcome, nobody is forced to pay.
+Yes. Donations are welcome at paypal.me/TerryRitzXO, nobody is forced to pay.
 
 ## Credits
 - Original editor by **Rick Gibbed** — https://github.com/gibbed/Gibbed.Borderlands2

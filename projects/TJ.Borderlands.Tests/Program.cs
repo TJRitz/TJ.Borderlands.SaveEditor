@@ -6166,12 +6166,22 @@ private static void RunTpsStatTests()
         var shellView = File.ReadAllText(root + "/ShellView.xaml");
         Check(
             faqVm.Contains("Which games can you edit?") &&
+            faqVm.Contains("Borderlands 1: original or GOTY Enhanced?") &&
+            faqVm.Contains("Borderlands 1: what can you edit?") &&
+            faqVm.Contains("Borderlands 2: what can you edit?") &&
+            faqVm.Contains("Borderlands 2: why did the game delete my hybrid gear?") &&
+            faqVm.Contains("Pre-Sequel: what is different?") &&
+            faqVm.Contains("Pre-Sequel: why did the game delete my hybrid gear?") &&
+            faqVm.Contains("Borderlands 3: what can you edit?") &&
+            faqVm.Contains("Wonderlands: what can you edit?") &&
+            faqVm.Contains("Wonderlands: can you set Ascended directly?") &&
+            faqVm.Contains("Borderlands 4: what can you edit?") &&
             faqVm.Contains("63 parts and 15 anointments") &&
             faqVm.Contains("anything higher would crash the game") &&
             faqVm.Contains("Part 1, Part 2") &&
             faqVm.Contains("Create Weapon") &&
             faqVm.Contains("backed up automatically"),
-            "FAQ answers cover games, backups, hybrid cap, BL4 parts, Create Weapon");
+            "FAQ answers cover all six games, backups, hybrid cap, BL4 parts, Create Weapon");
         Check(
             shellVm.Contains("SectionFaq = 6") &&
             shellVm.Contains("case SectionFaq: return this._Faq;") &&

@@ -57,18 +57,83 @@ namespace TJ.Borderlands.SaveEdit
             },
             new FaqEntry
             {
-                Question = "Can you stack hybrid parts?",
-                Answer = "Yes. Add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor."
+                Question = "Borderlands 1: original or GOTY Enhanced?",
+                Answer = "Both. Pick your edition beside the game selector. Golden Keys exist only in GOTY Enhanced, so the editor never writes them into an original-edition save."
             },
             new FaqEntry
             {
-                Question = "Why do Borderlands 4 parts say Part 1, Part 2?",
+                Question = "Borderlands 1: what can you edit?",
+                Answer = "Your character, skills, proficiencies, missions, challenges, fast travel, backpack, and Moxxi's Underdome bank. Weapon and item parts use plain names and real part tables."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 1: why did the game clamp my ammo or backpack?",
+                Answer = "The game has its own ammo and backpack limits. The editor warns in plain words when a number is over what the game can hold, instead of letting it overflow or crash."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 2: what can you edit?",
+                Answer = "Your character, skills, missions, backpack, bank, profile, Golden Keys, Badass Rank, tokens, and bonus stats. Part rows say what each part does, and the weapon card rates the roll."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 2: why did the game delete my hybrid gear?",
+                Answer = "Borderlands 2 runs a sanity check on load and deletes gear that could not drop. Mods > Game Patches can disable that check, with a backup first and Restore to undo it. Until then, keep hybrids in the Bank."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 2 and Pre-Sequel: what is TJ's Perfect?",
+                Answer = "A one-click preset that sets the sight, grip, stock, and accessory choices TJ picked for each weapon type. It works on selected gear in Backpack and Bank."
+            },
+            new FaqEntry
+            {
+                Question = "Pre-Sequel: what is different?",
+                Answer = "Lasers and Oz Kits are in Inventory like any other gear, with plain part names and effects. Your profile, Golden Keys, Badass Rank, tokens, and bonus stats edit the same way as Borderlands 2."
+            },
+            new FaqEntry
+            {
+                Question = "Pre-Sequel: why did the game delete my hybrid gear?",
+                Answer = "The Pre-Sequel runs the same sanity check as Borderlands 2. Disable it in Mods > Game Patches, or keep hybrids in the Bank until you do."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 2 and Pre-Sequel: can you use item codes?",
+                Answer = "Yes. Copy and paste codes for weapons and items, and convert saves between platforms the editor supports. Console containers still need to be unlocked outside the editor first."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 3: what can you edit?",
+                Answer = "Your character, Money, Eridium, backpack, bank, Lost Loot, Mayhem, anointments, Guardian Rank, Golden Keys, Diamond Keys, and Vault Card keys. Skills-tree and mission editing arrive later."
+            },
+            new FaqEntry
+            {
+                Question = "Wonderlands: what can you edit?",
+                Answer = "Your Fate Maker, Money, Moon Orbs, Lost Souls, Hero Stats, backpack, bank, Lost Loot, Chaos level, enchantments, Skeleton Keys, and Myth Rank. Skills-tree and mission editing arrive later."
+            },
+            new FaqEntry
+            {
+                Question = "Wonderlands: can you set Ascended directly?",
+                Answer = "Yes. Pick Ascended in the Chaos tier picker. No rerolling needed."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 3 and Wonderlands: can you create weapons?",
+                Answer = "Yes. Pick one from the Create Weapon list in Inventory, your Profile bank, or Lost Loot, then edit its level, parts, and Mayhem or Chaos tier before you save. Created weapons were tested in both games and loaded in the backpack."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 4: what can you edit?",
+                Answer = "Your character, Cash, Eridium, ammo, specialization, backpack, equipped gear, Lost Loot, bank, difficulty, True Mode, Mayhem, Vault Hunter levels, and Vault Card tokens. Skills-tree and mission editing arrive later."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 4: why do parts say Part 1, Part 2?",
                 Answer = "Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented."
             },
             new FaqEntry
             {
-                Question = "Can you create weapons?",
-                Answer = "Yes, in Borderlands 3 and Wonderlands. Pick one from the Create Weapon list in Inventory and it is built whole, ready to edit. Created weapons were tested in both games and loaded in the backpack."
+                Question = "Can you stack hybrid parts?",
+                Answer = "Yes. Add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor."
             },
             new FaqEntry
             {
@@ -77,8 +142,8 @@ namespace TJ.Borderlands.SaveEdit
             },
             new FaqEntry
             {
-                Question = "The game deleted my hybrid gear. Why?",
-                Answer = "Borderlands 2 and The Pre-Sequel run a sanity check on load and delete gear that could not drop. Mods > Game Patches can disable that check, with a backup first and Restore to undo it. Until then, keep hybrids in the Bank."
+                Question = "Where are mods?",
+                Answer = "Mods holds Game Patches, Text Mods, and SDK Mods for the games they apply to. The Mods page follows the game you picked, so you never see another game's patches under your selection."
             },
             new FaqEntry
             {
