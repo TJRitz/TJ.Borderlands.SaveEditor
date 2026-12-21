@@ -64,6 +64,7 @@
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/FriendlyError.cs" Link="SaveEdit/FriendlyError.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/SdkCatalogInstall.cs" Link="SaveEdit/SdkCatalogInstall.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/GearStats.cs" Link="SaveEdit/GearStats.cs" />
+    <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/WeaponCard.cs" Link="SaveEdit/WeaponCard.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/GodRollAnalyzer.cs" Link="SaveEdit/GodRollAnalyzer.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Helpers/TJPerfect.cs" Link="SaveEdit/TJPerfect.cs" />
     <Compile Include="../TJ.Borderlands.SaveEdit/Games/GameCodes.cs" Link="SaveEdit/GameCodes.cs" />
