@@ -257,15 +257,13 @@ namespace TJ.Borderlands.SaveEdit
             get { return this.IsWonderlands == true ? "Enchantments" : "Anointments"; }
         }
 
-        // Hybrid stacking: the editor sets no limit of its
-        // own. You can add, duplicate and remove parts and
-        // anointments/enchantments freely, duplicates
-        // included; the game decides what it accepts in
-        // game and may ignore, drop or crash on a stack it
-        // cannot handle. The only ceiling is the serial
-        // format itself (6-bit part count, 4-bit generic
-        // count), and that is said plainly, never assumed
-        // lower.
+        // Hybrid stacking, capped at the game's own
+        // limits: 63 parts and 15 anointments/enchantments
+        // (6-bit part count, 4-bit generic count in the
+        // serial). Add and Duplicate stop at the cap and
+        // stack counts clamp to the room left, because
+        // anything higher would crash the game. The panel
+        // says exactly that, plainly.
         public string StackCountText
         {
             get { return this._StackCountText; }
@@ -1406,14 +1404,12 @@ namespace TJ.Borderlands.SaveEdit
                 : "Hybrid Stacking: Add, Duplicate And Remove Parts And " +
                   (this.IsWonderlands == true ? "Enchantments" : "Anointments") +
                   " Freely, Duplicates Included — Stack Barrels On " +
-                  "Barrels. The Editor Sets No Limit Of " +
-                  "Its Own; The Game Decides What It Accepts And May " +
-                  "Ignore, Drop Or Crash On A Stack It Cannot Handle. " +
-                  "The Serial Format Itself Stores The Part Count In " +
-                  "6 Bits (" + OakSerialCodec.MaxPartCount + " Parts) And " +
-                  "The " + (this.IsWonderlands == true ? "Enchantment" : "Anointment") +
-                  " Count In 4 Bits (" + OakSerialCodec.MaxGenericCount +
-                  "), So That Is The Format's Ceiling, Not An Editor Rule. " +
+                  "Barrels. The Game Caps This At " +
+                  OakSerialCodec.MaxPartCount + " Parts And " +
+                  OakSerialCodec.MaxGenericCount + " " +
+                  (this.IsWonderlands == true ? "Enchantments" : "Anointments") +
+                  ", So The Editor Stops There. Anything Higher " +
+                  "Would Crash The Game. " +
                   "This Item Carries " +
                   this._SelectedItem.Working.PartIndices.Count + " Part(s) And " +
                   this.GenericRows.Count + " " +
