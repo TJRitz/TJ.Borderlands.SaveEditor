@@ -8,6 +8,11 @@ those lines into that version's section.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-21
+
+### Added
+- **Added hybrid stacking, a standardized weapon card sidebar across every game, and an FAQ section in the editor, right after Updates. You can stack parts, anointments, and enchantments freely; Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game, and Borderlands 4 is uncapped. You can see what a part does in plain English before you load into the game, with stacked copies counted. The FAQ covers all six games in short plain words: which games you can edit, automatic backups, the stacking cap, why Borderlands 4 parts say Part 1 and Part 2, Create Weapon, and free. Everything was tested, stacked weapons loaded equipped in game in Borderlands 3 and Wonderlands, and your saves are backed up automatically.**
+
 ## [1.5.0] - 2026-12-20
 
 ### Added
