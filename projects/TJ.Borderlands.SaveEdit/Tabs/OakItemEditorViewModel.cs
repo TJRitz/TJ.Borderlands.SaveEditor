@@ -100,6 +100,7 @@ namespace TJ.Borderlands.SaveEdit
         public string DisplayName { get; set; }
         public string PoolText { get; set; }
         public bool InPool { get; set; }
+        public string EffectText { get; set; }
     }
 
     internal sealed class OakPartRow : TjPropertyChangedBase
@@ -123,6 +124,7 @@ namespace TJ.Borderlands.SaveEdit
                     this._SelectedChoice = value;
                     this.NotifyOfPropertyChange(nameof(SelectedChoice));
                     this.NotifyOfPropertyChange(nameof(WarningText));
+                    this.NotifyOfPropertyChange(nameof(EffectText));
                     if (this.Changed != null)
                     {
                         this.Changed(this);
@@ -136,6 +138,19 @@ namespace TJ.Borderlands.SaveEdit
             this._SelectedChoice = choice;
             this.NotifyOfPropertyChange(nameof(SelectedChoice));
             this.NotifyOfPropertyChange(nameof(WarningText));
+            this.NotifyOfPropertyChange(nameof(EffectText));
+        }
+
+        // Plain English: what this part adds to the weapon,
+        // updated the moment the picker changes.
+        public string EffectText
+        {
+            get
+            {
+                return this._SelectedChoice == null
+                    ? string.Empty
+                    : this._SelectedChoice.EffectText ?? string.Empty;
+            }
         }
 
         public string WarningText
@@ -196,6 +211,13 @@ namespace TJ.Borderlands.SaveEdit
 
         public ObservableCollection<OakCreateChoice> CreateChoices { get; } =
             new ObservableCollection<OakCreateChoice>();
+
+        public WeaponCardModel WeaponCard { get; } = new WeaponCardModel();
+
+        public bool ShowWeaponCard
+        {
+            get { return SettingsViewModel.CurrentShowWeaponCard; }
+        }
 
         public OakItemEditorViewModel(string title)
         {
@@ -952,6 +974,7 @@ namespace TJ.Borderlands.SaveEdit
 
             if (this.HasEditableSelection == false)
             {
+                this.RefreshWeaponCard();
                 this._SelectedMayhem = this.MayhemChoices[0];
                 this._SelectedChaosTier = this.ChaosTierChoices[0];
                 this.NotifyOfPropertyChange(nameof(SelectedMayhem));
@@ -1026,6 +1049,74 @@ namespace TJ.Borderlands.SaveEdit
             this._SelectedChaosTier = this.ChaosTierChoices[tier];
             this.NotifyOfPropertyChange(nameof(SelectedChaosTier));
             this.RefreshWarning();
+            this.RefreshWeaponCard();
+        }
+
+        // Standardized weapon-card sidebar: what every part
+        // adds, duplicates counted, before loading the game.
+        private void RefreshWeaponCard()
+        {
+            this.WeaponCard.GameKey = this.IsWonderlands == true ? "wl" : "bl3";
+            if (this.HasEditableSelection == false)
+            {
+                this.WeaponCard.Clear(
+                    "Weapon Card",
+                    this.IsWonderlands == true ? "Wonderlands" : "Borderlands 3",
+                    "Select an item to see what its parts add.");
+                return;
+            }
+
+            var item = this._SelectedItem.Working;
+            this.WeaponCard.Clear(
+                this._SelectedItem.DisplayName,
+                (this.IsWonderlands == true ? "Wonderlands" : "Borderlands 3") +
+                " · Level " + item.Level,
+                "What each part adds, in plain English, before you load into the game. " +
+                "Exact card numbers need the game's part formulas, which are not " +
+                "extracted for this game yet, so no number here is invented.");
+            this.WeaponCard.Add("Item Level", item.Level.ToString(),
+                "Higher level scales the item's damage and stats.");
+            if (this.IsWonderlands == true)
+            {
+                this.WeaponCard.Add("Chaos Tier",
+                    OakItemSerial.ChaosTierName(item.ChaosTier),
+                    "Higher Chaos tiers raise stats; Ascended is the top tier.");
+            }
+            else if (item.MayhemLevel > 0)
+            {
+                this.WeaponCard.Add("Mayhem Level", item.MayhemLevel.ToString(),
+                    "Mayhem scales enemy health and loot quality.");
+            }
+
+            var counts = new Dictionary<string, int>();
+            var effects = new Dictionary<string, string>();
+            foreach (var row in this.PartRows)
+            {
+                if (row.SelectedChoice == null) continue;
+                string name = row.SelectedChoice.DisplayName;
+                counts[name] = counts.ContainsKey(name) == true ? counts[name] + 1 : 1;
+                effects[name] = row.SelectedChoice.EffectText;
+            }
+
+            foreach (var pair in counts)
+            {
+                this.WeaponCard.Add(
+                    pair.Key,
+                    pair.Value > 1 ? "x" + pair.Value : "1",
+                    effects[pair.Key] +
+                    (pair.Value > 1
+                        ? " Stacked " + pair.Value + " times, so that effect stacks " +
+                          pair.Value + " times."
+                        : string.Empty));
+            }
+
+            foreach (var row in this.GenericRows)
+            {
+                if (row.SelectedChoice == null) continue;
+                this.WeaponCard.Add(
+                    row.SelectedChoice.DisplayName, "1",
+                    row.SelectedChoice.EffectText);
+            }
         }
 
         private List<OakPartChoice> BuildPartChoices(
@@ -1063,6 +1154,7 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     Index = index,
                     DisplayName = CachedPartName(categoryName, path),
+                    EffectText = OakItemNames.PartEffectText(path),
                     InPool = poolParts.Contains(index),
                     PoolText = poolParts.Contains(index) == true
                         ? "In This Item's Pool"
@@ -1114,6 +1206,8 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     Index = index,
                     DisplayName = CachedGenericName(path),
+                    EffectText = OakItemNames.GenericEffectText(
+                        path, this.IsWonderlands),
                     InPool = poolGenerics.Contains(index),
                     PoolText = poolGenerics.Contains(index) == true
                         ? "In This Item's Pool"
@@ -1283,6 +1377,7 @@ namespace TJ.Borderlands.SaveEdit
             }
 
             this.RefreshWarning();
+            this.RefreshWeaponCard();
         }
 
         private void RefreshWarning()

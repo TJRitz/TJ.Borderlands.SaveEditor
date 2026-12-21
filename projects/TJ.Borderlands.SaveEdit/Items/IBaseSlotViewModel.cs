@@ -56,5 +56,6 @@ namespace TJ.Borderlands.SaveEdit
         // preserved slots report an empty card with a note.
         System.Collections.ObjectModel.ObservableCollection<GearStatLine> StatLines { get; }
         string StatNote { get; }
+        WeaponCardModel WeaponCard { get; }
     }
 }

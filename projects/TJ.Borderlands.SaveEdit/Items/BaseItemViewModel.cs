@@ -96,6 +96,23 @@ namespace TJ.Borderlands.SaveEdit
         public System.Collections.ObjectModel.ObservableCollection<GearStatLine> StatLines { get; } =
             new System.Collections.ObjectModel.ObservableCollection<GearStatLine>();
 
+        public WeaponCardModel WeaponCard { get; } = new WeaponCardModel();
+
+        private void SyncWeaponCard()
+        {
+            this.WeaponCard.GameKey = GearStatsData.IsTps == true ? "tps" : "bl2";
+            this.WeaponCard.Clear(
+                this.DisplayName,
+                GearStatsData.IsTps == true
+                    ? "Borderlands: The Pre-Sequel"
+                    : "Borderlands 2",
+                this.StatNote);
+            foreach (var line in this.StatLines)
+            {
+                this.WeaponCard.Add(line.Label, line.Value, line.Detail);
+            }
+        }
+
         private string _StatNote = string.Empty;
 
         public string StatNote
@@ -110,6 +127,7 @@ namespace TJ.Borderlands.SaveEdit
 
                 this._StatNote = value;
                 this.NotifyOfPropertyChange(nameof(StatNote));
+                this.SyncWeaponCard();
             }
         }
 
@@ -205,6 +223,7 @@ namespace TJ.Borderlands.SaveEdit
             if (this._IsCustomUnknown == true)
             {
                 this.StatNote = "Custom/modded item — no stat card for parts this editor doesn't know.";
+                this.SyncWeaponCard();
                 return;
             }
 
@@ -212,6 +231,7 @@ namespace TJ.Borderlands.SaveEdit
             {
                 this.StatNote = "Stat cards for " + GameModules.Current.DisplayName +
                     " are coming in a later update.";
+                this.SyncWeaponCard();
                 return;
             }
 
@@ -400,6 +420,7 @@ namespace TJ.Borderlands.SaveEdit
             }
 
             return false;
+                    this.SyncWeaponCard();
         }
 
         // The naming/category logic lives in SlotDisplay now, so

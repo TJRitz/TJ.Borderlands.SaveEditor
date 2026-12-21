@@ -130,7 +130,104 @@ namespace TJ.Borderlands.GameInfo.Oak
                 plain = manufacturer + " " + plain;
             }
 
-            return plain.Length == 0 ? "Unknown Part" : plain;
+            return plain.Length == 0 ? "Unknown Part" : VariantSuffix(plain);
+        }
+
+        // "Axe Hilt 01" reads like the part is called One.
+        // The number is only which variant of the part it is,
+        // so say that: "Axe Hilt (Variant 1)".
+        public static string VariantSuffix(string plain)
+        {
+            if (string.IsNullOrEmpty(plain) == true)
+            {
+                return plain;
+            }
+
+            int space = plain.LastIndexOf(' ');
+            if (space <= 0)
+            {
+                return plain;
+            }
+
+            int variant;
+            if (int.TryParse(plain.Substring(space + 1), out variant) == true)
+            {
+                return plain.Substring(0, space) +
+                       " (Variant " + variant + ")";
+            }
+
+            return plain;
+        }
+
+        // Plain English: what this part does on the weapon,
+        // from its slot and the words in its own asset name.
+        // Exact numbers come from the weapon card where the
+        // game's formulas are extracted; this sentence never
+        // invents a number the data does not carry.
+        public static string PartEffectText(string partPath)
+        {
+            string type = PartTypeName(partPath);
+            string name = Humanize(AssetBaseName(partPath), true);
+            string lower = name.ToLowerInvariant();
+            var adds = new List<string>();
+            if (lower.Contains("crit") == true) adds.Add("critical hit power");
+            if (lower.Contains("damage") == true || lower.Contains("dmg") == true)
+                adds.Add("damage");
+            if (lower.Contains("accuracy") == true || lower.Contains("acc") == true)
+                adds.Add("accuracy");
+            if (lower.Contains("reload") == true) adds.Add("reload speed");
+            if (lower.Contains("fire rate") == true || lower.Contains("firerate") == true)
+                adds.Add("fire rate");
+            if (lower.Contains("magazine") == true || lower.Contains("mag") == true)
+                adds.Add("magazine size");
+            if (lower.Contains("zoom") == true || lower.Contains("scope") == true)
+                adds.Add("scope zoom");
+            if (lower.Contains("elemental") == true || lower.Contains("element") == true)
+                adds.Add("elemental damage");
+            if (lower.Contains("shield") == true) adds.Add("shield strength");
+            if (lower.Contains("health") == true) adds.Add("health");
+            if (lower.Contains("cooldown") == true) adds.Add("cooldown speed");
+            if (lower.Contains("melee") == true) adds.Add("melee damage");
+
+            string role;
+            switch (type)
+            {
+                case "Barrel": role = "Sets the barrel, so it drives damage, accuracy and how the gun fires."; break;
+                case "Grip": role = "Sets the grip, so it drives handling, reload and magazine feel."; break;
+                case "Body": role = "Sets the body, the core stats the rest of the gun builds on."; break;
+                case "Magazine": role = "Sets the magazine, so it drives magazine size and reload."; break;
+                case "Scope": role = "Sets the scope, so it drives zoom and aimed accuracy."; break;
+                case "Stock": role = "Sets the stock, so it drives handling and recoil control."; break;
+                case "Foregrip": role = "Adds a foregrip, so it drives handling and recoil control."; break;
+                case "Underbarrel": role = "Adds the underbarrel, so it drives the alternate fire or attachment effect."; break;
+                case "Accessory": role = "Adds an accessory effect on top of the base gun."; break;
+                case "Elemental": role = "Sets the element, so it drives elemental damage and status effects."; break;
+                case "Material": role = "Sets the material and rarity look, with its stat bonuses."; break;
+                case "Rarity": role = "Sets the rarity tier and its stat bonuses."; break;
+                case "Hilt": role = "Sets the hilt, so it drives melee damage and critical hits."; break;
+                case "Blade": role = "Sets the blade, so it drives melee damage and attack speed."; break;
+                case "Hammer": role = "Sets the hammer, so it drives melee damage and critical hits."; break;
+                case "Augment": role = "Adds an augment effect on top of the base item."; break;
+                default: role = "Adds this part's effect to the item."; break;
+            }
+
+            return adds.Count == 0
+                ? role
+                : role + " This one adds " + string.Join(", ", adds.ToArray()) + ".";
+        }
+
+        public static string GenericEffectText(string genericPath, bool wonderlands)
+        {
+            if (IsMayhemGenericPart(genericPath) == true)
+            {
+                return "Sets Mayhem level " + MayhemLevelOfGenericPart(genericPath) +
+                       ", scaling enemy health and loot quality.";
+            }
+
+            string name = GenericPartPlainName(genericPath);
+            return (wonderlands == true ? "Enchantment: " : "Anointment: ") +
+                   name + ". It adds that bonus while its trigger is active; " +
+                   "stacking copies stacks the bonus.";
         }
 
         // Anointment (BL3) / enchantment (Wonderlands) generic

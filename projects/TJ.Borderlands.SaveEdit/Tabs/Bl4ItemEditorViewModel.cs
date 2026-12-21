@@ -152,6 +152,48 @@ namespace TJ.Borderlands.SaveEdit
         public ObservableCollection<Bl4PartRow> PartRows { get; } =
             new ObservableCollection<Bl4PartRow>();
 
+        public WeaponCardModel WeaponCard { get; } = new WeaponCardModel();
+
+        public bool ShowWeaponCard
+        {
+            get { return SettingsViewModel.CurrentShowWeaponCard; }
+        }
+
+        private void RefreshWeaponCard()
+        {
+            this.WeaponCard.GameKey = "bl4";
+            if (this._Item == null)
+            {
+                this.WeaponCard.Clear("Weapon Card", "Borderlands 4",
+                    "Select an item to see its parts. Plain part names and exact " +
+                    "card numbers wait for Borderlands 4 game data from contributors.");
+                return;
+            }
+
+            this.WeaponCard.Clear(this.Title, "Borderlands 4 · Level " + this._Level,
+                "What each part adds cannot be named yet: Borderlands 4 part data " +
+                "has not been donated, so nothing here is invented. Stacked copies " +
+                "are counted, and stacking a part stacks whatever it adds.");
+            this.WeaponCard.Add("Item Level", this._Level.ToString(),
+                "Higher level scales the item's damage and stats.");
+            var counts = new System.Collections.Generic.Dictionary<int, int>();
+            foreach (var row in this.PartRows)
+            {
+                counts[row.PartId] = counts.ContainsKey(row.PartId) == true
+                    ? counts[row.PartId] + 1 : 1;
+            }
+
+            foreach (var pair in counts)
+            {
+                this.WeaponCard.Add("Part Id " + pair.Key,
+                    pair.Value > 1 ? "x" + pair.Value : "1",
+                    pair.Value > 1
+                        ? "Stacked " + pair.Value + " times, so its effect stacks " +
+                          pair.Value + " times."
+                        : "Adds this part's effect once game data names it.");
+            }
+        }
+
         public string Title
         {
             get { return this._Title; }
@@ -276,6 +318,7 @@ namespace TJ.Borderlands.SaveEdit
             this.StatusText = string.Empty;
             this.NotifyOfPropertyChange(nameof(HasItem));
             this.NotifyOfPropertyChange(nameof(HasHeader));
+            this.RefreshWeaponCard();
         }
 
         private void Reload()
@@ -318,6 +361,7 @@ namespace TJ.Borderlands.SaveEdit
                 this._Loading = false;
                 this.NotifyOfPropertyChange(nameof(HasItem));
                 this.NotifyOfPropertyChange(nameof(HasHeader));
+                this.RefreshWeaponCard();
             }
         }
 

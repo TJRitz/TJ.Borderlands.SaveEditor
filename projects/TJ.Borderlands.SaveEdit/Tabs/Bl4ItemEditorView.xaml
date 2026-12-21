@@ -12,7 +12,19 @@
             <Setter Property="Background" Value="#121212" />
         </Style>
     </d:DesignerProperties.DesignStyle>
-    <StackPanel Margin="4">
+    <Grid Margin="4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+        <Grid.Resources>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        </Grid.Resources>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
+                      Visibility="{Binding Path=ShowWeaponCard, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
+        </ScrollViewer>
+    <StackPanel Grid.Column="0" Margin="4">
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
@@ -84,4 +96,5 @@
         <TextBlock Text="{Binding Path=StatusText}" TextWrapping="Wrap" Margin="0,8,0,0"
                    Foreground="{DynamicResource TjTextMuted}" />
     </StackPanel>
+    </Grid>
 </UserControl>

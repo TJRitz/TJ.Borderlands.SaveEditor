@@ -49,6 +49,13 @@ namespace TJ.Borderlands.SaveEdit
         public ObservableCollection<GearStatLine> StatLines { get; } =
             new ObservableCollection<GearStatLine>();
 
+        public WeaponCardModel WeaponCard { get; } = new WeaponCardModel();
+
+        public bool ShowWeaponCard
+        {
+            get { return SettingsViewModel.CurrentShowWeaponCard; }
+        }
+
         private string _StatCardNote = string.Empty;
 
         public string StatCardNote
@@ -76,6 +83,9 @@ namespace TJ.Borderlands.SaveEdit
             if (row == null)
             {
                 this.StatCardNote = "Select a weapon or item to see its stat card.";
+                this.WeaponCard.GameKey = "bl1";
+                this.WeaponCard.Clear("Weapon Card", "Borderlands 1",
+                    "Select a weapon or item to see what its parts add.");
                 return;
             }
 
@@ -116,6 +126,18 @@ namespace TJ.Borderlands.SaveEdit
                     Value = line.Value,
                     Detail = line.Detail,
                 });
+            }
+
+            this.WeaponCard.GameKey = "bl1";
+            this.WeaponCard.Clear(
+                row.DisplayName,
+                "Borderlands 1" + (this.IsEnhanced == true ? " Enhanced" : string.Empty),
+                computed != null
+                    ? "Exact card numbers computed from the game's own formulas."
+                    : "Totals of what the parts add.");
+            foreach (var line in this.StatLines)
+            {
+                this.WeaponCard.Add(line.Label, line.Value, line.Detail);
             }
 
             this.StatCardNote = computed != null

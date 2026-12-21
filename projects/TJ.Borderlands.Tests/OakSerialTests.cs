@@ -141,8 +141,25 @@ internal static partial class Program
         Check(OakItemNames.PartPlainName(
                   "BPInvPart_Jakobs_Pistol_C",
                   "/Game/Gear/Weapons/Pistols/Jakobs/_Shared/_Design/Parts/Grip/Part_PS_JAK_Grip_01.Part_PS_JAK_Grip_01")
-              == "Jakobs Grip 01",
-            "Plain part name reads Jakobs Grip 01");
+              == "Jakobs Grip (Variant 1)",
+            "Plain part name reads Jakobs Grip (Variant 1), not Grip 01");
+        Check(OakItemNames.PartPlainName(
+                  "BPInvPart_Melee_Axe_C",
+                  "/Game/Gear/Melee/Axe/Parts/Part_Axe_Hilt_01.Part_Axe_Hilt_01")
+              .Contains("Hilt (Variant 1)"),
+            "Axe hilt reads as a variant, not Hilt One");
+        Check(OakItemNames.PartEffectText(
+                  "/Game/Gear/Weapons/AssaultRifles/Atlas/_Shared/_Design/Parts/Barrel/Barrel_01/Part_AR_ATL_Barrel_01.Part_AR_ATL_Barrel_01")
+              .Contains("barrel"),
+            "Barrel effect text says what the barrel drives");
+        Check(OakItemNames.PartEffectText(
+                  "/Game/Gear/Melee/Axe/Parts/Part_Axe_Hilt_01.Part_Axe_Hilt_01")
+              .Contains("critical"),
+            "Hilt effect text says melee and critical");
+        Check(OakItemNames.GenericEffectText(
+                  "/Game/Gear/Weapons/_Shared/_Design/EndGameParts/_Generic/Part_WeaponMayhemLevel_07.Part_WeaponMayhemLevel_07",
+                  false).Contains("Mayhem level 7"),
+            "Mayhem effect text is plain English");
         Check(OakItemNames.BalancePlainName(
                   "/Game/Gear/Weapons/SMGs/Tediore/_Shared/_Design/_Unique/TenGallon/Balance/Balance_SM_TED_TenGallon.Balance_SM_TED_TenGallon")
               == "Ten Gallon",

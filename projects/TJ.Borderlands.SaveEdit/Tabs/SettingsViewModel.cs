@@ -366,6 +366,10 @@ namespace TJ.Borderlands.SaveEdit
         // this.
         private static bool _SaveLibraryOpen = true;
         private static List<string> _SaveLibraryFolders = new List<string>();
+        private static bool _ShowWeaponCard = true;
+        private static string _WeaponCardStyle = "Original Game";
+        private static bool _WeaponCardIcons = true;
+        private static bool _WeaponCardCompact = false;
 
         private static readonly string[] _SyncAllPlaythroughOptions = new[]
         {
@@ -425,6 +429,10 @@ namespace TJ.Borderlands.SaveEdit
             _SyncAllOpLevel = 0;
             _Borderlands2ExePath = "";
             _Bl1Edition = "";
+            _ShowWeaponCard = true;
+            _WeaponCardStyle = "Original Game";
+            _WeaponCardIcons = true;
+            _WeaponCardCompact = false;
 
             try
             {
@@ -641,6 +649,14 @@ namespace TJ.Borderlands.SaveEdit
                     _SaveLibraryOpen = value.Value<bool>();
                 }
 
+                if (root.TryGetValue("showWeaponCard", out value) == true && value.Type == JTokenType.Boolean) _ShowWeaponCard = value.Value<bool>();
+                if (root.TryGetValue("weaponCardStyle", out value) == true)
+                {
+                    var style = value.JsonStringOrNull();
+                    if (style == "Follow Theme" || style == "Original Game" || style == "Modern") _WeaponCardStyle = style;
+                }
+                if (root.TryGetValue("weaponCardIcons", out value) == true && value.Type == JTokenType.Boolean) _WeaponCardIcons = value.Value<bool>();
+                if (root.TryGetValue("weaponCardCompact", out value) == true && value.Type == JTokenType.Boolean) _WeaponCardCompact = value.Value<bool>();
                 if (root.TryGetValue("saveLibraryFolders", out value) == true &&
                     value is JArray)
                 {
@@ -722,6 +738,10 @@ namespace TJ.Borderlands.SaveEdit
                 root.Add("preSequelExePath", new JValue(_PreSequelExePath));
                 root.Add("bl1Edition", new JValue(_Bl1Edition));
                 root.Add("saveLibraryOpen", new JValue(_SaveLibraryOpen));
+                root.Add("showWeaponCard", new JValue(_ShowWeaponCard));
+                root.Add("weaponCardStyle", new JValue(_WeaponCardStyle));
+                root.Add("weaponCardIcons", new JValue(_WeaponCardIcons));
+                root.Add("weaponCardCompact", new JValue(_WeaponCardCompact));
 
                 var libraryFolders = new JArray();
                 foreach (var folder in _SaveLibraryFolders)
@@ -793,6 +813,11 @@ namespace TJ.Borderlands.SaveEdit
                 return _Theme;
             }
         }
+
+        public static bool CurrentShowWeaponCard { get { EnsureLoaded(); return _ShowWeaponCard; } }
+        public static string CurrentWeaponCardStyle { get { EnsureLoaded(); return _WeaponCardStyle; } }
+        public static bool CurrentWeaponCardIcons { get { EnsureLoaded(); return _WeaponCardIcons; } }
+        public static bool CurrentWeaponCardCompact { get { EnsureLoaded(); return _WeaponCardCompact; } }
 
         // The user's custom colours, as a full copy — ThemeManager builds
         // the Custom dictionary from these.
@@ -2042,6 +2067,12 @@ namespace TJ.Borderlands.SaveEdit
         // bind to this through SettingsViewModel.Current (the same
         // x:Static pattern ShellView uses for the hide-section
         // toggles), so flipping it restyles the lists live.
+        public bool ShowWeaponCard { get { return _ShowWeaponCard; } set { if (_ShowWeaponCard == value) return; _ShowWeaponCard = value; this.NotifyOfPropertyChange(nameof(ShowWeaponCard)); Save(); } }
+        public string[] WeaponCardStyleOptions { get { return new[] { "Follow Theme", "Original Game", "Modern" }; } }
+        public string WeaponCardStyle { get { return _WeaponCardStyle; } set { if (value == null || _WeaponCardStyle == value) return; _WeaponCardStyle = value; this.NotifyOfPropertyChange(nameof(WeaponCardStyle)); Save(); } }
+        public bool WeaponCardIcons { get { return _WeaponCardIcons; } set { if (_WeaponCardIcons == value) return; _WeaponCardIcons = value; this.NotifyOfPropertyChange(nameof(WeaponCardIcons)); Save(); } }
+        public bool WeaponCardCompact { get { return _WeaponCardCompact; } set { if (_WeaponCardCompact == value) return; _WeaponCardCompact = value; this.NotifyOfPropertyChange(nameof(WeaponCardCompact)); Save(); } }
+
         public bool HighlightBlackRarityItems
         {
             get

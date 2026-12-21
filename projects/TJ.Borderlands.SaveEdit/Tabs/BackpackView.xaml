@@ -393,31 +393,7 @@
                         <ScrollViewer MaxHeight="220"
                                       VerticalScrollBarVisibility="Auto"
                                       Margin="0,6,0,0">
-                            <ItemsControl ItemsSource="{Binding Path=SelectedSlot.StatLines}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid Margin="0,2">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="104" />
-                                                <ColumnDefinition Width="74" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0"
-                                                       Text="{Binding Path=Label}"
-                                                       Foreground="{DynamicResource TjTextMuted}" />
-                                            <TextBlock Grid.Column="1"
-                                                       Text="{Binding Path=Value}"
-                                                       TextWrapping="Wrap"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource TjText}" />
-                                            <TextBlock Grid.Column="2"
-                                                       Text="{Binding Path=Detail}"
-                                                       Foreground="{DynamicResource TjTextMuted}"
-                                                       TextWrapping="Wrap" />
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                            <local:WeaponCardView DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
                         </ScrollViewer>
                         <TextBlock Text="{Binding Path=SelectedSlot.StatNote}"
                                    Foreground="{DynamicResource TjTextMuted}"

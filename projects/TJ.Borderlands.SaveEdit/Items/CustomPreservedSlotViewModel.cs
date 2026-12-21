@@ -26,6 +26,8 @@ namespace TJ.Borderlands.SaveEdit
         public System.Collections.ObjectModel.ObservableCollection<GearStatLine> StatLines { get; } =
             new System.Collections.ObjectModel.ObservableCollection<GearStatLine>();
 
+        public WeaponCardModel WeaponCard { get; } = new WeaponCardModel();
+
         public string StatNote
         {
             get { return "Custom/modded gear — kept exactly as stored, no stat card."; }

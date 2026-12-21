@@ -361,6 +361,20 @@
                 </StackPanel>
             </Border>
 
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Weapon Card" Style="{StaticResource SettingsCardHeadingStyle}" />
+                    <CheckBox Content="Show Weapon Card Sidebar" IsChecked="{Binding Path=ShowWeaponCard, Mode=TwoWay}" />
+                    <StackPanel Style="{StaticResource SettingsRowStyle}" Margin="0,8,0,0">
+                        <Label Content="Card Style:" Width="110" VerticalAlignment="Center" Foreground="{DynamicResource TjText}" />
+                        <ComboBox Width="200" ItemsSource="{Binding Path=WeaponCardStyleOptions}" SelectedItem="{Binding Path=WeaponCardStyle, Mode=TwoWay}" Background="{DynamicResource TjControlBackground}" Foreground="{DynamicResource TjText}" />
+                    </StackPanel>
+                    <TextBlock Text="Follow Theme matches your editor theme. Original Game gives every game its own card box colours. Modern is one clean modern card for every game." Margin="0,2,0,0" TextWrapping="Wrap" Foreground="{DynamicResource TjTextMuted}" />
+                    <CheckBox Content="Show Card Icons" Margin="0,8,0,0" IsChecked="{Binding Path=WeaponCardIcons, Mode=TwoWay}" />
+                    <CheckBox Content="Compact Card" Margin="0,8,0,0" IsChecked="{Binding Path=WeaponCardCompact, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
             <!-- Added 2026-11-30 (TJRitz fork): how you move between
                  sections - the dropdown in the top bar, or a row of text
                  tabs instead. -->
