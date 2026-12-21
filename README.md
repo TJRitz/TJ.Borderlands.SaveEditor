@@ -155,6 +155,26 @@ Open `TJ.Borderlands.SaveEditor.sln` in Visual Studio 2019 or later and build th
 
 Every push runs the test harness in CI (the Tests workflow): 800+ behavior checks over the editor and TJ's save engine — save round-trips, patcher byte-identity, ammo and capacity rules, Text Mods deploy counts, SDK catalog parsing and install layouts, dialog and layout rules — plus the engine's synthetic codec checks. Local-only fixtures (real saves, real exe copies) skip cleanly in CI and run in full local runs; the engine's 84-save corpus Gate 1 stays a local run. Run it yourself with `dotnet run --project projects/TJ.Borderlands.Tests/TJ.Borderlands.Tests.csproj -c Release`. Details: `projects/TJ.Borderlands.Tests/README.md`.
 
+## FAQ
+
+**Which games can you edit?**
+Borderlands 1, Borderlands 2, The Pre-Sequel, Borderlands 3, Wonderlands, and Borderlands 4, in the same Character, Inventory, Progress, and Profile sections.
+
+**Are your saves backed up?**
+Yes. Your saves are backed up automatically every time you open them.
+
+**Can you stack hybrid parts?**
+Yes. You can add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor.
+
+**Why do Borderlands 4 parts say Part 1, Part 2?**
+Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented.
+
+**Can you create weapons?**
+Yes, in Borderlands 3 and Wonderlands. Created weapons were tested in both games and loaded in the backpack.
+
+**Is it free?**
+Yes. Donations are welcome, nobody is forced to pay.
+
 ## Credits
 - Original editor by **Rick Gibbed** — https://github.com/gibbed/Gibbed.Borderlands2
 - This editor grew from Gibbed's editor and is a **modified fork** of it, plainly marked as such; the inherited code has since been replaced piece by piece with my own. License: zlib (see LICENSE.txt).
