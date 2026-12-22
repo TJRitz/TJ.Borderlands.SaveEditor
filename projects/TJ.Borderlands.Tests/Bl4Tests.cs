@@ -229,10 +229,21 @@ internal static partial class Program
               item.HasHeader && item.TypeId == 292 && item.Level == 50 &&
               item.Parts.Count == 3 && item.Texts.Count == 1,
             "BL4 item: header type id, level, parts and stored text decode in plain terms");
-        Check(item.SummaryText.Contains("Item Type 292") &&
+        Check(item.SummaryText.Contains("Tediore Enhancement") &&
               item.SummaryText.Contains("Level 50") &&
               item.SummaryText.Contains("3 Parts"),
-            "BL4 item: summary names type id and level, never an invented manufacturer");
+            "BL4 item: summary names the plain item type and level");
+        Check(item.Parts[0].Name != null &&
+              item.Parts[1].Name != null &&
+              item.Parts[1].Name.StartsWith("Enhancement: ") &&
+              item.Parts[2].Name != null &&
+              item.Parts[2].Name.StartsWith("Repair Kit: "),
+            "BL4 item: parts carry plain names, nested category references included");
+        Check(Oak2PartNames.TypeName(3) == "Jakobs Pistol" &&
+              Oak2PartNames.RawPartName(3, 7) == "part_barrel_01" &&
+              Oak2PartNames.Pretty("part_barrel_01") == "Barrel 01" &&
+              Oak2PartNames.RawPartName(3, 9999) == null,
+            "BL4 part names: category and part tables resolve, unknown ids stay unnamed");
 
         string edited;
         Check(item.TrySetLevel(70, out edited, out error) == true &&

@@ -12,13 +12,12 @@
  * the item level — followed by part tokens. Part tokens
  * carry a numeric part id and optionally a value or a list
  * of values; 471 distinct part ids appear. What the corpus
- * does not prove is any id -> name table: manufacturer,
- * weapon type, rarity and part names live in game data TJ
- * does not have yet (he does not own Borderlands 4), so
- * this layer shows honest labels — Item Type ID, Level,
- * Part 1, Part 2 ... with their ids — and never invents a
- * name. Text tokens stored in the serial (cosmetic names)
- * are shown exactly as stored.
+ * Part and item-type names come from Oak2PartNames,
+ * validated against this corpus: every part on every
+ * unique donated item resolves to a real name, nested
+ * category references included. Rarity is still not
+ * guessed at. Text tokens stored in the serial (cosmetic
+ * names) are shown exactly as stored.
  */
 
 using System;
@@ -36,6 +35,9 @@ namespace TJ.Borderlands.SaveFormats
         public Oak2SerialPartKind Kind { get; set; }
         public long Value { get; set; }
         public List<Oak2SerialPartValue> Values { get; set; }
+        // Plain part name from Oak2PartNames, or null when
+        // the tables cannot name this part honestly.
+        public string Name { get; set; }
 
         public string KindText
         {
@@ -113,11 +115,26 @@ namespace TJ.Borderlands.SaveFormats
             {
                 this.TypeId = tokens[0].Value;
                 this.Level = tokens[6].Value;
+                foreach (var part in this.Parts)
+                {
+                    part.Name = Oak2PartNames.PartName(this.TypeId, part);
+                }
             }
         }
 
         public bool HasHeader { get; private set; }
         public long TypeId { get; private set; }
+        // Plain item type name (Jakobs Pistol, Tediore
+        // Enhancement, ...), or null when unknown.
+        public string TypeName
+        {
+            get
+            {
+                return this.HasHeader == true
+                    ? Oak2PartNames.TypeName(this.TypeId)
+                    : null;
+            }
+        }
         public long Level { get; private set; }
         public List<Oak2ItemPart> Parts { get; private set; }
         public List<string> Texts { get; private set; }
@@ -153,7 +170,8 @@ namespace TJ.Borderlands.SaveFormats
             get
             {
                 var text = this.HasHeader == true
-                    ? "Item Type " + this.TypeId + " · Level " + this.Level
+                    ? (this.TypeName ?? "Item Type " + this.TypeId) +
+                      " · Level " + this.Level
                     : "Item (header shape not recognised)";
                 text += " · " + this.Parts.Count +
                         (this.Parts.Count == 1 ? " Part" : " Parts");

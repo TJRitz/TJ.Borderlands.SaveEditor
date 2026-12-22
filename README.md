@@ -10,7 +10,7 @@ Borderlands 1 (original GOTY and GOTY Enhanced), Borderlands 2, Borderlands: The
 
 You do not have to set every gun part one at a time. Build a whole weapon in one click, sync parts across your gear, stack hybrid parts, and see what every part does in plain English before you load into the game.
 
-> **v1.6.0 is out now — hybrid stacking, a standardized weapon card sidebar across every game, and an FAQ section in the editor.** You can stack parts, anointments, and enchantments freely; Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game, and Borderlands 4 is uncapped. You can see what a part does in plain English before you load into the game, with stacked copies counted. The FAQ covers all six games in short plain words: which games you can edit, automatic backups, the stacking cap, why Borderlands 4 parts say Part 1 and Part 2, Create Weapon, and free. Everything was tested, stacked weapons loaded equipped in game in Borderlands 3 and Wonderlands, and your saves are backed up automatically.
+> **v1.6.0 is out now — hybrid stacking, a standardized weapon card sidebar across every game, and an FAQ section in the editor.** You can stack parts, anointments, and enchantments freely; Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game, and Borderlands 4 is uncapped. You can see what a part does in plain English before you load into the game, with stacked copies counted. The FAQ covers all six games in short plain words: which games you can edit, automatic backups, the stacking cap, Borderlands 4 plain part names, Create Weapon, and free. Everything was tested, stacked weapons loaded equipped in game in Borderlands 3 and Wonderlands, and your saves are backed up automatically.
 >
 > **Before that, v1.5.0 — Added Borderlands 3 support, Tiny Tina's Wonderlands support, and Borderlands 4 support.** You can open, edit, and save characters and profiles for all three in the same sections you already know.
 
@@ -52,7 +52,7 @@ Your saves are backed up automatically before anything writes, so you do not hav
 ### Tiny Tina's Wonderlands
 - **Added Tiny Tina's Wonderlands support.** You can open, edit, and save Fate Makers and your profile in the same Character, Inventory, Progress, and Profile sections. You can edit your name, experience and derived level to the Level 40 cap, unspent skill points, Money, Moon Orbs, Lost Souls, Hero Stats, backpack gear and parts, SDU levels, Chaos levels, Skeleton Keys, Myth Rank, bank, and Lost Loot. Ascended can be set directly, with no rerolling. Your original save is backed up automatically before anything writes. Skills-tree, mission, and challenge editing arrive later.
 
-- **Added Borderlands 4 weapon and item part editing.** You can select an item in Inventory or your Profile bank and edit its level, replace a part, change a part value or value list, add a plain part, or remove one. Parts show as Part 1, Part 2, and so on with their stored part ids until more Borderlands 4 game data from contributors fills in the plain names. Nothing is invented.
+- **Added Borderlands 4 weapon and item part editing.** You can select an item in Inventory or your Profile bank and edit its level, replace a part, change a part value or value list, add a plain part, or remove one. Parts show by their plain names — Barrel 01, Grip, firmware and stats included — with their stored part ids beside them, and items name their type and manufacturer, like Jakobs Pistol. Nothing is invented.
 - **Added Borderlands 4 support.** You can open, edit, and save Borderlands 4 characters and your profile in the same Character, Inventory, Progress, and Profile sections. You can edit your name, level and experience, specialization, Cash, Eridium, ammo, backpack and equipped gear, Lost Loot, difficulty, True Mode, Mayhem, Vault Hunter levels, Vault Card tokens, and bank items. Be careful editing Borderlands 4 saves: edited saves have not been tested in the real game yet, so the game may drop an item or refuse a save it does not like. Your original save is backed up automatically before anything writes, so keep that backup until your edited save loads in game. Skills-tree, mission, and challenge editing arrive later.
 
 ### Game Patches
@@ -211,10 +211,10 @@ Your character, Cash, Eridium, ammo, specialization, backpack, equipped gear, Lo
 Be careful. Edited Borderlands 4 saves have not been tested in the real game yet, so the game may drop an item or refuse a save it does not like. Your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game.
 
 **Borderlands 4: how can you help?**
-Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real part data to fill in the plain names.
+Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new.
 
-**Borderlands 4: why do parts say Part 1, Part 2?**
-Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented.
+**Borderlands 4: do parts have plain names?**
+Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented.
 
 **Can you stack hybrid parts?**
 Yes. Add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor.
@@ -233,6 +233,7 @@ Yes. Donations are welcome at paypal.me/TerryRitzXO, nobody is forced to pay.
 - This editor grew from Gibbed's editor and is a **modified fork** of it, plainly marked as such; the inherited code has since been replaced piece by piece with TJ's own. License: zlib (see LICENSE.txt).
 - The Kiss Land title font was made by QMM / Alexander.
 - Borderlands 4 save editing is possible because **Matt Lohrke** and **jczito** sacrificed their own Borderlands 4 character and profile saves to build and prove it against. Thank you both.
+- Borderlands 4 part names come from the **bl4** project by **monokrome** and the bl4 Contributors — https://github.com/monokrome/bl4 — used under the BSD 2-Clause License (copyright notice and license in `Oak2PartNames.cs`). Thank you.
 - The fork is **free**. Nobody is forced to pay. Donations are welcome: [PayPal](https://www.paypal.me/TerryRitzXO).
 - Made with love by TJ ❤️
 

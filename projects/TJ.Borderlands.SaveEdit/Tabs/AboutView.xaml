@@ -1179,6 +1179,8 @@
                    Margin="4"
                    Foreground="{DynamicResource TjText}">
             <Run Text="Borderlands 4 save editing is possible because " /><Run Text="Matt Lohrke" FontWeight="Bold" /><Run Text=" and " /><Run Text="jczito" FontWeight="Bold" /><Run Text=" sacrificed their own Borderlands 4 character and profile saves for me to build and prove it against. I don't own Borderlands 4, so without them there would be nothing to test on — thank you both." />
+            <LineBreak />
+            <Run Text="Borderlands 4 part names come from the " /><Run Text="bl4" FontWeight="Bold" /><Run Text=" project by " /><Run Text="monokrome" FontWeight="Bold" /><Run Text=" and the bl4 Contributors, used under the BSD 2-Clause License — thank you." />
         </TextBlock>
         <TextBlock Grid.Row="10"
                    TextWrapping="Wrap"

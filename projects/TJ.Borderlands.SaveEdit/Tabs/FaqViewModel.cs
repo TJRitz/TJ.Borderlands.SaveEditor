@@ -133,12 +133,12 @@ namespace TJ.Borderlands.SaveEdit
             new FaqEntry
             {
                 Question = "Borderlands 4: how can you help?",
-                Answer = "Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real part data to fill in the plain names."
+                Answer = "Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new."
             },
             new FaqEntry
             {
-                Question = "Borderlands 4: why do parts say Part 1, Part 2?",
-                Answer = "Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented."
+                Question = "Borderlands 4: do parts have plain names?",
+                Answer = "Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented."
             },
             new FaqEntry
             {

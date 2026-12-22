@@ -1,12 +1,8 @@
 // Borderlands 4 item part editor (2026-12-20): select an
 // item in Inventory or the Profile bank and edit its level
-// and parts in plain terms. Labels are honest about the
-// evidence: the donated-save corpus proves the header
-// (item type id, level) and numbered part slots with ids,
-// but no id -> name table exists without Borderlands 4
-// game data TJ does not have yet, so parts read Part 1,
-// Part 2 ... with their ids instead of invented names, and
-// manufacturer / rarity are not guessed at. Every edit is
+// and parts in plain terms. Part rows carry their plain
+// names from Oak2PartNames, validated against the
+// donated-save corpus; rarity is not guessed at. Every edit is
 // gated by Oak2Item's decode -> encode -> decode
 // round-trip; a refused edit leaves the serial untouched
 // and says why.
@@ -29,6 +25,7 @@ namespace TJ.Borderlands.SaveEdit
         {
             this._Owner = owner;
             this.Ordinal = ordinal;
+            this.Name = part.Name;
             this._PartId = (int)part.PartId;
             this.Kind = part.Kind;
             this._Value = (int)part.Value;
@@ -45,10 +42,15 @@ namespace TJ.Borderlands.SaveEdit
 
         public int Ordinal { get; private set; }
         public Oak2SerialPartKind Kind { get; private set; }
+        public string Name { get; private set; }
 
         public string SlotLabel
         {
-            get { return "Part " + (this.Ordinal + 1); }
+            get
+            {
+                return this.Name ??
+                       "Part " + (this.Ordinal + 1);
+            }
         }
 
         public string KindText
@@ -165,32 +167,31 @@ namespace TJ.Borderlands.SaveEdit
             if (this._Item == null)
             {
                 this.WeaponCard.Clear("Weapon Card", "Borderlands 4",
-                    "Select an item to see its parts. Plain part names and exact " +
-                    "card numbers wait for Borderlands 4 game data from contributors.");
+                    "Select an item to see its parts by their plain names.");
                 return;
             }
 
             this.WeaponCard.Clear(this.Title, "Borderlands 4 · Level " + this._Level,
-                "What each part adds cannot be named yet: Borderlands 4 part data " +
-                "has not been donated, so nothing here is invented. Stacked copies " +
+                "Every part is named from Borderlands 4 part data. Stacked copies " +
                 "are counted, and stacking a part stacks whatever it adds.");
             this.WeaponCard.Add("Item Level", this._Level.ToString(),
                 "Higher level scales the item's damage and stats.");
-            var counts = new System.Collections.Generic.Dictionary<int, int>();
+            var counts = new System.Collections.Generic.Dictionary<string, int>();
             foreach (var row in this.PartRows)
             {
-                counts[row.PartId] = counts.ContainsKey(row.PartId) == true
-                    ? counts[row.PartId] + 1 : 1;
+                var label = row.Name ?? "Part Id " + row.PartId;
+                counts[label] = counts.ContainsKey(label) == true
+                    ? counts[label] + 1 : 1;
             }
 
             foreach (var pair in counts)
             {
-                this.WeaponCard.Add("Part Id " + pair.Key,
+                this.WeaponCard.Add(pair.Key,
                     pair.Value > 1 ? "x" + pair.Value : "1",
                     pair.Value > 1
                         ? "Stacked " + pair.Value + " times, so its effect stacks " +
                           pair.Value + " times."
-                        : "Adds this part's effect once game data names it.");
+                        : "Adds this part's effect.");
             }
         }
 
@@ -345,7 +346,7 @@ namespace TJ.Borderlands.SaveEdit
                 this._Item = item;
                 this.Title = this._Row.SlotText + " — " + item.SummaryText;
                 this.DetailText =
-                    "Part names, manufacturer and rarity live in Borderlands 4 game data I do not have yet — I do not own the game — so parts are labelled Part 1, Part 2 and so on with their stored ids, never invented names. " +
+                    "Parts are named from Borderlands 4 part data, with their stored ids beside them. " +
                     "Every edit has to round-trip through my serial codec before it sticks; a refused edit changes nothing. " +
                     "Hybrid stacking: add and duplicate parts freely, duplicates included — stack barrels on barrels. The editor sets no limit of its own; the game decides what it accepts and may ignore, drop or crash on a stack it cannot handle. " +
                     "Whether the game accepts a part it did not roll is an in-game question this panel cannot prove.";
