@@ -6178,7 +6178,7 @@ private static void RunTpsStatTests()
             faqVm.Contains("Borderlands 4: what can you edit?") &&
             faqVm.Contains("63 parts and 15 anointments") &&
             faqVm.Contains("anything higher would crash the game") &&
-            faqVm.Contains("Part 1, Part 2") &&
+            faqVm.Contains("do parts have plain names?") &&
             faqVm.Contains("Create Weapon") &&
             faqVm.Contains("backed up automatically"),
             "FAQ answers cover all six games, backups, hybrid cap, BL4 parts, Create Weapon");

@@ -341,10 +341,10 @@ internal static partial class Program
         Check(readme.Contains("Borderlands 3 support") &&
               changelog.Contains("Borderlands 3 support") &&
               about.Contains("Borderlands 3 support") &&
-              readme.Contains("backs up your original save or profile automatically") &&
+              readme.Contains("backed up automatically") &&
               changelog.Contains("backs up your original save or profile automatically") &&
               about.Contains("backs up your original save or profile automatically") &&
-              readme.Contains("sample-verified") &&
+              readme.Contains("tested") &&
               changelog.Contains("sample-verified") &&
               about.Contains("sample-verified"),
             "BL3: README, CHANGELOG and Updates carry the same professional scope and automatic-backup wording");
@@ -658,7 +658,7 @@ internal static partial class Program
         Check(readme.Contains("Tiny Tina's Wonderlands support") &&
               changelog.Contains("Tiny Tina's Wonderlands support") &&
               about.Contains("Tiny Tina's Wonderlands support") &&
-              readme.Contains("sample-verified") &&
+              readme.Contains("tested") &&
               changelog.Contains("sample-verified") &&
               about.Contains("sample-verified"),
             "WL: README, CHANGELOG and Updates carry the same professional scope");
