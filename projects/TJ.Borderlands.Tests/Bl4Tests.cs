@@ -231,8 +231,8 @@ internal static partial class Program
             "BL4 item: header type id, level, parts and stored text decode in plain terms");
         Check(item.Rarity == "Legendary" && item.DisplayName == null &&
               item.SummaryText.Contains("Legendary Tediore Enhancement") &&
-              Oak2PartNames.DisplayName(3, 54) == "Zipper" &&
-              Oak2PartNames.RarityName(3, 54) == "Legendary" &&
+              Oak2PartNames.DisplayName(2, 54) == "Zipper" &&
+              Oak2PartNames.RarityName(2, 54) == "Legendary" &&
               Oak2PartNames.RarityName(3, 9999) == null,
             "BL4 item: rarity and named legendary display name come from the rarity component");
         Check(item.SummaryText.Contains("Tediore Enhancement") &&
