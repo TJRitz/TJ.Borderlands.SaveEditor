@@ -9,7 +9,7 @@ those lines into that version's section.
 ## [Unreleased]
 
 ### Added
-- **Added plain Borderlands 4 part names.** You can see every part by name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, and items name their type and manufacturer, like Jakobs Pistol, instead of Part 1 and Part 2. The names were checked against donated saves, every part resolving, and come from the bl4 project by monokrome and the bl4 Contributors under the BSD 2-Clause License, credited in the editor and README.
+- **Added plain Borderlands 4 part names, rarity, and legendary names.** You can see every part by name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, items name their type and manufacturer, like Jakobs Pistol, instead of Part 1 and Part 2, and you can see each item's rarity and named legendary name, like Zipper or Bonnie and Clyde. The names were checked against donated saves, every part resolving, and come from the bl4 project by monokrome and the bl4 Contributors under the BSD 2-Clause License, credited in the editor and README.
 - **Added a Borderlands 4 warning in the editor and FAQ: be careful editing Borderlands 4 saves, edited saves have not been tested in the real game yet, and your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game. You can also help by donating Borderlands 4 item serials on GitHub; serials only, never your save files or account folder name.**
 
 ## [1.6.0] - 2026-12-21

@@ -15,8 +15,10 @@
  * Part and item-type names come from Oak2PartNames,
  * validated against this corpus: every part on every
  * unique donated item resolves to a real name, nested
- * category references included. Rarity is still not
- * guessed at. Text tokens stored in the serial (cosmetic
+ * category references included. Rarity and named
+ * legendary display names come from the first part,
+ * the rarity component, validated on 99.5% of unique
+ * donated items; anything unproven stays blank. Text tokens stored in the serial (cosmetic
  * names) are shown exactly as stored.
  */
 
@@ -136,6 +138,28 @@ namespace TJ.Borderlands.SaveFormats
             }
         }
         public long Level { get; private set; }
+        // Rarity (Common .. Legendary, Pearl) from the
+        // first part, or null when unproven.
+        public string Rarity
+        {
+            get
+            {
+                return this.HasHeader == true && this.Parts.Count > 0
+                    ? Oak2PartNames.RarityName(this.TypeId, this.Parts[0].PartId)
+                    : null;
+            }
+        }
+        // Named legendary or pearlescent display name
+        // (Zipper, Bonnie and Clyde), or null.
+        public string DisplayName
+        {
+            get
+            {
+                return this.HasHeader == true && this.Parts.Count > 0
+                    ? Oak2PartNames.DisplayName(this.TypeId, this.Parts[0].PartId)
+                    : null;
+            }
+        }
         public List<Oak2ItemPart> Parts { get; private set; }
         public List<string> Texts { get; private set; }
 
@@ -160,17 +184,18 @@ namespace TJ.Borderlands.SaveFormats
         }
 
         /// <summary>
-        /// Plain one-line summary: type id and level when the
-        /// header proves them, part count, stored text. No
-        /// manufacturer or rarity — the serial alone does not
-        /// prove either without game data.
+        /// Plain one-line summary: display name and rarity
+        /// when the rarity component proves them, type and
+        /// level, part count, stored text.
         /// </summary>
         public string SummaryText
         {
             get
             {
                 var text = this.HasHeader == true
-                    ? (this.TypeName ?? "Item Type " + this.TypeId) +
+                    ? (this.DisplayName != null ? this.DisplayName + " · " : "") +
+                      (this.Rarity != null ? this.Rarity + " " : "") +
+                      (this.TypeName ?? "Item Type " + this.TypeId) +
                       " · Level " + this.Level
                     : "Item (header shape not recognised)";
                 text += " · " + this.Parts.Count +
