@@ -13,6 +13,7 @@
         </Style>
     </d:DesignerProperties.DesignStyle>
     <StackPanel Margin="4">
+        <TextBlock Text="Be Careful Editing Borderlands 4 Saves: Edited Borderlands 4 Saves Have Not Been Tested In The Real Game Yet, So The Game May Drop An Item Or Refuse A Save It Does Not Like. Your Original Save Is Backed Up Automatically Before Anything Writes — Keep That Backup Until Your Edited Save Loads In Game." FontWeight="Bold" Margin="0,0,0,8" TextWrapping="Wrap" Foreground="{DynamicResource TjAccent}" />
         <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
             <Label Content="Active Weapon Slot" Width="190" />

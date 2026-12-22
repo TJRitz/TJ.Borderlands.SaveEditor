@@ -127,6 +127,16 @@ namespace TJ.Borderlands.SaveEdit
             },
             new FaqEntry
             {
+                Question = "Borderlands 4: is it safe to edit?",
+                Answer = "Be careful. Edited Borderlands 4 saves have not been tested in the real game yet, so the game may drop an item or refuse a save it does not like. Your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game."
+            },
+            new FaqEntry
+            {
+                Question = "Borderlands 4: how can you help?",
+                Answer = "Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real part data to fill in the plain names."
+            },
+            new FaqEntry
+            {
                 Question = "Borderlands 4: why do parts say Part 1, Part 2?",
                 Answer = "Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented."
             },

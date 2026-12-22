@@ -8,6 +8,9 @@ those lines into that version's section.
 
 ## [Unreleased]
 
+### Added
+- **Added a Borderlands 4 warning in the editor and FAQ: be careful editing Borderlands 4 saves, edited saves have not been tested in the real game yet, and your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game. You can also help by donating Borderlands 4 item serials on GitHub; serials only, never your save files or account folder name.**
+
 ## [1.6.0] - 2026-12-21
 
 ### Added

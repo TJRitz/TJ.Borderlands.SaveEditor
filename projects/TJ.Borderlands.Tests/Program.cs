@@ -6183,6 +6183,15 @@ private static void RunTpsStatTests()
             faqVm.Contains("backed up automatically"),
             "FAQ answers cover all six games, backups, hybrid cap, BL4 parts, Create Weapon");
         Check(
+            faqVm.Contains("Borderlands 4: is it safe to edit?") &&
+            faqVm.Contains("Borderlands 4: how can you help?") &&
+            faqVm.Contains("never post your save files or your account folder name") &&
+            File.ReadAllText(root + "/Tabs/Bl4CharacterView.xaml").Contains("Be Careful Editing Borderlands 4 Saves") &&
+            File.ReadAllText(root + "/Tabs/Bl4CharacterView.xaml").Contains("Not Been Tested In The Real Game Yet") &&
+            File.ReadAllText(root + "/Tabs/Bl4InventoryView.xaml").Contains("Be Careful Editing Borderlands 4 Saves") &&
+            File.ReadAllText(root + "/Tabs/Bl4InventoryView.xaml").Contains("Keep That Backup Until Your Edited Save Loads In Game"),
+            "BL4 warning shows on Character and Inventory, FAQ covers safety and serial donations");
+        Check(
             shellVm.Contains("SectionFaq = 6") &&
             shellVm.Contains("case SectionFaq: return this._Faq;") &&
             shellView.Contains("Content=\"FAQ\"") &&

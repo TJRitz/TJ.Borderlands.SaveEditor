@@ -207,6 +207,12 @@ Yes. Pick one from the Create Weapon list in Inventory, your Profile bank, or Lo
 **Borderlands 4: what can you edit?**
 Your character, Cash, Eridium, ammo, specialization, backpack, equipped gear, Lost Loot, bank, difficulty, True Mode, Mayhem, Vault Hunter levels, and Vault Card tokens. Skills-tree and mission editing arrive later.
 
+**Borderlands 4: is it safe to edit?**
+Be careful. Edited Borderlands 4 saves have not been tested in the real game yet, so the game may drop an item or refuse a save it does not like. Your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game.
+
+**Borderlands 4: how can you help?**
+Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real part data to fill in the plain names.
+
 **Borderlands 4: why do parts say Part 1, Part 2?**
 Plain part names need Borderlands 4 game data from contributors. The game's .pak files hold that data, and donating them fills in the names. Nothing is invented.
 
