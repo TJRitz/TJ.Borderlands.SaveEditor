@@ -2,6 +2,16 @@
 
 [![Build](https://github.com/TJRitz/TJ.Borderlands.SaveEditor/actions/workflows/build.yml/badge.svg)](https://github.com/TJRitz/TJ.Borderlands.SaveEditor/actions)
 
+## Help fund Borderlands 4 Super Deluxe for the editor
+
+TJ's Borderlands Save Editor already supports Borderlands 1, 2, Pre-Sequel, 3, Wonderlands, and 4. Borderlands 4 parts, items, rarity, and named legendary names are already in. The last gap is generated weapon prefixes and full card stats, and the DLC items need the DLC data.
+
+Buying Super Deluxe lets the editor support its DLC items and data directly, extracted from a copy TJ owns. The goal is $42.89 before tax, on sale through January 4. Nine $5 donations cover it.
+
+Donations: [paypal.me/TerryRitzXO](https://www.paypal.me/TerryRitzXO)
+
+No features or timelines are promised in exchange. Every donation goes to the game first, and the editor work follows from owning the data.
+
 TJ Ritz's Borderlands Save Editor is one modern editor for the whole series, running on TJ's SaveFormats engine with modern screens, controls and tools. Added quality-of-life features players have been asking for since 2017, and you can edit every supported game in the same sections: learn it once, use it everywhere. The goal is one maintained editor for every game in the series.
 
 Rick Gibbed's original Borderlands 2 editor has not been maintained in years, and this editor grew from it. The inherited code has been replaced piece by piece with TJ's own engine, screens, controls and tools. Rick gets honest credit for the original editor's history, and the work stays under the same zlib license. AI is the hands, but the editor is TJ's.
