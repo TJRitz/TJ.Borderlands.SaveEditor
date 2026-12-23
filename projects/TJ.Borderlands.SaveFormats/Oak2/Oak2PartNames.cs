@@ -3300,6 +3300,628 @@ namespace TJ.Borderlands.SaveFormats
             { "np_zipgun", "Zipper" }
         };
 
+
+        // Generated prefix/base names from the monokrome
+        // naming tables (shieldnametable,
+        // enhancementnamingstatcombinationstable,
+        // enhancementnamingcorecombinationstable), same
+        // BSD source and credit as the part tables above.
+        // Only part-driven naming is derived: shield
+        // primary/secondary augment words and enhancement
+        // stat-combination prefix plus core-combination
+        // base name. Weapon stat prefixes are NOT derived:
+        // the stat-prefix tables key on the two highest
+        // stat points, and no clean table maps weapon
+        // parts to stat points, so weapon prefixes stay
+        // blank rather than guessed.
+        private static readonly Dictionary<string, string> ShieldPrefixWords =
+            new Dictionary<string, string>
+        {
+            { "eng_amp|primary", "Amp" },
+            { "eng_amp|secondary", "Synergized" },
+            { "eng_berserker|primary", "Berserkr" },
+            { "eng_berserker|secondary", "Jofurr" },
+            { "eng_brimming|primary", "Restful" },
+            { "eng_brimming|secondary", "Relaxed" },
+            { "eng_emerging|primary", "Emerging" },
+            { "eng_emerging|secondary", "Debuting" },
+            { "eng_fleeting|primary", "Fleeting" },
+            { "eng_fleeting|secondary", "Panicking" },
+            { "eng_nova|primary", "Nova" },
+            { "eng_nova|secondary", "Remnant" },
+            { "eng_recharge_delay|primary", "Alert" },
+            { "eng_recharge_delay|secondary", "Anxious" },
+            { "eng_recharge_rate|primary", "Centering" },
+            { "eng_recharge_rate|secondary", "Calming" },
+            { "eng_shield_booster|primary", "Booster" },
+            { "eng_shield_booster|secondary", "Trickle-Charged" },
+            { "eng_siphon|primary", "Resonant" },
+            { "eng_siphon|secondary", "Tolling" },
+            { "eng_trigger_happy|primary", "Trigger-Happy" },
+            { "eng_trigger_happy|secondary", "Itchy" },
+            { "eng_vagabond|primary", "Traveler" },
+            { "eng_vagabond|secondary", "Meandering" },
+            { "ra_armor_segment|primary", "Scaled" },
+            { "ra_armor_segment|secondary", "Segmented" },
+            { "ra_armor_strength|primary", "Hardened" },
+            { "ra_armor_strength|secondary", "Stiff" },
+            { "ra_bladed|primary", "Bladed" },
+            { "ra_bladed|secondary", "Sharpened" },
+            { "ra_boxer|primary", "Boxer" },
+            { "ra_boxer|secondary", "Jabbing" },
+            { "ra_flanking|primary", "Flanking" },
+            { "ra_flanking|secondary", "Sidestepping" },
+            { "ra_heavy_plating|primary", "Tough" },
+            { "ra_heavy_plating|secondary", "Thick-Skinned" },
+            { "ra_knockback|primary", "Loner" },
+            { "ra_knockback|secondary", "Introverted" },
+            { "ra_missile_swarm|primary", "Barrage" },
+            { "ra_missile_swarm|secondary", "Swarming" },
+            { "ra_nova_segment|primary", "Mini Nova" },
+            { "ra_nova_segment|secondary", "Micro Nova" },
+            { "ra_positive_reinforcement|primary", "Positive Reinforcement" },
+            { "ra_positive_reinforcement|secondary", "Encouraging" },
+            { "ra_reinforced|primary", "Reinforced" },
+            { "ra_reinforced|secondary", "Protective" },
+            { "ra_scavenger|primary", "Scrapper" },
+            { "ra_scavenger|secondary", "Junker" },
+            { "ra_spunky|primary", "Spunky" },
+            { "ra_spunky|secondary", "Desperate" },
+            { "unv_absorb|primary", "Absorbing" },
+            { "unv_absorb|secondary", "Emollient" },
+            { "unv_adaptive|primary", "Adaptive" },
+            { "unv_adaptive|secondary", "Mutable" },
+            { "unv_capacity|primary", "High-Capacity" },
+            { "unv_capacity|secondary", "Generous" },
+            { "unv_evasive|primary", "Evasive" },
+            { "unv_evasive|secondary", "Dodgy" },
+            { "unv_health_booster|primary", "Medical" },
+            { "unv_health_booster|secondary", "Vitamin" },
+            { "unv_healthy|primary", "Healthy" },
+            { "unv_healthy|secondary", "Vigorous" },
+            { "unv_mag_refresh|primary", "Armory" },
+            { "unv_mag_refresh|secondary", "Racking" },
+            { "unv_overshield_booster|primary", "Overshielding" },
+            { "unv_overshield_booster|secondary", "Padding" },
+            { "unv_pinpoint|primary", "Pinpoint" },
+            { "unv_pinpoint|secondary", "Tunnel-Vision" },
+            { "unv_power_booster|primary", "Violent" },
+            { "unv_power_booster|secondary", "Protein-Rich" },
+            { "unv_projected|primary", "Projected" },
+            { "unv_projected|secondary", "Beamed" },
+            { "unv_reflect|primary", "Reflective" },
+            { "unv_reflect|secondary", "Glossy" },
+            { "unv_resistant|primary", "Resistant" },
+            { "unv_resistant|secondary", "Weatherproof" },
+            { "unv_spike|primary", "Spiked" },
+            { "unv_spike|secondary", "Pointed" },
+            { "unv_sturdy|primary", "Sturdy" },
+            { "unv_sturdy|secondary", "Stoic" },
+            { "unv_turtle|primary", "Turtle" },
+            { "unv_turtle|secondary", "Chitinous" },
+            { "unv_utility|primary", "Handy" },
+            { "unv_utility|secondary", "Dextrous" },
+        };
+
+        private static readonly Dictionary<string, string> EnhancementStatPrefixes =
+            new Dictionary<string, string>
+        {
+            { "part_stat_statuseffect_chance|part_stat_statuseffect_chance", "Distilled" },
+            { "part_stat_statuseffect_chance|part_stat_statuseffect_damage", "Debilitating" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_accuracy", "Volatile" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_ads_proficiency", "Alchemical" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_criticaldamage", "Infusing" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_damage", "Retributive" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_equipspeed", "Slippery" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_firerate", "Coating" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_magsize", "Chimeric" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_reloadspeed", "Rolling" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_splashdamage", "Blowback" },
+            { "part_stat_statuseffect_chance|part_stat_weapon_splashradius", "Rampant" },
+            { "part_stat_statuseffect_chance|single", "Reactive" },
+            { "part_stat_statuseffect_damage|part_stat_statuseffect_chance", "Debilitating" },
+            { "part_stat_statuseffect_damage|part_stat_statuseffect_damage", "Fulminant" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_accuracy", "Erupting" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_ads_proficiency", "Shattering" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_criticaldamage", "Decimating" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_damage", "Dangerous" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_equipspeed", "Rapid-Onset" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_firerate", "Wide-Nozzle" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_magsize", "Excessive" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_reloadspeed", "Dumping" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_splashdamage", "Disastrous" },
+            { "part_stat_statuseffect_damage|part_stat_weapon_splashradius", "Blighting" },
+            { "part_stat_statuseffect_damage|single", "Hazardous" },
+            { "part_stat_weapon_accuracy|part_stat_statuseffect_chance", "Volatile" },
+            { "part_stat_weapon_accuracy|part_stat_statuseffect_damage", "Erupting" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_accuracy", "Obsessive" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_ads_proficiency", "Commando" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_criticaldamage", "Calculating" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_damage", "Stabbing" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_equipspeed", "Poised" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_firerate", "Fanning" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_magsize", "Frugal" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_reloadspeed", "Professional" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_splashdamage", "Targeted" },
+            { "part_stat_weapon_accuracy|part_stat_weapon_splashradius", "Comprehensive" },
+            { "part_stat_weapon_accuracy|single", "Concentrated" },
+            { "part_stat_weapon_ads_proficiency|part_stat_statuseffect_chance", "Alchemical" },
+            { "part_stat_weapon_ads_proficiency|part_stat_statuseffect_damage", "Shattering" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_accuracy", "Commando" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_ads_proficiency", "Masterful" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_criticaldamage", "Proficient" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_damage", "Sharp" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_equipspeed", "Strapped" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_firerate", "Staccato" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_magsize", "Harvesting" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_reloadspeed", "Impulsive" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_splashdamage", "Guided" },
+            { "part_stat_weapon_ads_proficiency|part_stat_weapon_splashradius", "Booming" },
+            { "part_stat_weapon_ads_proficiency|single", "Keen" },
+            { "part_stat_weapon_criticaldamage|part_stat_statuseffect_chance", "Infusing" },
+            { "part_stat_weapon_criticaldamage|part_stat_statuseffect_damage", "Decimating" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_accuracy", "Calculating" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_ads_proficiency", "Proficient" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_criticaldamage", "Deadly" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_damage", "Vindictive" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_equipspeed", "Versatile" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_firerate", "Crack-Shot" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_magsize", "Cyclopean" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_reloadspeed", "Pneumatic" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_splashdamage", "Hotshot" },
+            { "part_stat_weapon_criticaldamage|part_stat_weapon_splashradius", "Merciless" },
+            { "part_stat_weapon_criticaldamage|single", "Brutal" },
+            { "part_stat_weapon_damage|part_stat_statuseffect_chance", "Retributive" },
+            { "part_stat_weapon_damage|part_stat_statuseffect_damage", "Dangerous" },
+            { "part_stat_weapon_damage|part_stat_weapon_accuracy", "Stabbing" },
+            { "part_stat_weapon_damage|part_stat_weapon_ads_proficiency", "Sharp" },
+            { "part_stat_weapon_damage|part_stat_weapon_criticaldamage", "Vindictive" },
+            { "part_stat_weapon_damage|part_stat_weapon_damage", "Excruciating" },
+            { "part_stat_weapon_damage|part_stat_weapon_equipspeed", "Flurrying" },
+            { "part_stat_weapon_damage|part_stat_weapon_firerate", "Torrential" },
+            { "part_stat_weapon_damage|part_stat_weapon_magsize", "Crushing" },
+            { "part_stat_weapon_damage|part_stat_weapon_reloadspeed", "Tearing" },
+            { "part_stat_weapon_damage|part_stat_weapon_splashdamage", "Blasting" },
+            { "part_stat_weapon_damage|part_stat_weapon_splashradius", "Catastrophic" },
+            { "part_stat_weapon_damage|single", "EnhancementNamingStrategies, C8E84F49423149248AD4D5B494B5856E, Agonizing" },
+            { "part_stat_weapon_equipspeed|part_stat_statuseffect_chance", "Slippery" },
+            { "part_stat_weapon_equipspeed|part_stat_statuseffect_damage", "Rapid-Onset" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_accuracy", "Poised" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_ads_proficiency", "Strapped" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_criticaldamage", "Versatile" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_damage", "Flurrying" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_equipspeed", "Legerdemain" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_firerate", "Snappy" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_magsize", "Quartermaster" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_reloadspeed", "Quick-Fingered" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_splashdamage", "Primed" },
+            { "part_stat_weapon_equipspeed|part_stat_weapon_splashradius", "Tidal" },
+            { "part_stat_weapon_equipspeed|single", "Prestidigital" },
+            { "part_stat_weapon_firerate|part_stat_statuseffect_chance", "Coating" },
+            { "part_stat_weapon_firerate|part_stat_statuseffect_damage", "Wide-Nozzle" },
+            { "part_stat_weapon_firerate|part_stat_weapon_accuracy", "Fanning" },
+            { "part_stat_weapon_firerate|part_stat_weapon_ads_proficiency", "Staccato" },
+            { "part_stat_weapon_firerate|part_stat_weapon_criticaldamage", "Crack-Shot" },
+            { "part_stat_weapon_firerate|part_stat_weapon_damage", "Torrential" },
+            { "part_stat_weapon_firerate|part_stat_weapon_equipspeed", "Snappy" },
+            { "part_stat_weapon_firerate|part_stat_weapon_firerate", "Alacritous" },
+            { "part_stat_weapon_firerate|part_stat_weapon_magsize", "Disgorging" },
+            { "part_stat_weapon_firerate|part_stat_weapon_reloadspeed", "Relentless" },
+            { "part_stat_weapon_firerate|part_stat_weapon_splashdamage", "Bombarding" },
+            { "part_stat_weapon_firerate|part_stat_weapon_splashradius", "Sloppy" },
+            { "part_stat_weapon_firerate|single", "Rapid" },
+            { "part_stat_weapon_magsize|part_stat_statuseffect_chance", "Chimeric" },
+            { "part_stat_weapon_magsize|part_stat_statuseffect_damage", "Excessive" },
+            { "part_stat_weapon_magsize|part_stat_weapon_accuracy", "Frugal" },
+            { "part_stat_weapon_magsize|part_stat_weapon_ads_proficiency", "Harvesting" },
+            { "part_stat_weapon_magsize|part_stat_weapon_criticaldamage", "Cyclopean" },
+            { "part_stat_weapon_magsize|part_stat_weapon_damage", "Crushing" },
+            { "part_stat_weapon_magsize|part_stat_weapon_equipspeed", "Quartermaster" },
+            { "part_stat_weapon_magsize|part_stat_weapon_firerate", "Disgorging" },
+            { "part_stat_weapon_magsize|part_stat_weapon_magsize", "Bountiful" },
+            { "part_stat_weapon_magsize|part_stat_weapon_reloadspeed", "Greased" },
+            { "part_stat_weapon_magsize|part_stat_weapon_splashdamage", "Arsenal" },
+            { "part_stat_weapon_magsize|part_stat_weapon_splashradius", "Spilling" },
+            { "part_stat_weapon_magsize|single", "Hefty" },
+            { "part_stat_weapon_reloadspeed|part_stat_statuseffect_chance", "Rolling" },
+            { "part_stat_weapon_reloadspeed|part_stat_statuseffect_damage", "Dumping" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_accuracy", "Professional" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_ads_proficiency", "Impulse" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_criticaldamage", "Pneumatic" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_damage", "Tearing" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_equipspeed", "Quick-Fingered" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_firerate", "Relentless" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_magsize", "Greased" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_reloadspeed", "Blurred" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_splashdamage", "Pelting" },
+            { "part_stat_weapon_reloadspeed|part_stat_weapon_splashradius", "Deluge" },
+            { "part_stat_weapon_reloadspeed|single", "Fast-Handed" },
+            { "part_stat_weapon_splashdamage|part_stat_statuseffect_chance", "Blowback" },
+            { "part_stat_weapon_splashdamage|part_stat_statuseffect_damage", "Disastrous" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_accuracy", "Targeted" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_ads_proficiency", "Guided" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_criticaldamage", "Hotshot" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_damage", "Blasting" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_equipspeed", "Primed" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_firerate", "Bombarding" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_magsize", "Arsenal" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_reloadspeed", "Pelting" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_splashdamage", "Collateral" },
+            { "part_stat_weapon_splashdamage|part_stat_weapon_splashradius", "Cratering" },
+            { "part_stat_weapon_splashdamage|single", "Concussive" },
+            { "part_stat_weapon_splashradius|part_stat_statuseffect_chance", "Rampant" },
+            { "part_stat_weapon_splashradius|part_stat_statuseffect_damage", "Blighting" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_accuracy", "Comprehensive" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_ads_proficiency", "Booming" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_criticaldamage", "Merciless" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_damage", "Catastrophic" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_equipspeed", "Tidal" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_firerate", "Sloppy" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_magsize", "Spilling" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_reloadspeed", "Deluge" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_splashdamage", "Cratering" },
+            { "part_stat_weapon_splashradius|part_stat_weapon_splashradius", "Devastating" },
+            { "part_stat_weapon_splashradius|single", "Messy" },
+        };
+
+        private static readonly Dictionary<string, string> EnhancementCoreNames =
+            new Dictionary<string, string>
+        {
+            { "part_core_atl_protractor|part_core_atl_sureshot", "Y-Initiator" },
+            { "part_core_atl_protractor|part_core_atl_trackerantenna", "Y-Z Nexus" },
+            { "part_core_atl_protractor|part_core_atl_traumabond", "X-Y Combo" },
+            { "part_core_atl_protractor|single", "Y-Cartridge" },
+            { "part_core_atl_sureshot|part_core_atl_protractor", "Y-Initiator" },
+            { "part_core_atl_sureshot|part_core_atl_trackerantenna", "Z-Initiator" },
+            { "part_core_atl_sureshot|part_core_atl_traumabond", "X-Initiator" },
+            { "part_core_atl_sureshot|single", "Initiator" },
+            { "part_core_atl_trackerantenna|part_core_atl_protractor", "Y-Z Nexus" },
+            { "part_core_atl_trackerantenna|part_core_atl_sureshot", "Z-Initator" },
+            { "part_core_atl_trackerantenna|part_core_atl_traumabond", "Z-X Junction" },
+            { "part_core_atl_trackerantenna|single", "Z-Intercept" },
+            { "part_core_atl_traumabond|part_core_atl_protractor", "X-Y Combo" },
+            { "part_core_atl_traumabond|part_core_atl_sureshot", "X-Initiator" },
+            { "part_core_atl_traumabond|part_core_atl_trackerantenna", "Z-X Junction" },
+            { "part_core_atl_traumabond|single", "X-Terminal" },
+            { "part_core_bor_freeloader|part_core_bor_hardcharger", "Entropic" },
+            { "part_core_bor_freeloader|part_core_bor_highroller", "Disruptor" },
+            { "part_core_bor_freeloader|part_core_bor_shortcircuit", "Autocannibal" },
+            { "part_core_bor_freeloader|single", "Autophage" },
+            { "part_core_bor_hardcharger|part_core_bor_freeloader", "Entropic" },
+            { "part_core_bor_hardcharger|part_core_bor_highroller", "Slugger" },
+            { "part_core_bor_hardcharger|part_core_bor_shortcircuit", "Devourer" },
+            { "part_core_bor_hardcharger|single", "Sledge" },
+            { "part_core_bor_highroller|part_core_bor_freeloader", "Disruptor" },
+            { "part_core_bor_highroller|part_core_bor_hardcharger", "Slugger" },
+            { "part_core_bor_highroller|part_core_bor_shortcircuit", "Binger" },
+            { "part_core_bor_highroller|single", "Slammer" },
+            { "part_core_bor_shortcircuit|part_core_bor_freeloader", "Autocannibal" },
+            { "part_core_bor_shortcircuit|part_core_bor_hardcharger", "Devourer" },
+            { "part_core_bor_shortcircuit|part_core_bor_highroller", "Binger" },
+            { "part_core_bor_shortcircuit|single", "Glutton" },
+            { "part_core_cov_coldopen|part_core_cov_ducttape", "Boiling Point" },
+            { "part_core_cov_coldopen|part_core_cov_smelter", "Blizzness" },
+            { "part_core_cov_coldopen|part_core_cov_ventilator", "Glacier" },
+            { "part_core_cov_coldopen|single", "Breezer" },
+            { "part_core_cov_ducttape|part_core_cov_coldopen", "Boiling Point" },
+            { "part_core_cov_ducttape|part_core_cov_smelter", "Quicksilver" },
+            { "part_core_cov_ducttape|part_core_cov_ventilator", "Even Keel" },
+            { "part_core_cov_ducttape|single", "Ramshackler" },
+            { "part_core_cov_smelter|part_core_cov_coldopen", "Blizzness" },
+            { "part_core_cov_smelter|part_core_cov_ducttape", "Quicksilver" },
+            { "part_core_cov_smelter|part_core_cov_ventilator", "Smooth Operator" },
+            { "part_core_cov_smelter|single", "Rapid Fire" },
+            { "part_core_cov_ventilator|part_core_cov_coldopen", "Glacier" },
+            { "part_core_cov_ventilator|part_core_cov_ducttape", "Even Keel" },
+            { "part_core_cov_ventilator|part_core_cov_smelter", "Smooth Operator" },
+            { "part_core_cov_ventilator|single", "Hole Punch" },
+            { "part_core_dad_accelerator|part_core_dad_backupplan", "Accumulator" },
+            { "part_core_dad_accelerator|part_core_dad_bulletfabricator", "Scion" },
+            { "part_core_dad_accelerator|part_core_dad_stockpiler", "Gatherer" },
+            { "part_core_dad_accelerator|single", "Uptick" },
+            { "part_core_dad_backupplan|part_core_dad_accelerator", "Accumulator" },
+            { "part_core_dad_backupplan|part_core_dad_bulletfabricator", "Steward" },
+            { "part_core_dad_backupplan|part_core_dad_stockpiler", "Collector" },
+            { "part_core_dad_backupplan|single", "Stockpiler" },
+            { "part_core_dad_bulletfabricator|part_core_dad_accelerator", "Scion" },
+            { "part_core_dad_bulletfabricator|part_core_dad_backupplan", "Steward" },
+            { "part_core_dad_bulletfabricator|part_core_dad_stockpiler", "Hephaestian" },
+            { "part_core_dad_bulletfabricator|single", "Inheritor" },
+            { "part_core_dad_stockpiler|part_core_dad_accelerator", "Gatherer" },
+            { "part_core_dad_stockpiler|part_core_dad_backupplan", "Collector" },
+            { "part_core_dad_stockpiler|part_core_dad_bulletfabricator", "Hephaestian" },
+            { "part_core_dad_stockpiler|single", "Hoarder" },
+            { "part_core_hyp_bulwark|part_core_hyp_shockguard", "Trooper" },
+            { "part_core_hyp_bulwark|part_core_hyp_stabilizer", "Besieger" },
+            { "part_core_hyp_bulwark|part_core_hyp_stimconverter", "Champion" },
+            { "part_core_hyp_bulwark|single", "Vanguard" },
+            { "part_core_hyp_shockguard|part_core_hyp_bulwark", "Trooper" },
+            { "part_core_hyp_shockguard|part_core_hyp_stabilizer", "Director" },
+            { "part_core_hyp_shockguard|part_core_hyp_stimconverter", "Principal" },
+            { "part_core_hyp_shockguard|single", "Volt Action" },
+            { "part_core_hyp_stabilizer|part_core_hyp_bulwark", "Besieger" },
+            { "part_core_hyp_stabilizer|part_core_hyp_shockguard", "Director" },
+            { "part_core_hyp_stabilizer|part_core_hyp_stimconverter", "Stalwart" },
+            { "part_core_hyp_stabilizer|single", "Confidant" },
+            { "part_core_hyp_stimconverter|part_core_hyp_bulwark", "Champion" },
+            { "part_core_hyp_stimconverter|part_core_hyp_shockguard", "Principal" },
+            { "part_core_hyp_stimconverter|part_core_hyp_stabilizer", "Stalwart" },
+            { "part_core_hyp_stimconverter|single", "Insurance" },
+            { "part_core_jak_bouncepass|part_core_jak_leaper", "Blind Box" },
+            { "part_core_jak_bouncepass|part_core_jak_piercer", "Quintain" },
+            { "part_core_jak_bouncepass|part_core_jak_sequencer", "Hat Trick" },
+            { "part_core_jak_bouncepass|single", "Trick Shot" },
+            { "part_core_jak_leaper|part_core_jak_bouncepass", "Blind Box" },
+            { "part_core_jak_leaper|part_core_jak_piercer", "Ladykiller" },
+            { "part_core_jak_leaper|part_core_jak_sequencer", "Scattershot" },
+            { "part_core_jak_leaper|single", "Sampler" },
+            { "part_core_jak_piercer|part_core_jak_bouncepass", "Quintain" },
+            { "part_core_jak_piercer|part_core_jak_leaper", "Ladykiller" },
+            { "part_core_jak_piercer|part_core_jak_sequencer", "Multistrike" },
+            { "part_core_jak_piercer|single", "Widowmaker" },
+            { "part_core_jak_sequencer|part_core_jak_bouncepass", "Hat Trick" },
+            { "part_core_jak_sequencer|part_core_jak_leaper", "Scattershot" },
+            { "part_core_jak_sequencer|part_core_jak_piercer", "Multistrike" },
+            { "part_core_jak_sequencer|single", "Hawkeye" },
+            { "part_core_mal_mixologist|part_core_mal_primedpotency", "Assuit" },
+            { "part_core_mal_mixologist|part_core_mal_synthesizer", "Lamé" },
+            { "part_core_mal_mixologist|part_core_mal_transfuser", "Toile" },
+            { "part_core_mal_mixologist|single", "Houndstooth" },
+            { "part_core_mal_primedpotency|part_core_mal_mixologist", "Assuit" },
+            { "part_core_mal_primedpotency|part_core_mal_synthesizer", "Maestro" },
+            { "part_core_mal_primedpotency|part_core_mal_transfuser", "Icon" },
+            { "part_core_mal_primedpotency|single", "Premiere" },
+            { "part_core_mal_synthesizer|part_core_mal_mixologist", "Lamé" },
+            { "part_core_mal_synthesizer|part_core_mal_primedpotency", "Maestro" },
+            { "part_core_mal_synthesizer|part_core_mal_transfuser", "Fashionista" },
+            { "part_core_mal_synthesizer|single", "Haute Shot" },
+            { "part_core_mal_transfuser|part_core_mal_mixologist", "Toile" },
+            { "part_core_mal_transfuser|part_core_mal_primedpotency", "Icon" },
+            { "part_core_mal_transfuser|part_core_mal_synthesizer", "Fashionista" },
+            { "part_core_mal_transfuser|single", "Trendsetter" },
+            { "part_core_ord_ammogenerator|part_core_ord_freecharger", "Looper" },
+            { "part_core_ord_ammogenerator|part_core_ord_muzzlebrake", "Parallaxis" },
+            { "part_core_ord_ammogenerator|part_core_ord_powershot", "Ouroboros" },
+            { "part_core_ord_ammogenerator|single", "Eternity" },
+            { "part_core_ord_freecharger|part_core_ord_ammogenerator", "Looper" },
+            { "part_core_ord_freecharger|part_core_ord_muzzlebrake", "Entangler" },
+            { "part_core_ord_freecharger|part_core_ord_powershot", "Primadiem" },
+            { "part_core_ord_freecharger|single", "Leap Year" },
+            { "part_core_ord_muzzlebrake|part_core_ord_ammogenerator", "Parallaxis" },
+            { "part_core_ord_muzzlebrake|part_core_ord_freecharger", "Entangler" },
+            { "part_core_ord_muzzlebrake|part_core_ord_powershot", "Evolver" },
+            { "part_core_ord_muzzlebrake|single", "Celeritas" },
+            { "part_core_ord_powershot|part_core_ord_ammogenerator", "Ouroboros" },
+            { "part_core_ord_powershot|part_core_ord_freecharger", "Primadiem" },
+            { "part_core_ord_powershot|part_core_ord_muzzlebrake", "Evolver" },
+            { "part_core_ord_powershot|single", "Genesis" },
+            { "part_core_ted_banger|part_core_ted_digidivider", "Hydrator" },
+            { "part_core_ted_banger|part_core_ted_extendafriend", "Gummy" },
+            { "part_core_ted_banger|part_core_ted_recycler", "Quencher" },
+            { "part_core_ted_banger|single", "100% Real Juice" },
+            { "part_core_ted_digidivider|part_core_ted_banger", "Hydrator" },
+            { "part_core_ted_digidivider|part_core_ted_extendafriend", "Extension" },
+            { "part_core_ted_digidivider|part_core_ted_recycler", "Valuepalooza" },
+            { "part_core_ted_digidivider|single", "Family Pack" },
+            { "part_core_ted_extendafriend|part_core_ted_banger", "Gummy" },
+            { "part_core_ted_extendafriend|part_core_ted_digidivider", "Extension" },
+            { "part_core_ted_extendafriend|part_core_ted_recycler", "Value-Add" },
+            { "part_core_ted_extendafriend|single", "Social Integration" },
+            { "part_core_ted_recycler|part_core_ted_banger", "Quencher" },
+            { "part_core_ted_recycler|part_core_ted_digidivider", "Valuepalooza" },
+            { "part_core_ted_recycler|part_core_ted_extendafriend", "Value-Add" },
+            { "part_core_ted_recycler|single", "Value Mag" },
+            { "part_core_tor_airburst|part_core_tor_boompuppy", "Flashpan" },
+            { "part_core_tor_airburst|part_core_tor_explosiception", "Jackhammer" },
+            { "part_core_tor_airburst|part_core_tor_headringer", "Pumper" },
+            { "part_core_tor_airburst|single", "Premature Detonator" },
+            { "part_core_tor_boompuppy|part_core_tor_airburst", "Flashpan" },
+            { "part_core_tor_boompuppy|part_core_tor_explosiception", "Body Counter" },
+            { "part_core_tor_boompuppy|part_core_tor_headringer", "Big Banger" },
+            { "part_core_tor_boompuppy|single", "Bang Ganger" },
+            { "part_core_tor_explosiception|part_core_tor_airburst", "Jackhammer" },
+            { "part_core_tor_explosiception|part_core_tor_boompuppy", "Body Counter" },
+            { "part_core_tor_explosiception|part_core_tor_headringer", "Studfinder" },
+            { "part_core_tor_explosiception|single", "Cherry Popper" },
+            { "part_core_tor_headringer|part_core_tor_airburst", "Pumper" },
+            { "part_core_tor_headringer|part_core_tor_boompuppy", "Big Banger" },
+            { "part_core_tor_headringer|part_core_tor_explosiception", "Studfinder" },
+            { "part_core_tor_headringer|single", "Pounder" },
+            { "part_core_vla_bottomfeeder|part_core_vla_boxmagazine", "Labor Movement" },
+            { "part_core_vla_bottomfeeder|part_core_vla_bullethose", "Riot Hose" },
+            { "part_core_vla_bottomfeeder|part_core_vla_underdog", "Dog Movement" },
+            { "part_core_vla_bottomfeeder|single", "Grassroots Movement" },
+            { "part_core_vla_boxmagazine|part_core_vla_bottomfeeder", "Labor Movement" },
+            { "part_core_vla_boxmagazine|part_core_vla_bullethose", "Hero of Bullet" },
+            { "part_core_vla_boxmagazine|part_core_vla_underdog", "Dog of Labor" },
+            { "part_core_vla_boxmagazine|single", "Hero of Labor" },
+            { "part_core_vla_bullethose|part_core_vla_bottomfeeder", "Riot Hose" },
+            { "part_core_vla_bullethose|part_core_vla_boxmagazine", "Hero of Bullet" },
+            { "part_core_vla_bullethose|part_core_vla_underdog", "Bullet Dog" },
+            { "part_core_vla_bullethose|single", "Lead Curtain" },
+            { "part_core_vla_underdog|part_core_vla_bottomfeeder", "Dog Movement" },
+            { "part_core_vla_underdog|part_core_vla_boxmagazine", "Dog of Labor" },
+            { "part_core_vla_underdog|part_core_vla_bullethose", "Bullet Dog" },
+            { "part_core_vla_underdog|single", "Dog of War" },
+        };
+
+        // Flattened raw part names, nested category values
+        // included, in serial order.
+        private static List<string> RawPartNames(
+            long category, List<Oak2ItemPart> parts)
+        {
+            var names = new List<string>();
+            if (parts == null)
+            {
+                return names;
+            }
+            foreach (var part in parts)
+            {
+                var raw = RawPartName(category, part.PartId);
+                if (raw != null)
+                {
+                    names.Add(raw);
+                    continue;
+                }
+                if (Parts.ContainsKey(part.PartId) == false)
+                {
+                    continue;
+                }
+                if (part.Kind == Oak2SerialPartKind.Integer)
+                {
+                    var sub = RawPartName(part.PartId, part.Value);
+                    if (sub != null)
+                    {
+                        names.Add(sub);
+                    }
+                }
+                else if (part.Kind == Oak2SerialPartKind.List &&
+                         part.Values != null)
+                {
+                    foreach (var value in part.Values)
+                    {
+                        var sub = RawPartName(
+                            part.PartId, value.Value);
+                        if (sub != null)
+                        {
+                            names.Add(sub);
+                        }
+                    }
+                }
+            }
+            return names;
+        }
+
+        // Generated name proven by the parts themselves:
+        // shields get their primary/secondary augment
+        // prefix words (Nova Emollient), enhancements get
+        // their stat-combination prefix and core base
+        // name (Vindictive Hat Trick). Null when the
+        // tables cannot prove a name; never invented.
+        public static string GeneratedName(
+            long category, List<Oak2ItemPart> parts)
+        {
+            var type = TypeName(category);
+            if (type == null)
+            {
+                return null;
+            }
+            var names = RawPartNames(category, parts);
+            if (type.EndsWith(" Shield", StringComparison.Ordinal))
+            {
+                var words = new List<string>();
+                foreach (var tier in new[] { "primary", "secondary" })
+                {
+                    foreach (var raw in names)
+                    {
+                        if (raw.EndsWith("_" + tier,
+                                StringComparison.Ordinal) == false)
+                        {
+                            continue;
+                        }
+                        var key = raw.Substring(5,
+                            raw.Length - 5 - tier.Length - 1) +
+                            "|" + tier;
+                        string word;
+                        if (ShieldPrefixWords.TryGetValue(
+                                key, out word))
+                        {
+                            words.Add(word);
+                        }
+                    }
+                }
+                return words.Count > 0
+                    ? string.Join(" ", words.ToArray())
+                    : null;
+            }
+            if (type.EndsWith(" Enhancement",
+                    StringComparison.Ordinal))
+            {
+                var stats = new List<string>();
+                var cores = new List<string>();
+                foreach (var raw in names)
+                {
+                    if (raw.StartsWith("part_core_",
+                            StringComparison.Ordinal))
+                    {
+                        cores.Add(raw);
+                    }
+                    else if (raw.StartsWith("part_stat",
+                            StringComparison.Ordinal))
+                    {
+                        stats.Add(NormalizeStatPart(raw));
+                    }
+                }
+                string prefix = null;
+                if (stats.Count >= 2)
+                {
+                    EnhancementStatPrefixes.TryGetValue(
+                        stats[0] + "|" + stats[1], out prefix);
+                }
+                else if (stats.Count == 1)
+                {
+                    EnhancementStatPrefixes.TryGetValue(
+                        stats[0] + "|single", out prefix);
+                }
+                string baseName = null;
+                if (cores.Count >= 2)
+                {
+                    EnhancementCoreNames.TryGetValue(
+                        cores[0] + "|" + cores[1], out baseName);
+                }
+                else if (cores.Count == 1)
+                {
+                    EnhancementCoreNames.TryGetValue(
+                        cores[0] + "|single", out baseName);
+                }
+                if (prefix != null && baseName != null)
+                {
+                    return prefix + " " + baseName;
+                }
+                return baseName ?? prefix;
+            }
+            return null;
+        }
+
+        // part_stat2_wt_ar_damage -> part_stat_weapon_damage;
+        // weapon-type stat variants name the same stat.
+        private static string NormalizeStatPart(string raw)
+        {
+            var text = raw;
+            foreach (var slot in new[]
+                     { "part_stat2_", "part_stat3_", "part_stat_" })
+            {
+                if (text.StartsWith(slot,
+                        StringComparison.Ordinal))
+                {
+                    text = "part_stat_" +
+                        text.Substring(slot.Length);
+                    break;
+                }
+            }
+            foreach (var weaponType in new[]
+                     { "wt_sr_", "wt_sg_", "wt_sm_",
+                       "wt_ps_", "wt_ar_" })
+            {
+                if (text.StartsWith("part_stat_" + weaponType,
+                        StringComparison.Ordinal))
+                {
+                    var stat = text.Substring(
+                        ("part_stat_" + weaponType).Length);
+                    if (stat == "statuseffectchance")
+                    {
+                        return "part_stat_statuseffect_chance";
+                    }
+                    if (stat == "statuseffectdamage")
+                    {
+                        return "part_stat_statuseffect_damage";
+                    }
+                    return "part_stat_weapon_" + stat;
+                }
+            }
+            return text;
+        }
+
         // Rarity from the first part, which is the rarity
         // component (comp_01_common .. comp_06_pearl_*).
         // Validated 2026-12-22: 2,414 of 2,426 unique

@@ -138,7 +138,7 @@ namespace TJ.Borderlands.SaveEdit
             new FaqEntry
             {
                 Question = "Borderlands 4: do parts have plain names?",
-                Answer = "Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, plus each item's rarity and named legendary name. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented."
+                Answer = "Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, plus each item's rarity, named legendary name, and generated shield and enhancement names, like Nova Emollient and Vindictive Quencher. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented."
             },
             new FaqEntry
             {

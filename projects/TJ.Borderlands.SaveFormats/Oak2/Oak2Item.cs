@@ -160,6 +160,21 @@ namespace TJ.Borderlands.SaveFormats
                     : null;
             }
         }
+        // Generated prefix/base name proven by the parts
+        // (shield augment words, enhancement stat prefix
+        // and core name), or null. Weapon prefixes need
+        // stat-point data no clean table provides, so
+        // they stay blank rather than guessed.
+        public string GeneratedName
+        {
+            get
+            {
+                return this.HasHeader == true
+                    ? Oak2PartNames.GeneratedName(
+                          this.TypeId, this.Parts)
+                    : null;
+            }
+        }
         public List<Oak2ItemPart> Parts { get; private set; }
         public List<string> Texts { get; private set; }
 
@@ -193,7 +208,9 @@ namespace TJ.Borderlands.SaveFormats
             get
             {
                 var text = this.HasHeader == true
-                    ? (this.DisplayName != null ? this.DisplayName + " · " : "") +
+                    ? ((this.DisplayName ?? this.GeneratedName) != null
+                          ? (this.DisplayName ?? this.GeneratedName) + " · "
+                          : "") +
                       (this.Rarity != null ? this.Rarity + " " : "") +
                       (this.TypeName ?? "Item Type " + this.TypeId) +
                       " · Level " + this.Level

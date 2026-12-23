@@ -235,6 +235,53 @@ internal static partial class Program
               Oak2PartNames.RarityName(2, 54) == "Legendary" &&
               Oak2PartNames.RarityName(3, 9999) == null,
             "BL4 item: rarity and named legendary display name come from the rarity component");
+        Check(Oak2PartNames.GeneratedName(292,
+                  new System.Collections.Generic.List<Oak2ItemPart>
+                  {
+                      new Oak2ItemPart { PartId = 2 },
+                      new Oak2ItemPart { PartId = 3 },
+                      new Oak2ItemPart
+                      {
+                          PartId = 247,
+                          Kind = Oak2SerialPartKind.List,
+                          Values = new System.Collections.Generic
+                              .List<Oak2SerialPartValue>
+                          {
+                              new Oak2SerialPartValue { Value = 91 },
+                              new Oak2SerialPartValue { Value = 180 },
+                          },
+                      },
+                  }) == "Vindictive Quencher" &&
+              Oak2PartNames.GeneratedName(300,
+                  new System.Collections.Generic.List<Oak2ItemPart>
+                  {
+                      new Oak2ItemPart
+                      {
+                          PartId = 248,
+                          Kind = Oak2SerialPartKind.List,
+                          Values = new System.Collections.Generic
+                              .List<Oak2SerialPartValue>
+                          {
+                              new Oak2SerialPartValue { Value = 11 },
+                          },
+                      },
+                      new Oak2ItemPart
+                      {
+                          PartId = 246,
+                          Kind = Oak2SerialPartKind.List,
+                          Values = new System.Collections.Generic
+                              .List<Oak2SerialPartValue>
+                          {
+                              new Oak2SerialPartValue { Value = 57 },
+                          },
+                      },
+                  }) == "Nova Emollient" &&
+              Oak2PartNames.GeneratedName(3,
+                  new System.Collections.Generic.List<Oak2ItemPart>
+                  {
+                      new Oak2ItemPart { PartId = 7 },
+                  }) == null,
+            "BL4 item: generated shield and enhancement names come from the parts, weapon prefixes stay blank");
         Check(item.SummaryText.Contains("Tediore Enhancement") &&
               item.SummaryText.Contains("Level 50") &&
               item.SummaryText.Contains("3 Parts"),

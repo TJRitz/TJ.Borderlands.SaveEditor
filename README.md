@@ -214,7 +214,7 @@ Be careful. Edited Borderlands 4 saves have not been tested in the real game yet
 Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new.
 
 **Borderlands 4: do parts have plain names?**
-Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, plus each item's rarity and named legendary name. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented.
+Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, plus each item's rarity, named legendary name, and generated shield and enhancement names, like Nova Emollient and Vindictive Quencher. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented.
 
 **Can you stack hybrid parts?**
 Yes. Add, duplicate, and remove parts freely, duplicates included. Borderlands 3 and Wonderlands cap at 63 parts and 15 anointments or enchantments because the game caps it there and anything higher would crash the game. Borderlands 4 has no part cap in the editor.
