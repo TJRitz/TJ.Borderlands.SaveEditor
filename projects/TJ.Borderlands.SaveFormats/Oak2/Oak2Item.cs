@@ -162,7 +162,8 @@ namespace TJ.Borderlands.SaveFormats
         }
         // Generated prefix/base name proven by the parts
         // (shield augment words, enhancement stat prefix
-        // and core name), or null. Weapon prefixes need
+        // and core name), a gun's licensed-part prefix
+        // word, or null. The stat prefix and title need
         // stat-point data no clean table provides, so
         // they stay blank rather than guessed.
         public string GeneratedName

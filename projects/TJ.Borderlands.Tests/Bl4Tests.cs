@@ -276,12 +276,18 @@ internal static partial class Program
                           },
                       },
                   }) == "Nova Emollient" &&
+              Oak2PartNames.GeneratedName(2,
+                  new System.Collections.Generic.List<Oak2ItemPart>
+                  {
+                      new Oak2ItemPart { PartId = 68 },
+                      new Oak2ItemPart { PartId = 14 },
+                  }) == "Ricocheting" &&
               Oak2PartNames.GeneratedName(3,
                   new System.Collections.Generic.List<Oak2ItemPart>
                   {
                       new Oak2ItemPart { PartId = 7 },
                   }) == null,
-            "BL4 item: generated shield and enhancement names come from the parts, weapon prefixes stay blank");
+            "BL4 item: generated shield, enhancement, and licensed-part gun prefix names come from the parts");
         Check(item.SummaryText.Contains("Tediore Enhancement") &&
               item.SummaryText.Contains("Level 50") &&
               item.SummaryText.Contains("3 Parts"),
