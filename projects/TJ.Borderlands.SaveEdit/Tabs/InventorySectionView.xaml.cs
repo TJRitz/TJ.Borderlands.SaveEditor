@@ -52,6 +52,22 @@ namespace TJ.Borderlands.SaveEdit
         {
             this.InitializeComponent();
             this.Loaded += (s, e) => this.HostSections();
+            this.SizeChanged += this.OnSectionSizeChanged;
+        }
+
+        // Responsive inventory (TJ, Dec 25 2026): under 1050
+        // device-independent px the whole section scales down
+        // proportionally, so backpack and bank panels, part
+        // editors and stat cards stay whole instead of clipping
+        // at small window sizes.
+        private void OnSectionSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            double width = e.NewSize.Width;
+            if (width <= 0)
+                return;
+            double scale = width >= 1050 ? 1.0 : Math.Max(0.7, width / 1050.0);
+            this.SectionGrid.LayoutTransform =
+                scale >= 0.999 ? null : new ScaleTransform(scale, scale);
         }
 
         private ContentControl[] AllHosts

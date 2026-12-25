@@ -26,7 +26,7 @@
          Lists always get bounded height (never inside an
          infinite-height page measure) so grouped virtualization
          renders items on open. -->
-    <Grid Margin="4">
+    <Grid Margin="4" x:Name="SectionGrid">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
