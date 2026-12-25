@@ -6,11 +6,11 @@
 
 TJ's Borderlands Save Editor already supports Borderlands 1, 2, Pre-Sequel, 3, Wonderlands, and 4. Borderlands 4 parts, items, rarity, and named legendary names are already in. The last gap is generated weapon prefixes and full card stats, and the DLC items need the DLC data.
 
-Buying Super Deluxe lets the editor support its DLC items and data directly, extracted from a copy TJ owns. The goal is $42.89 before tax, on sale through January 4. Nine $5 donations cover it.
+Buying Super Deluxe lets the editor support its DLC items and data directly, extracted from a copy TJ owns. Super Deluxe is $42.89 on sale through January 4, or about $45.46 with tax. One supporter has already donated $15, leaving only $30.46 to go. The Ko-fi goal is set to $35 to cover payment-processing fees, so seven people giving $5 would finish it.
 
-Donations: [paypal.me/TerryRitzXO](https://www.paypal.me/TerryRitzXO)
+Donations: [ko-fi.com/tjritz](https://ko-fi.com/tjritz)
 
-No features or timelines are promised in exchange. Every donation goes to the game first, and the editor work follows from owning the data.
+Donating is completely optional, no editor features will ever be locked behind it, and anyone who donates can choose to be credited inside the editor. No features or timelines are promised in exchange. Every donation goes to the game first, and the editor work follows from owning the data.
 
 TJ Ritz's Borderlands Save Editor is one modern editor for the whole series, running on TJ's SaveFormats engine with modern screens, controls and tools. Added quality-of-life features players have been asking for since 2017, and you can edit every supported game in the same sections: learn it once, use it everywhere. The goal is one maintained editor for every game in the series.
 
