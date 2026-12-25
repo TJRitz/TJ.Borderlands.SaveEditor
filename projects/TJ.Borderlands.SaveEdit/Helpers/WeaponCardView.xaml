@@ -4,17 +4,17 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480">
-    <Border x:Name="CardBorder" CornerRadius="10" Padding="14"
+    <Border x:Name="CardBorder" CornerRadius="10" Padding="10"
             BorderThickness="2" Margin="8,0,0,0">
         <StackPanel>
             <TextBlock x:Name="TitleText" Text="{Binding Path=Title}"
-                       FontWeight="Bold" FontSize="17" TextWrapping="Wrap" />
+                       FontWeight="Bold" FontSize="16" TextWrapping="Wrap" />
             <TextBlock x:Name="SubtitleText" Text="{Binding Path=Subtitle}"
-                       TextWrapping="Wrap" Margin="0,2,0,10" Opacity="0.85" />
+                       TextWrapping="Wrap" Margin="0,2,0,6" Opacity="0.85" />
             <ItemsControl ItemsSource="{Binding Path=Lines}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="0,3,0,3">
+                        <Grid Margin="0,2,0,2">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="24" />
                                 <ColumnDefinition Width="*" />

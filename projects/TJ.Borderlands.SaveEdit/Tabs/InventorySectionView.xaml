@@ -33,7 +33,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBlock Text="Backpack on the left, bank on the right — drag items between them, or tick items and use the transfer buttons. Dragging moves the item you grabbed; the buttons move everything ticked (or the selected item when nothing is ticked)."
+            <TextBlock Text="Backpack left, bank right — drag items between them, or tick items and use the transfer arrows."
                        TextWrapping="Wrap"
                        Foreground="{DynamicResource TjTextMuted}"
                        Margin="0,2,0,6">
@@ -96,7 +96,7 @@
                         <WrapPanel.Resources>
                             <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
                                 <Setter Property="Height" Value="32" />
-                                <Setter Property="MinWidth" Value="110" />
+                                <Setter Property="MinWidth" Value="96" />
                                 <Setter Property="Padding" Value="6,3" />
                                 <Setter Property="FontSize" Value="12" />
                                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -110,7 +110,7 @@
                                 <Setter Property="Margin" Value="0,0,4,4" />
                             </Style>
                             <Style TargetType="{x:Type local:TjDropDownButton}" BasedOn="{StaticResource {x:Type local:TjDropDownButton}}">
-                                <Setter Property="MinWidth" Value="150" />
+                                <Setter Property="MinWidth" Value="118" />
                                 <Setter Property="Padding" Value="6,3" />
                                 <Setter Property="FontSize" Value="12" />
                                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -510,16 +510,16 @@
                          the middle is just the two transfer buttons. -->
                     <Button Content="→"
                             FontSize="18"
-                            Width="44"
-                            Height="44"
+                            Width="40"
+                            Height="40"
                             Margin="0,0,0,8"
                             ToolTip="Transfer to bank: move the ticked backpack items (or the selected one) into the bank" local:TjMessage.Attach="[Event Click] = [Action DoTransferToBank]">
                         
                     </Button>
                     <Button Content="←"
                             FontSize="18"
-                            Width="44"
-                            Height="44"
+                            Width="40"
+                            Height="40"
                             ToolTip="Transfer to backpack: move the ticked bank items (or the selected one) into the backpack" local:TjMessage.Attach="[Event Click] = [Action DoTransferToBackpack]">
                         
                     </Button>

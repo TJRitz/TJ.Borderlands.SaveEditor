@@ -110,7 +110,7 @@
                      does apply. LayoutLint Rule T flags the trap. -->
                 <Style TargetType="{x:Type local:TjDropDownButton}" BasedOn="{StaticResource {x:Type local:TjDropDownButton}}">
                     <Setter Property="Height" Value="32" />
-                    <Setter Property="MinWidth" Value="122" />
+                    <Setter Property="MinWidth" Value="104" />
                     <Setter Property="Padding" Value="6,3" />
                     <Setter Property="Margin" Value="0,0,6,0" />
                     <Setter Property="FontSize" Value="12" />
@@ -213,7 +213,7 @@
             <ComboBox x:Name="SectionPicker"
                       SelectedIndex="{Binding Path=SelectedSectionIndex, Mode=OneWay}"
                       SelectionChanged="OnSectionPickerSelectionChanged"
-                      Width="168"
+                      Width="148"
                       IsEditable="False"
                       Margin="8,0,0,0"
                       VerticalAlignment="Center"
@@ -253,7 +253,7 @@
                  stretch is set here directly. -->
             <ComboBox x:Name="InventoryViewPicker"
                       SelectedIndex="{Binding Path=InventoryViewIndex, Mode=TwoWay}"
-                      Width="168"
+                      Width="148"
                       IsEditable="False"
                       Margin="8,2,0,2"
                       VerticalAlignment="Stretch"
@@ -291,7 +291,7 @@
             <ComboBox x:Name="GamePicker"
                       SelectedIndex="{Binding Path=GameIndex, Mode=TwoWay}"
                       IsEnabled="{Binding Path=IsGameSwitcherEnabled}"
-                      Width="168"
+                      Width="148"
                       IsEditable="False"
                       Margin="8,0,0,0"
                       VerticalAlignment="Center"
@@ -366,7 +366,13 @@
                     Margin="8,0"
                     Padding="10,0"
                     Height="52"
+                    MaxWidth="300"
                     VerticalAlignment="Center">
+                <!-- Responsive cap (TJ, Dec 25 2026): the theme title
+                     scales down inside a capped box instead of eating
+                     toolbar width and clipping the pickers at any
+                     window size. -->
+                <Viewbox StretchDirection="DownOnly" MaxWidth="280" MaxHeight="44">
                 <TextBlock Text="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=Theme}"
                            Foreground="{DynamicResource TjText}"
                            VerticalAlignment="Center">
@@ -499,6 +505,7 @@
                                           Color="Black" />
                     </TextBlock.Effect>
                 </TextBlock>
+                </Viewbox>
             </Border>
         </Grid>
         <!-- Added 2026-11-30 (TJRitz fork): the Tabs navigation strip -

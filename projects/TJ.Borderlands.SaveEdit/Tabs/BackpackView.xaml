@@ -84,7 +84,7 @@
         </Style>
         <Style TargetType="{x:Type local:TjDropDownButton}"
                BasedOn="{StaticResource {x:Type local:TjDropDownButton}}">
-            <Setter Property="MinWidth" Value="150" />
+            <Setter Property="MinWidth" Value="118" />
             <Setter Property="Padding" Value="6,3" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="VerticalAlignment" Value="Center" />
@@ -341,6 +341,25 @@
                     </ContextMenu>
                 </ListView.ContextMenu>
             </ListView>
+            <!-- Empty state (TJ, Dec 25 2026): an unloaded panel says
+                 what belongs here instead of a giant black void. -->
+            <TextBlock x:Name="EmptyStateText" Grid.Column="0"
+                       Text="Nothing here yet.
+Open a save and its backpack items show in this list."
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       TextAlignment="Center" TextWrapping="Wrap" Margin="16"
+                       Foreground="{DynamicResource TjTextMuted}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=Slots.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
             <GridSplitter Grid.Column="1"
                           Width="6"
                           ResizeDirection="Columns"
@@ -368,7 +387,7 @@
                      the center card carries it instead. -->
                 <Border DockPanel.Dock="Bottom"
                         Margin="4,4,4,4"
-                        Padding="10"
+                        Padding="8"
                         Background="{DynamicResource TjSurface}"
                         BorderBrush="{DynamicResource TjBorder}"
                         BorderThickness="1"
@@ -390,7 +409,7 @@
                             <Run Text="Stat Card — " />
                             <Run Text="{Binding Path=SelectedSlot.DisplayName, Mode=OneWay}" />
                         </TextBlock>
-                        <ScrollViewer MaxHeight="220"
+                        <ScrollViewer MaxHeight="300"
                                       VerticalScrollBarVisibility="Auto"
                                       Margin="0,6,0,0">
                             <local:WeaponCardView DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
@@ -423,7 +442,7 @@
                     <ContentControl x:Name="SelectedSlotHost" />
                 </ScrollViewer>
                 </DockPanel>
-                <TextBlock Text="Select an item to see and edit its parts."
+                <TextBlock Text="Select an item on the left to see and edit its parts here."
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"
                            TextWrapping="Wrap"

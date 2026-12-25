@@ -98,6 +98,10 @@
                                                 
                                                                                                 <Expander Header="What's new in the next update" IsExpanded="True" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
+                                        <TextBlock Text="Cleaner Backpack + Bank Layout" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                        <Run Text="— The Backpack + Bank page adapts to your window at every size. The top toolbar pickers stay fully visible beside the theme title, which scales inside its own capped box instead of clipping them, the backpack and bank panels share the window evenly with a slim transfer strip between them, each side gives its part editor more width than its item list, and an empty backpack or bank says what belongs there instead of showing a blank void." />
+                    </TextBlock>
                     <TextBlock Text="Cleaner Borderlands 3 And Wonderlands Inventory" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
                         <Run Text="— Opening a save or profile now closes the Save Library so the editor gets the full window, and the arrow brings it back whenever you want it. The backpack and bank tables wrap their Details text instead of truncating it mid-word, Create Weapon and the Duplicate, Copy Code and Paste Code actions sit in their own clean rows with room to breathe, and the item counts update the moment you create, duplicate or paste an item." />
