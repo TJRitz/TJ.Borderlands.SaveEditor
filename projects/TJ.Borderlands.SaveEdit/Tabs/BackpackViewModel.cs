@@ -465,7 +465,7 @@ namespace TJ.Borderlands.SaveEdit
             {
                 return this._UseOverlayDetails == true
                     ? new GridLength(1, GridUnitType.Star)
-                    : new GridLength(0.85, GridUnitType.Star);
+                    : new GridLength(0.75, GridUnitType.Star);
             }
         }
 
@@ -475,7 +475,7 @@ namespace TJ.Borderlands.SaveEdit
             {
                 return this._UseOverlayDetails == true
                     ? new GridLength(0)
-                    : new GridLength(1.15, GridUnitType.Star);
+                    : new GridLength(1.25, GridUnitType.Star);
             }
         }
 

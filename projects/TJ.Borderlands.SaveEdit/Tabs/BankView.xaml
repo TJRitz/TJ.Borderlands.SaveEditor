@@ -110,7 +110,7 @@
         </Border>
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=ListColumnWidth}" MinWidth="215" />
+                <ColumnDefinition Width="{Binding Path=ListColumnWidth}" MinWidth="175" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="{Binding Path=DetailsColumnWidth}" />
             </Grid.ColumnDefinitions>
