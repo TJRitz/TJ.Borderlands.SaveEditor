@@ -199,6 +199,7 @@ namespace TJ.Borderlands.SaveEdit
             // an endorsement. Other creators' themes stay out until
             // they say yes.
             "Ki11er Six",
+            "ShadowEvil",
             // Added 2026-12-04: the full Pre-Sequel pack — 39
             // themes in Themes/PreSequel/ (the Dec 1 starter four
             // join the picker here too; they were mapped in
@@ -1547,6 +1548,7 @@ namespace TJ.Borderlands.SaveEdit
                 case "Professor Nakayama":
                     return "Characters";
                 case "Ki11er Six":
+                case "ShadowEvil":
                     return "Community";
                 case "Elpis":
                 case "Helios":

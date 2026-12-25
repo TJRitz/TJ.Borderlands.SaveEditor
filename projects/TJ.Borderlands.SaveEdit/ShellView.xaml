@@ -453,6 +453,9 @@
                                 <DataTrigger Binding="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=Theme}" Value="Ki11er Six">
                                     <Setter Property="FontSize" Value="36" />
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=Theme}" Value="ShadowEvil">
+                                    <Setter Property="FontSize" Value="34" />
+                                </DataTrigger>
                                 <!-- Location title sizes (2026-12-01): long place
                                      names shrink so they fit the fixed 52px title
                                      block beside the toolbar instead of squeezing

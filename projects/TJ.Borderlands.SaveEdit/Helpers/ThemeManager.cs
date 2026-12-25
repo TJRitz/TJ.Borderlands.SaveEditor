@@ -132,6 +132,9 @@ namespace TJ.Borderlands.SaveEdit
                 // after they say yes.
                 case "Ki11er Six":
                     return "Community/Ki11erSix.xaml";
+                // Added 2026-12-25: ShadowEvil said yes Dec 25, 2026.
+                case "ShadowEvil":
+                    return "Community/ShadowEvil.xaml";
                 // Added 2026-12-01: Location themes — 34 places, in
                 // game-progression order, in Themes/Locations/. Each
                 // is coloured from the place and the enemies and
