@@ -46,6 +46,23 @@ namespace TJ.Borderlands.SaveEdit
             new Duration(TimeSpan.FromMilliseconds(180));
 
         private object _LastSectionContent;
+
+        // Responsive top bar (TJ, Dec 25 2026): the layout adapts
+        // to the window at any size. Under 1550px the theme title
+        // steps aside so the pickers never clip; under that the
+        // whole bar scales down proportionally instead of
+        // truncating buttons off the right edge.
+        private void OnShellSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            double width = e.NewSize.Width;
+            if (width <= 0)
+                return;
+            this.ThemeTitleBorder.Visibility =
+                width < 1550 ? Visibility.Collapsed : Visibility.Visible;
+            double scale = width >= 1550 ? 1.0 : Math.Max(0.68, width / 1550.0);
+            this.TopBarGrid.LayoutTransform =
+                scale >= 0.999 ? null : new ScaleTransform(scale, scale);
+        }
         private bool _CloseGuardHooked;
 
         public ShellView()
@@ -71,6 +88,7 @@ namespace TJ.Borderlands.SaveEdit
             this.GamePicker.SelectionChanged +=
                 this.OnGamePickerSelectionChanged;
             this.Loaded += this.OnShellLoaded;
+            this.SizeChanged += this.OnShellSizeChanged;
             this.PreviewKeyDown += this.OnShellPreviewKeyDown;
 
             // Unsaved-changes guard (Terry, 2026-12-04): the

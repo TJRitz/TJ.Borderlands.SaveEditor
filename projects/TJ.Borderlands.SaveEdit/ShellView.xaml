@@ -70,7 +70,7 @@
              them; on the presets and Custom the title falls back to the
              default font). The toolbar itself is unchanged, just wrapped
              in a Grid so the title sits beside it. -->
-        <Grid DockPanel.Dock="Top">
+        <Grid DockPanel.Dock="Top" x:Name="TopBarGrid">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -360,7 +360,7 @@
                  — the New dropdown worst of all — look massive. Height 52
                  fits the tallest title ink (~47px) with room to spare, so
                  the row stays button-sized on every theme. -->
-            <Border Grid.Column="1"
+            <Border Grid.Column="1" x:Name="ThemeTitleBorder"
                     Background="{DynamicResource TjBackground}"
                     CornerRadius="6"
                     Margin="8,0"

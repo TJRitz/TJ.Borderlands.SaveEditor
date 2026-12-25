@@ -110,9 +110,9 @@
         </Border>
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=ListColumnWidth}" />
+                <ColumnDefinition Width="{Binding Path=ListColumnWidth}" MinWidth="215" />
                 <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="{Binding Path=DetailsColumnWidth}" />
+                <ColumnDefinition Width="{Binding Path=DetailsColumnWidth}" MinWidth="240" />
             </Grid.ColumnDefinitions>
             <!-- Virtualized 2026-12-01: GroupedListVirtualization turns
                  grouped virtualization on at runtime (see
