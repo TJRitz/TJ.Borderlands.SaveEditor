@@ -133,7 +133,7 @@ namespace TJ.Borderlands.SaveEdit
             new FaqEntry
             {
                 Question = "Borderlands 4: how can you help?",
-                Answer = "Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new."
+                Answer = "Open your Borderlands 4 save in the editor, pick an item in Inventory or your Profile bank, click Copy Code, and donate the code on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new."
             },
             new FaqEntry
             {

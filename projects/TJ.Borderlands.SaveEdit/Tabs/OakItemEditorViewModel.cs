@@ -666,6 +666,7 @@ namespace TJ.Borderlands.SaveEdit
                     this._SelectedCreateChoice = value;
                     this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
                     this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
                 }
             }
         }
@@ -716,6 +717,73 @@ namespace TJ.Borderlands.SaveEdit
             this.AddNewRow(this._SelectedItem.Working.Clone());
         }
 
+        // Copy Code / Paste Code (2026-12-24): the selected
+        // item's exact serial bytes as a BL3(...)/WL(...)
+        // code anyone can paste into their own backpack or
+        // bank. Untouched items copy their stored bytes
+        // exactly; edited items copy the re-encoded serial
+        // saving would write. Paste validates every code
+        // through the serial codec before adding anything,
+        // so a bad or wrong-game code changes nothing.
+        public bool CanCopyCode
+        {
+            get { return this.HasEditableSelection; }
+        }
+
+        public bool CanPasteCode
+        {
+            get { return this._HasSave; }
+        }
+
+        public void CopyCode()
+        {
+            if (this.CanCopyCode == false)
+            {
+                return;
+            }
+
+            var row = this._SelectedItem;
+            byte[] serialBytes = row.IsDirty == false &&
+                                 row.Original != null &&
+                                 row.Original.OriginalBytes != null
+                ? row.Original.OriginalBytes
+                : OakSerialCodec.EncodeEdited(row.Working);
+            BackpackViewModel.CopyTextToClipboard(
+                SerialShareCodes.MakeOakCode(this._Game, serialBytes));
+            this.WarningText = string.Empty;
+        }
+
+        public void PasteCode()
+        {
+            if (this.CanPasteCode == false)
+            {
+                return;
+            }
+
+            string text;
+            if (TjClipboard.GetText(out text) != TjClipboard.Result.Success)
+            {
+                this.WarningText = "Clipboard failure — nothing was pasted.";
+                return;
+            }
+
+            OakItemSerial[] items;
+            string error;
+            if (SerialShareCodes.TryParseOakCodes(
+                    this._Game, text, out items, out error) == false)
+            {
+                this.WarningText = error + " Nothing was added.";
+                return;
+            }
+
+            foreach (var item in items)
+            {
+                this.AddNewRow(item);
+            }
+
+            this.WarningText = string.Empty;
+        }
+
         private void AddNewRow(OakItemSerial serial)
         {
             var row = new OakItemRow
@@ -734,6 +802,7 @@ namespace TJ.Borderlands.SaveEdit
             this.Items.Add(row);
             this.SelectedItem = row;
             this.NotifyOfPropertyChange(nameof(CanDuplicate));
+            this.NotifyOfPropertyChange(nameof(CanCopyCode));
         }
 
         public void ImportData(
@@ -848,6 +917,7 @@ namespace TJ.Borderlands.SaveEdit
                 : null;
             this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
             this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
         }
 
         public void ExportData(OakSaveFile save)
@@ -884,6 +954,7 @@ namespace TJ.Borderlands.SaveEdit
             this._SelectedCreateChoice = null;
             this.NotifyOfPropertyChange(nameof(SelectedCreateChoice));
             this.NotifyOfPropertyChange(nameof(CanCreateWeapon));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
             this.Items.Clear();
             this._SelectedItem = null;
             this.SummaryText = "No Items Loaded";
@@ -962,6 +1033,7 @@ namespace TJ.Borderlands.SaveEdit
             this.WarningText = string.Empty;
             this.NotifyOfPropertyChange(nameof(HasEditableSelection));
             this.NotifyOfPropertyChange(nameof(CanDuplicate));
+            this.NotifyOfPropertyChange(nameof(CanCopyCode));
             this.NotifyOfPropertyChange(nameof(CanAddGeneric));
             this.NotifyOfPropertyChange(nameof(CanAddPart));
             this.NotifyOfPropertyChange(nameof(AddGenericLabel));

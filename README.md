@@ -38,6 +38,8 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Added item serial copy and paste for every game.** You can copy any item as a shareable code — BL1(...), BL2(...), BLOZ(...), BL3(...), WL(...) or BL4(...) — send it to a friend or post it in Discord, and paste it straight into a backpack or bank with the exact level and parts it had. Borderlands 4 codes work in the backpack and the profile bank, and a bare Borderlands 4 serial pastes too. Every pasted code is checked through that game's own serial validation before anything is added, so a damaged, truncated or wrong-game code is refused with a plain reason and your save is never touched. Tested everything: codes round-trip exactly in every game, bad codes are refused, and pasted Borderlands 4 items append cleanly to donated backpacks and banks with automatic backups before anything writes.
+
 ### Build any gun in one click
 - **New Weapon / New Item** — pick a DLC set, then pick the weapon or item by its real name. The editor loads all its parts for you, prefix and title included. No more setting parts one by one.
 - **Real names everywhere** — part dropdowns show the actual in-game names (Dahl Assault Rifle, Jakobs Sniper Rifle) instead of the game's cryptic asset codes. The Type box shows the weapon's name and its DLC (Peak Opener Assault Rifle — Commander Lilith and the Fight for Sanctuary).
@@ -221,7 +223,7 @@ Your character, Cash, Eridium, ammo, specialization, backpack, equipped gear, Lo
 Be careful. Edited Borderlands 4 saves have not been tested in the real game yet, so the game may drop an item or refuse a save it does not like. Your original save is backed up automatically before anything writes — keep that backup until your edited save loads in game.
 
 **Borderlands 4: how can you help?**
-Open your Borderlands 4 save in the editor, copy item serials from Inventory, and donate them on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new.
+Open your Borderlands 4 save in the editor, pick an item in Inventory or your Profile bank, click Copy Code, and donate the code on GitHub. Serials only — never post your save files or your account folder name. More serials means more real data to check part names and catch anything new.
 
 **Borderlands 4: do parts have plain names?**
 Yes. You can see every part by its plain name — Barrel 01, Grip, firmware and stats included — with its stored id beside it, plus each item's rarity, named legendary name, and generated shield, enhancement, and licensed-part gun prefix names, like Nova Emollient, Vindictive Quencher, and Ricocheting. The names come from Borderlands 4 part data and were checked against donated saves, so nothing is invented.

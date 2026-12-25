@@ -217,6 +217,39 @@ namespace TJ.Borderlands.SaveEdit
 
 namespace TJ.Borderlands.SaveEdit
 {
+    // Harness clipboard: an in-memory text slot so Copy Code /
+    // Paste Code view-model paths run headless and tests can
+    // seed and read back exactly what would be shared.
+    internal static class TjClipboard
+    {
+        public enum Result { Success = 0, Failure }
+
+        public static string Text = string.Empty;
+
+        public static Result GetText(out string result)
+        {
+            result = Text;
+            return Result.Success;
+        }
+
+        public static Result SetText(string text)
+        {
+            Text = text;
+            return Result.Success;
+        }
+    }
+
+    internal static class BackpackViewModel
+    {
+        internal static void CopyTextToClipboard(string text)
+        {
+            TjClipboard.Text = text;
+        }
+    }
+}
+
+namespace TJ.Borderlands.SaveEdit
+{
     // Harness stub: the real FriendlyPartName is a large
     // name-resolution table in HybridViewModel.cs; describer
     // tests only need a stable non-null rendering.

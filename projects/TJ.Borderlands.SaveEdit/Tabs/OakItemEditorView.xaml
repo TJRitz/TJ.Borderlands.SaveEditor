@@ -35,6 +35,8 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Label Grid.Column="0" Content="Create Weapon" VerticalAlignment="Center" />
             <ComboBox Grid.Column="1" Margin="0,0,8,0"
@@ -47,6 +49,14 @@
             <Button Grid.Column="3" Content="Duplicate Selected" Padding="14,4,14,4" Margin="8,0,0,0"
                     IsEnabled="{Binding Path=CanDuplicate}"
                     Click="OnDuplicateClick" />
+            <Button Grid.Column="4" Content="Copy Code" Padding="14,4,14,4" Margin="8,0,0,0"
+                    ToolTip="Copy the selected item's serial code so anyone can paste the exact item into their backpack or bank"
+                    IsEnabled="{Binding Path=CanCopyCode}"
+                    Click="OnCopyCodeClick" />
+            <Button Grid.Column="5" Content="Paste Code" Padding="14,4,14,4" Margin="8,0,0,0"
+                    ToolTip="Paste item serial codes from the clipboard into this list; bad or wrong-game codes are refused and nothing is added"
+                    IsEnabled="{Binding Path=CanPasteCode}"
+                    Click="OnPasteCodeClick" />
         </Grid>
         <DataGrid ItemsSource="{Binding Path=Items}"
                   SelectedItem="{Binding Path=SelectedItem, Mode=TwoWay}"

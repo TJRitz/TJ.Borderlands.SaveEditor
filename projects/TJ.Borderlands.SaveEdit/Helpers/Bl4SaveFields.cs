@@ -28,6 +28,11 @@ namespace TJ.Borderlands.SaveEdit
         public string Slot { get; set; }
         public string OriginalSerial { get; set; }
 
+        // Pasted in this session (Copy Code / Paste Code):
+        // appended as a new slot on save instead of splicing
+        // an existing serial line.
+        public bool IsNew { get; set; }
+
         public string SlotText
         {
             get
@@ -243,11 +248,12 @@ namespace TJ.Borderlands.SaveEdit
         // cannot reproduce exactly is refused plainly and
         // nothing is written.
         public static string ExportSerialRows(
-            string yaml, IEnumerable<Bl4SerialRow> rows)
+            string yaml, IEnumerable<Bl4SerialRow> rows,
+            string newSlotContainerKey = null)
         {
             foreach (var row in rows)
             {
-                if (row.IsChanged == false)
+                if (row.IsChanged == false && row.IsNew == false)
                 {
                     continue;
                 }
@@ -261,7 +267,27 @@ namespace TJ.Borderlands.SaveEdit
             }
             foreach (var row in rows)
             {
-                if (row.IsChanged == true)
+                if (row.IsNew == true)
+                {
+                    if (newSlotContainerKey == null)
+                    {
+                        throw new InvalidOperationException(
+                            "The pasted " + row.SlotText + " item has no " +
+                            "container to land in. Your original save is untouched.");
+                    }
+
+                    var appended = Oak2Yaml.AddSerialSlot(
+                        yaml, newSlotContainerKey, row.Serial);
+                    if (appended == null)
+                    {
+                        throw new InvalidOperationException(
+                            "This save has no " + row.Container + " to paste " +
+                            "into. Your original save is untouched.");
+                    }
+
+                    yaml = appended;
+                }
+                else if (row.IsChanged == true)
                 {
                     yaml = Oak2Yaml.SetSerial(yaml, row.Ordinal, row.Serial);
                 }

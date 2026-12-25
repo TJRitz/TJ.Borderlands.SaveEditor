@@ -28,6 +28,24 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        private void OnCopyCodeClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.CopyCode();
+            }
+        }
+
+        private void OnPasteCodeClick(object sender, RoutedEventArgs e)
+        {
+            var viewModel = this.DataContext as OakItemEditorViewModel;
+            if (viewModel != null)
+            {
+                viewModel.PasteCode();
+            }
+        }
+
         private void OnAddPartClick(object sender, RoutedEventArgs e)
         {
             var viewModel = this.DataContext as OakItemEditorViewModel;

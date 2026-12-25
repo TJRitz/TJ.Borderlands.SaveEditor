@@ -109,6 +109,7 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     this._SelectedBankRow = value;
                     this.NotifyOfPropertyChange(nameof(SelectedBankRow));
+                    this.NotifyOfPropertyChange(nameof(CanCopyCode));
                     this.ItemEditor.SetRow(value);
                 }
             }
@@ -170,6 +171,75 @@ namespace TJ.Borderlands.SaveEdit
         public bool CanEditProfile
         {
             get { return this._Profile != null; }
+        }
+
+        // Copy Code / Paste Code (2026-12-24): same serial
+        // sharing as the backpack panel, landing pasted
+        // items in the bank as new slots on Save Profile.
+        public bool CanCopyCode
+        {
+            get { return this._SelectedBankRow != null; }
+        }
+
+        public bool CanPasteCode
+        {
+            get { return this._Profile != null; }
+        }
+
+        public void CopyCode()
+        {
+            if (this.CanCopyCode == false)
+            {
+                return;
+            }
+
+            BackpackViewModel.CopyTextToClipboard(
+                SerialShareCodes.MakeBl4Code(this._SelectedBankRow.Serial));
+        }
+
+        public void PasteCode()
+        {
+            if (this.CanPasteCode == false)
+            {
+                return;
+            }
+
+            string text;
+            if (TjClipboard.GetText(out text) != TjClipboard.Result.Success)
+            {
+                this.BankText = "Clipboard failure — nothing was pasted.";
+                return;
+            }
+
+            string[] serials;
+            string error;
+            if (SerialShareCodes.TryParseBl4Codes(
+                    text, out serials, out error) == false)
+            {
+                this.BankText = error + " Nothing was added.";
+                return;
+            }
+
+            Bl4SerialRow last = null;
+            foreach (var serial in serials)
+            {
+                last = new Bl4SerialRow
+                {
+                    Ordinal = -1,
+                    Container = "Bank",
+                    Slot = "Pasted",
+                    OriginalSerial = null,
+                    Serial = serial,
+                    IsNew = true,
+                };
+                this.BankRows.Add(last);
+            }
+
+            this.SelectedBankRow = last;
+            this.BankText =
+                serials.Length + " pasted item(s) added to the bank. " +
+                "They land in profile.sav when you save the profile, " +
+                "with the original backed up automatically first.";
         }
 
         // A character opened: point at the profile beside it
@@ -244,6 +314,7 @@ namespace TJ.Borderlands.SaveEdit
                 "either way the change must round-trip through the codec " +
                 "before saving.";
             this.NotifyOfPropertyChange(nameof(CanEditProfile));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
             this.ProfileStatus =
                 "Borderlands 4 Profile Open. Saving Backs The Original Up " +
                 "Automatically First.";
@@ -276,7 +347,7 @@ namespace TJ.Borderlands.SaveEdit
                         "domains", "local", "shared", "experience");
                 }
             }
-            yaml = Bl4SaveFields.ExportSerialRows(yaml, this.BankRows);
+            yaml = Bl4SaveFields.ExportSerialRows(yaml, this.BankRows, "bank");
             return yaml;
         }
 

@@ -41,6 +41,13 @@
             <Button Margin="6,0,0,0" Content="Delete" Height="32" Padding="6,3" FontSize="12" VerticalAlignment="Center" local:TjMessage.Attach="[Event Click] = [Action DeleteSelected]">
                 
             </Button>
+            <Button Margin="6,0,0,0" Content="Copy Code" Height="32" Padding="6,3" FontSize="12" VerticalAlignment="Center"
+                    ToolTip="Copy the selected item's code so anyone can paste the exact item into their backpack or bank"
+                    local:TjMessage.Attach="[Event Click] = [Action CopyCode]" />
+            <Button Margin="6,0,0,0" Content="Paste Code" Height="32" Padding="6,3" FontSize="12" VerticalAlignment="Center"
+                    ToolTip="Paste item codes from the clipboard into the backpack; bad or wrong-game codes are refused and nothing is added"
+                    local:TjMessage.Attach="[Event Click] = [Action PasteCode]" />
+            <TextBlock Text="{Binding Path=PasteStatusText}" Margin="10,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TjAccent}" />
         </StackPanel>
 
 
@@ -117,6 +124,10 @@
                     <Button Content="Delete Bank Entry" Margin="6,0,0,0" Height="32" Padding="6,3" FontSize="12" VerticalAlignment="Center"
                             IsEnabled="{Binding Path=HasBankSelection}"
                             local:TjMessage.Attach="DeleteBankSelected()" />
+                    <Button Content="Paste Code To Bank" Margin="6,0,0,0" Height="32" Padding="6,3" FontSize="12" VerticalAlignment="Center"
+                            ToolTip="Paste item codes from the clipboard into the bank; bad or wrong-game codes are refused and nothing is added"
+                            IsEnabled="{Binding Path=BankAvailable}"
+                            local:TjMessage.Attach="PasteCodeToBank()" />
                     <TextBlock Text="Bank Size" Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TjText}" />
                     <local:TjIntegerUpDown Value="{Binding Path=BankSize}" Width="90" Height="32" Margin="6,0,0,0"
                                         Minimum="0" Maximum="100000" VerticalAlignment="Center" />

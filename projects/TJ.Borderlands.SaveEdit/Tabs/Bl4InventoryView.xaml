@@ -18,6 +18,14 @@
         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
             <Label Content="Active Weapon Slot" Width="190" />
             <local:TjIntegerUpDown Width="180" Minimum="0" Maximum="100" Value="{Binding Path=ActiveSlot, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Copy Code" Padding="14,4,14,4" Margin="16,0,0,0"
+                    ToolTip="Copy the selected item's serial code so anyone can paste the exact item into their backpack or bank"
+                    IsEnabled="{Binding Path=CanCopyCode}"
+                    local:TjMessage.Attach="[Event Click] = [Action CopyCode]" />
+            <Button Content="Paste Code" Padding="14,4,14,4" Margin="8,0,0,0"
+                    ToolTip="Paste item serial codes from the clipboard into the backpack; bad or wrong-game codes are refused and nothing is added"
+                    IsEnabled="{Binding Path=CanPasteCode}"
+                    local:TjMessage.Attach="[Event Click] = [Action PasteCode]" />
         </StackPanel>
         <Expander Header="Item Serials" IsExpanded="True" Margin="0,2,0,2">
             <DataGrid ItemsSource="{Binding Path=SerialRows}" SelectedItem="{Binding Path=SelectedRow, Mode=TwoWay}" SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="520">

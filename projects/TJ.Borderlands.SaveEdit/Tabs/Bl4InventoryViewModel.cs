@@ -31,6 +31,7 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     this._SelectedRow = value;
                     this.NotifyOfPropertyChange(nameof(SelectedRow));
+                    this.NotifyOfPropertyChange(nameof(CanCopyCode));
                     this.ItemEditor.SetRow(value);
                 }
             }
@@ -80,6 +81,7 @@ namespace TJ.Borderlands.SaveEdit
                 yaml, 0, "state", "inventory", "active_slot");
             this._ActiveSlot = Bl4SaveFields.ClampToBox(this._ImportedActiveSlot);
             this.NotifyOfPropertyChange(nameof(ActiveSlot));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
             this.SummaryText =
                 Bl4SaveFields.CountSerials(yaml, "Backpack") + " Backpack Item(s) · " +
                 Bl4SaveFields.CountSerials(yaml, "Equipped") + " Equipped Item(s) · " +
@@ -90,9 +92,82 @@ namespace TJ.Borderlands.SaveEdit
                 "on the Profile section, with the same part editor.";
         }
 
+        // Copy Code / Paste Code (2026-12-24): the selected
+        // item's serial as a BL4(...) code anyone can paste
+        // into their backpack, and pasting codes (or bare
+        // serials) back in as new backpack slots. Every
+        // pasted serial is codec-validated before a row is
+        // added, so a bad code changes nothing.
+        public bool CanCopyCode
+        {
+            get { return this._SelectedRow != null; }
+        }
+
+        public bool CanPasteCode
+        {
+            get { return this.SerialRows.Count > 0; }
+        }
+
+        public void CopyCode()
+        {
+            if (this.CanCopyCode == false)
+            {
+                return;
+            }
+
+            BackpackViewModel.CopyTextToClipboard(
+                SerialShareCodes.MakeBl4Code(this._SelectedRow.Serial));
+        }
+
+        public void PasteCode()
+        {
+            if (this.CanPasteCode == false)
+            {
+                return;
+            }
+
+            string text;
+            if (TjClipboard.GetText(out text) != TjClipboard.Result.Success)
+            {
+                this.SummaryText = "Clipboard failure — nothing was pasted.";
+                return;
+            }
+
+            string[] serials;
+            string error;
+            if (SerialShareCodes.TryParseBl4Codes(
+                    text, out serials, out error) == false)
+            {
+                this.SummaryText = error + " Nothing was added.";
+                return;
+            }
+
+            Bl4SerialRow last = null;
+            foreach (var serial in serials)
+            {
+                last = new Bl4SerialRow
+                {
+                    Ordinal = -1,
+                    Container = "Backpack",
+                    Slot = "Pasted",
+                    OriginalSerial = null,
+                    Serial = serial,
+                    IsNew = true,
+                };
+                this.SerialRows.Add(last);
+            }
+
+            this.SelectedRow = last;
+            this.SummaryText =
+                serials.Length + " pasted item(s) added to the backpack. " +
+                "They land in the save when you save, with the original " +
+                "backed up automatically first.";
+        }
+
         public void ExportData(Oak2SaveFile save)
         {
-            var yaml = Bl4SaveFields.ExportSerialRows(save.YamlText, this.SerialRows);
+            var yaml = Bl4SaveFields.ExportSerialRows(
+                save.YamlText, this.SerialRows, "backpack");
             yaml = Bl4SaveFields.SetLongIfChanged(
                 yaml, this._ActiveSlot, this._ImportedActiveSlot,
                 "state", "inventory", "active_slot");
@@ -107,6 +182,7 @@ namespace TJ.Borderlands.SaveEdit
             this.SummaryText = string.Empty;
             this._ActiveSlot = 0;
             this.NotifyOfPropertyChange(nameof(ActiveSlot));
+            this.NotifyOfPropertyChange(nameof(CanPasteCode));
         }
     }
 }

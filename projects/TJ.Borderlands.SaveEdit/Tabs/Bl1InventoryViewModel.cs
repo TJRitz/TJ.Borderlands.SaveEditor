@@ -805,6 +805,133 @@ namespace TJ.Borderlands.SaveEdit
             this.RefreshCounts();
         }
 
+        // Copy Code / Paste Code (2026-12-24): Borderlands 1
+        // items are part paths, not serials, so the BL1(...)
+        // code carries the exact parts, level, quality and
+        // quantity. Copy takes the backpack selection, or
+        // the bank selection when no backpack item is picked.
+        // Paste validates every code before adding anything,
+        // so a bad or wrong-game code changes nothing.
+        private string _PasteStatusText = string.Empty;
+
+        public string PasteStatusText
+        {
+            get { return this._PasteStatusText; }
+            private set
+            {
+                if (this._PasteStatusText != value)
+                {
+                    this._PasteStatusText = value;
+                    this.NotifyOfPropertyChange(nameof(PasteStatusText));
+                }
+            }
+        }
+
+        public void CopyCode()
+        {
+            Bl1Object obj = null;
+            if (this._SelectedRow != null)
+            {
+                obj = this._SelectedRow.Object;
+            }
+            else if (this._SelectedBankRow != null)
+            {
+                obj = this._SelectedBankRow.Entry.IsWeapon == true
+                    ? (Bl1Object)this._SelectedBankRow.Entry.ToWeapon()
+                    : this._SelectedBankRow.Entry.ToItem();
+            }
+
+            if (obj == null)
+            {
+                return;
+            }
+
+            BackpackViewModel.CopyTextToClipboard(
+                SerialShareCodes.MakeBl1Code(obj));
+            this.PasteStatusText = string.Empty;
+        }
+
+        private Bl1Object[] ReadPastedCodes()
+        {
+            string text;
+            if (TjClipboard.GetText(out text) != TjClipboard.Result.Success)
+            {
+                this.PasteStatusText = "Clipboard failure — nothing was pasted.";
+                return null;
+            }
+
+            Bl1Object[] items;
+            string error;
+            if (SerialShareCodes.TryParseBl1Codes(
+                    text, out items, out error) == false)
+            {
+                this.PasteStatusText = error + " Nothing was added.";
+                return null;
+            }
+
+            return items;
+        }
+
+        public void PasteCode()
+        {
+            var items = this.ReadPastedCodes();
+            if (items == null)
+            {
+                return;
+            }
+
+            Bl1ObjectRow last = null;
+            foreach (var item in items)
+            {
+                last = new Bl1ObjectRow(item);
+                if (last.IsWeapon == true)
+                {
+                    this.Weapons.Add(last);
+                }
+                else
+                {
+                    this.Items.Add(last);
+                }
+            }
+
+            this.SelectedRow = last;
+            this.RefreshCounts();
+            this.PasteStatusText =
+                items.Length + " pasted item(s) added to the backpack.";
+        }
+
+        public void PasteCodeToBank()
+        {
+            if (this._BankAvailable == false)
+            {
+                this.PasteStatusText =
+                    "This save's bank cannot be changed, so nothing was pasted.";
+                return;
+            }
+
+            var items = this.ReadPastedCodes();
+            if (items == null)
+            {
+                return;
+            }
+
+            Bl1BankRow last = null;
+            foreach (var item in items)
+            {
+                var entry = item is Bl1Weapon weapon
+                    ? Bl1BankEntry.FromWeapon(weapon)
+                    : Bl1BankEntry.FromItem((Bl1Item)item);
+                last = new Bl1BankRow(entry);
+                this.BankRows.Add(last);
+            }
+
+            this.SelectedBankRow = last;
+            this.RefreshCounts();
+            this.NotifyOfPropertyChange(nameof(BankSizeWarningText));
+            this.PasteStatusText =
+                items.Length + " pasted item(s) added to the bank.";
+        }
+
         // ---- Add Weapon / Add Item picker (1.4.0) ----
         // The old buttons built a blank template from the first
         // part in every pool. They now open the real picker:

@@ -504,6 +504,144 @@ namespace TJ.Borderlands.SaveFormats
             return yaml;
         }
 
+        /// <summary>
+        /// Appends one item serial to a slot-map container
+        /// ("backpack" in a character save, "bank" in the
+        /// profile) as the next free slot_N, cloning the
+        /// container's own last slot block so indentation,
+        /// quoting and sibling fields match what the game
+        /// wrote. The cloned flags/state_flags reset to 1,
+        /// the plain seen-item value most stored items carry,
+        /// so a pasted item never inherits another item's
+        /// favorite/junk marks. Returns null when the
+        /// container is absent — a missing container is never
+        /// invented.
+        /// </summary>
+        public static string AddSerialSlot(
+            string yaml, string containerKey, string serial)
+        {
+            var lines = new List<string>(SplitLines(yaml));
+            int containerLine = -1;
+            int containerIndent = -1;
+            for (int i = 0; i < lines.Count; i++)
+            {
+                var key = ParseKey(lines.ToArray(), i);
+                if (key != null && key.Dash == false &&
+                    key.Key == containerKey &&
+                    ValueOf(key.Rest).Length == 0)
+                {
+                    containerLine = i;
+                    containerIndent = key.Indent;
+                    break;
+                }
+            }
+
+            if (containerLine < 0)
+            {
+                return null;
+            }
+
+            // The container block runs until the first key at
+            // or above the container's own indent.
+            int blockEnd = lines.Count;
+            for (int i = containerLine + 1; i < lines.Count; i++)
+            {
+                var key = ParseKey(lines.ToArray(), i);
+                if (key != null && key.Indent <= containerIndent &&
+                    key.Dash == false)
+                {
+                    blockEnd = i;
+                    break;
+                }
+            }
+
+            int slotIndent = containerIndent + 2;
+            int lastSlotLine = -1;
+            int lastSlotEnd = -1;
+            int maxSlot = -1;
+            for (int i = containerLine + 1; i < blockEnd; i++)
+            {
+                var key = ParseKey(lines.ToArray(), i);
+                if (key == null || key.Dash == true ||
+                    key.Key.StartsWith("slot_", StringComparison.Ordinal) == false)
+                {
+                    continue;
+                }
+
+                int number;
+                if (int.TryParse(key.Key.Substring(5), out number) == false)
+                {
+                    continue;
+                }
+
+                if (lastSlotLine < 0)
+                {
+                    slotIndent = key.Indent;
+                }
+
+                lastSlotLine = i;
+                maxSlot = Math.Max(maxSlot, number);
+                lastSlotEnd = blockEnd;
+                for (int j = i + 1; j < blockEnd; j++)
+                {
+                    var child = ParseKey(lines.ToArray(), j);
+                    if (child != null && child.Dash == false &&
+                        child.Indent <= slotIndent)
+                    {
+                        lastSlotEnd = j;
+                        break;
+                    }
+                }
+            }
+
+            var block = new List<string>();
+            string pad = new string(' ', slotIndent);
+            string childPad = new string(' ', slotIndent + 2);
+            if (lastSlotLine >= 0)
+            {
+                for (int i = lastSlotLine; i < lastSlotEnd; i++)
+                {
+                    block.Add(lines[i]);
+                }
+
+                block[0] = pad + "slot_" + (maxSlot + 1) + ": ";
+                bool serialWritten = false;
+                for (int i = 1; i < block.Count; i++)
+                {
+                    var key = ParseKey(block.ToArray(), i);
+                    if (key == null)
+                    {
+                        continue;
+                    }
+
+                    if (key.Key == "serial")
+                    {
+                        block[i] = SpliceValue(block[i], serial);
+                        serialWritten = true;
+                    }
+                    else if (key.Key == "flags" || key.Key == "state_flags")
+                    {
+                        block[i] = SpliceValue(block[i], "1");
+                    }
+                }
+
+                if (serialWritten == false)
+                {
+                    block.Insert(1, childPad + "serial: '" + serial + "'");
+                }
+            }
+            else
+            {
+                block.Add(pad + "slot_0: ");
+                block.Add(childPad + "serial: '" + serial + "'");
+                block.Add(childPad + "state_flags: 1");
+            }
+
+            int insertAt = lastSlotLine >= 0 ? lastSlotEnd : blockEnd;
+            lines.InsertRange(insertAt, block);
+            return JoinLines(lines.ToArray());
+        }
+
         /// <summary>How many lines carry a given key (mission counts and the like).</summary>
         public static int CountKey(string yaml, string keyName)
         {

@@ -96,7 +96,15 @@
         <StackPanel Grid.Row="3"
                     Margin="4">
                                                 
-                                                <Expander Header="What's new in v1.6.0" IsExpanded="True" Margin="0,4,0,4">
+                                                                                                <Expander Header="What's new in the next update" IsExpanded="True" Margin="0,4,0,4">
+                <StackPanel Margin="4,2,0,0">
+                    <TextBlock Text="Item Serial Copy And Paste" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                        <Run Text="— Added item serial copy and paste for every game. You can copy any item as a shareable code — BL1(...), BL2(...), BLOZ(...), BL3(...), WL(...) or BL4(...) — send it to a friend or post it in Discord, and paste it straight into a backpack or bank with the exact level and parts it had. Borderlands 4 codes work in the backpack and the profile bank, and a bare Borderlands 4 serial pastes too. Every pasted code is checked through that game's own serial validation before anything is added, so a damaged, truncated or wrong-game code is refused with a plain reason and your save is never touched. Tested everything: codes round-trip exactly in every game, bad codes are refused, and pasted Borderlands 4 items append cleanly to donated backpacks and banks with automatic backups before anything writes." />
+                    </TextBlock>
+                </StackPanel>
+                                                </Expander>
+<Expander Header="What's new in v1.6.0" IsExpanded="True" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
                     <TextBlock Text="Hybrid Stacking, Weapon Card And FAQ" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
