@@ -5973,8 +5973,8 @@ private static void RunTpsStatTests()
                     allPalettesMergeShared = false;
             }
             Check(allThemesClampable && themeTemplates == 1 &&
-                  paletteThemes == 130 && allPalettesMergeShared,
-                "all 130 theme palettes merge the one shared ComboBox template with the clamp target");
+                  paletteThemes == 131 && allPalettesMergeShared,
+                "all 131 theme palettes merge the one shared ComboBox template with the clamp target");
             string sectionSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionView.xaml");
             Check(sectionSrc.Contains("MinWidth\" Value=\"118\"") && sectionSrc.Contains("Width=\"150\" Height=\"32\""),
                 "dropdown buttons share the compact 118px rhythm, sync combos 150px (chevron at far right)");
