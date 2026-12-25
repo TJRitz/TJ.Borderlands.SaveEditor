@@ -12,7 +12,7 @@
             <Setter Property="Background" Value="#121212" />
         </Style>
     </d:DesignerProperties.DesignStyle>
-    <StackPanel Margin="4">
+    <StackPanel Margin="12,10,12,12">
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
@@ -22,7 +22,7 @@
             <Button Content="{Binding Path=OpenProfileButtonText}" Padding="8,4" local:TjMessage.Attach="[Event Click] = [Action OpenOakProfile]" />
             <Button Content="Save Profile" Padding="8,4" Margin="8,0,0,0" IsEnabled="{Binding Path=CanEditProfile}" local:TjMessage.Attach="[Event Click] = [Action SaveOakProfile]" />
         </StackPanel>
-        <Expander Header="Keys" IsExpanded="True" Margin="0,2,0,2">
+        <Expander Header="Keys" IsExpanded="True" Margin="0,4,0,4">
             <Grid Margin="4">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="220" />
@@ -47,7 +47,7 @@
                 <local:TjIntegerUpDown Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="2147483647" IsEnabled="{Binding Path=CanEditProfile}" Value="{Binding Path=VaultCard3Keys, UpdateSourceTrigger=PropertyChanged}" />
             </Grid>
         </Expander>
-        <Expander Header="Guardian Rank" IsExpanded="True" Margin="0,2,0,2" Visibility="{Binding Path=IsBorderlands3, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <Expander Header="Guardian Rank" IsExpanded="True" Margin="0,4,0,4" Visibility="{Binding Path=IsBorderlands3, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Margin="4">
                 <TextBlock Text="{Binding Path=GuardianText}" TextWrapping="Wrap" Margin="0,0,0,6" />
                 <StackPanel Orientation="Horizontal">
@@ -59,7 +59,7 @@
                            TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource TjTextMuted}" />
             </StackPanel>
         </Expander>
-        <Expander Header="Vault Card Chests" IsExpanded="True" Margin="0,2,0,2" Visibility="{Binding Path=IsBorderlands3, Converter={StaticResource BooleanToVisibilityConverter}}">
+        <Expander Header="Vault Card Chests" IsExpanded="True" Margin="0,4,0,4" Visibility="{Binding Path=IsBorderlands3, Converter={StaticResource BooleanToVisibilityConverter}}">
             <DataGrid ItemsSource="{Binding Path=VaultCardRows}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="220">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Vault Card" Binding="{Binding Path=DisplayName}" IsReadOnly="True" Width="260" />
@@ -68,7 +68,7 @@
                 </DataGrid.Columns>
             </DataGrid>
         </Expander>
-        <Expander Header="Myth Rank" IsExpanded="True" Margin="0,2,0,2"
+        <Expander Header="Myth Rank" IsExpanded="True" Margin="0,4,0,4"
                   Visibility="{Binding Path=IsWonderlands, Converter={StaticResource BooleanToVisibilityConverter}}">
             <StackPanel Margin="4">
                 <TextBlock Text="{Binding Path=MythText}" TextWrapping="Wrap" Margin="0,0,0,6" />
@@ -85,7 +85,7 @@
                 </DataGrid>
             </StackPanel>
         </Expander>
-        <Expander Header="Bank And Lost Loot" IsExpanded="True" Margin="0,2,0,2">
+        <Expander Header="Bank And Lost Loot" IsExpanded="True" Margin="0,4,0,4">
             <StackPanel Margin="4">
                 <TextBlock Text="{Binding Path=BankText}" TextWrapping="Wrap" Margin="0,0,0,8" />
                 <ContentControl x:Name="ItemEditorHost" Margin="0,0,0,10" />

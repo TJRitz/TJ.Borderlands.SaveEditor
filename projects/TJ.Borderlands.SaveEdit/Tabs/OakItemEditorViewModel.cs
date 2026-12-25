@@ -194,6 +194,11 @@ namespace TJ.Borderlands.SaveEdit
 
         public string Title { get; set; }
 
+        // Fires when Create / Duplicate / Paste adds a row, so
+        // the backpack and bank headers above this panel can
+        // refresh their item counts instead of going stale.
+        public event System.Action ItemsChanged;
+
         public ObservableCollection<OakItemRow> Items { get; } =
             new ObservableCollection<OakItemRow>();
 
@@ -801,8 +806,38 @@ namespace TJ.Borderlands.SaveEdit
             row.RefreshStatus();
             this.Items.Add(row);
             this.SelectedItem = row;
+            this.RefreshSummaryText();
             this.NotifyOfPropertyChange(nameof(CanDuplicate));
             this.NotifyOfPropertyChange(nameof(CanCopyCode));
+            var handler = this.ItemsChanged;
+            if (handler != null)
+            {
+                handler();
+            }
+        }
+
+        private void RefreshSummaryText()
+        {
+            int editable = 0;
+            int preserved = 0;
+            foreach (var row in this.Items)
+            {
+                if (row.Working == null)
+                {
+                    preserved++;
+                }
+                else
+                {
+                    editable++;
+                }
+            }
+
+            this.SummaryText =
+                this.Items.Count + " Item(s) · " + editable +
+                " Decoded And Editable · " + preserved +
+                " Safe Load Preserved Untouched. Only Items You " +
+                "Change Are Rewritten; Everything Else Keeps Its " +
+                "Exact Original Bytes.";
         }
 
         public void ImportData(
@@ -862,12 +897,7 @@ namespace TJ.Borderlands.SaveEdit
                 }
             }
 
-            this.SummaryText =
-                this.Items.Count + " Item(s) · " + editable +
-                " Decoded And Editable · " + preserved +
-                " Safe Load Preserved Untouched. Only Items You " +
-                "Change Are Rewritten; Everything Else Keeps Its " +
-                "Exact Original Bytes.";
+            this.RefreshSummaryText();
             this.NotifyOfPropertyChange(nameof(SelectedItem));
             this.RebuildEditor();
             if (this.Items.Count > 0)

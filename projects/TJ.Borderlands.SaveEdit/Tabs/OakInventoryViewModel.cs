@@ -45,6 +45,9 @@ namespace TJ.Borderlands.SaveEdit
     internal class OakInventoryViewModel : TjPropertyChangedBase
     {
         private string _SummaryText = "No Save Open";
+        private int _EquippedCount;
+        private bool _IsWonderlands;
+        private bool _HasSave;
 
         public ObservableCollection<OakEquippedSlotRow> EquippedSlots { get; } =
             new ObservableCollection<OakEquippedSlotRow>();
@@ -54,6 +57,27 @@ namespace TJ.Borderlands.SaveEdit
 
         public OakItemEditorViewModel ItemEditor { get; } =
             new OakItemEditorViewModel("Backpack Items");
+
+        public OakInventoryViewModel()
+        {
+            this.ItemEditor.ItemsChanged += this.RefreshSummaryText;
+        }
+
+        private void RefreshSummaryText()
+        {
+            if (this._HasSave == false)
+            {
+                return;
+            }
+
+            this.SummaryText =
+                this.ItemEditor.Items.Count + " Item(s) In The Backpack · " +
+                this._EquippedCount + " Equipped · Pick An Item Below To Edit " +
+                "Its Level, Parts And " +
+                (this._IsWonderlands == true
+                    ? "Enchantment And Chaos Tier."
+                    : "Anointment And Mayhem Level.");
+        }
 
         public string SummaryText
         {
@@ -144,13 +168,10 @@ namespace TJ.Borderlands.SaveEdit
                 });
             }
 
-            this.SummaryText =
-                save.ItemCount + " Item(s) In The Backpack · " +
-                equipped + " Equipped · Pick An Item Below To Edit " +
-                "Its Level, Parts And " +
-                (save.Game == OakGame.Wonderlands
-                    ? "Enchantment And Chaos Tier."
-                    : "Anointment And Mayhem Level.");
+            this._EquippedCount = equipped;
+            this._IsWonderlands = save.Game == OakGame.Wonderlands;
+            this._HasSave = true;
+            this.RefreshSummaryText();
         }
 
         public void ExportData(OakSaveFile save)
@@ -165,6 +186,7 @@ namespace TJ.Borderlands.SaveEdit
 
         public void ClearData()
         {
+            this._HasSave = false;
             this.ItemEditor.ClearData();
             this.EquippedSlots.Clear();
             this.SduRows.Clear();

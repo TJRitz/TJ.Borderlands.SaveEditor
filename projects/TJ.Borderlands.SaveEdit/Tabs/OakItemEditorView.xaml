@@ -12,70 +12,98 @@
             <Setter Property="Background" Value="#121212" />
         </Style>
     </d:DesignerProperties.DesignStyle>
-    <Grid Margin="4">
+    <Grid Margin="8,6,8,8">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="340" />
+            <ColumnDefinition Width="320" />
         </Grid.ColumnDefinitions>
         <Grid.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <!-- Item table text wraps instead of truncating
+                 mid-word when the window is narrow. -->
+            <Style x:Key="OakGridWrapText" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Padding" Value="4,3" />
+            </Style>
         </Grid.Resources>
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
                       Visibility="{Binding Path=ShowWeaponCard, Converter={StaticResource BooleanToVisibilityConverter}}">
             <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
         </ScrollViewer>
-    <StackPanel Grid.Column="0" Margin="4">
+    <StackPanel Grid.Column="0" Margin="0,0,16,0">
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
-        <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
-        <Grid Margin="0,0,0,8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="150" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Label Grid.Column="0" Content="Create Weapon" VerticalAlignment="Center" />
-            <ComboBox Grid.Column="1" Margin="0,0,8,0"
-                      ItemsSource="{Binding Path=CreateChoices}"
-                      SelectedItem="{Binding Path=SelectedCreateChoice, Mode=TwoWay}"
-                      DisplayMemberPath="DisplayName" />
-            <Button Grid.Column="2" Content="Create Weapon" Padding="14,4,14,4"
-                    IsEnabled="{Binding Path=CanCreateWeapon}"
-                    Click="OnCreateWeaponClick" />
-            <Button Grid.Column="3" Content="Duplicate Selected" Padding="14,4,14,4" Margin="8,0,0,0"
-                    IsEnabled="{Binding Path=CanDuplicate}"
-                    Click="OnDuplicateClick" />
-            <Button Grid.Column="4" Content="Copy Code" Padding="14,4,14,4" Margin="8,0,0,0"
-                    ToolTip="Copy the selected item's serial code so anyone can paste the exact item into their backpack or bank"
-                    IsEnabled="{Binding Path=CanCopyCode}"
-                    Click="OnCopyCodeClick" />
-            <Button Grid.Column="5" Content="Paste Code" Padding="14,4,14,4" Margin="8,0,0,0"
-                    ToolTip="Paste item serial codes from the clipboard into this list; bad or wrong-game codes are refused and nothing is added"
-                    IsEnabled="{Binding Path=CanPasteCode}"
-                    Click="OnPasteCodeClick" />
-        </Grid>
+        <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20" />
+        <Border Background="{DynamicResource TjSurface}"
+                BorderBrush="{DynamicResource TjBorder}"
+                BorderThickness="1" CornerRadius="8"
+                Padding="14,12" Margin="0,0,0,14">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="132" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Content="Create Weapon" VerticalAlignment="Center" />
+                    <ComboBox Grid.Column="1" Margin="0,0,10,0" MinHeight="38"
+                              ItemsSource="{Binding Path=CreateChoices}"
+                              SelectedItem="{Binding Path=SelectedCreateChoice, Mode=TwoWay}"
+                              DisplayMemberPath="DisplayName" />
+                    <Button Grid.Column="2" Content="Create Weapon" Padding="16,7" MinHeight="38"
+                            IsEnabled="{Binding Path=CanCreateWeapon}"
+                            Click="OnCreateWeaponClick" />
+                </Grid>
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="132" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Content="Selected Item" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="Duplicate Selected" Padding="16,7" MinHeight="38"
+                            IsEnabled="{Binding Path=CanDuplicate}"
+                            Click="OnDuplicateClick" />
+                    <Button Grid.Column="2" Content="Copy Code" Padding="16,7" MinHeight="38" Margin="10,0,0,0"
+                            ToolTip="Copy the selected item's serial code so anyone can paste the exact item into their backpack or bank"
+                            IsEnabled="{Binding Path=CanCopyCode}"
+                            Click="OnCopyCodeClick" />
+                    <Button Grid.Column="3" Content="Paste Code" Padding="16,7" MinHeight="38" Margin="10,0,0,0"
+                            ToolTip="Paste item serial codes from the clipboard into this list; bad or wrong-game codes are refused and nothing is added"
+                            IsEnabled="{Binding Path=CanPasteCode}"
+                            Click="OnPasteCodeClick" />
+                </Grid>
+            </StackPanel>
+        </Border>
         <DataGrid ItemsSource="{Binding Path=Items}"
                   SelectedItem="{Binding Path=SelectedItem, Mode=TwoWay}"
                   AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
-                  HeadersVisibility="Column" MaxHeight="300" SelectionMode="Single">
+                  HeadersVisibility="Column" MaxHeight="340" SelectionMode="Single"
+                  MinRowHeight="30" HorizontalScrollBarVisibility="Disabled">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Item" Binding="{Binding Path=DisplayName}" IsReadOnly="True" Width="280" />
-                <DataGridTextColumn Header="Details" Binding="{Binding Path=DetailText}" IsReadOnly="True" Width="*" />
-                <DataGridTextColumn Header="State" Binding="{Binding Path=StatusText}" IsReadOnly="True" Width="150" />
+                <DataGridTextColumn Header="Item" Binding="{Binding Path=DisplayName}" IsReadOnly="True"
+                                    Width="2*" MinWidth="210"
+                                    ElementStyle="{StaticResource OakGridWrapText}" />
+                <DataGridTextColumn Header="Details" Binding="{Binding Path=DetailText}" IsReadOnly="True"
+                                    Width="3*" MinWidth="340"
+                                    ElementStyle="{StaticResource OakGridWrapText}" />
+                <DataGridTextColumn Header="State" Binding="{Binding Path=StatusText}" IsReadOnly="True"
+                                    Width="132" MinWidth="118"
+                                    ElementStyle="{StaticResource OakGridWrapText}" />
             </DataGrid.Columns>
         </DataGrid>
-        <TextBlock Text="{Binding Path=SelectedName}" FontWeight="Bold" FontSize="15" Margin="0,12,0,2" TextWrapping="Wrap" />
-        <TextBlock Text="{Binding Path=SelectedDetail}" TextWrapping="Wrap" Margin="0,0,0,8" Foreground="{DynamicResource TjTextMuted}" />
+        <TextBlock Text="{Binding Path=SelectedName}" FontWeight="Bold" FontSize="16" Margin="0,16,0,3" TextWrapping="Wrap" />
+        <TextBlock Text="{Binding Path=SelectedDetail}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20" Foreground="{DynamicResource TjTextMuted}" />
         <Grid Margin="0,0,0,8" IsEnabled="{Binding Path=HasEditableSelection}">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="132" />
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="132" />
                 <ColumnDefinition Width="150" />
-                <ColumnDefinition Width="160" />
-                <ColumnDefinition Width="150" />
-                <ColumnDefinition Width="200" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
@@ -114,16 +142,16 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>
-                    <Grid Margin="0,2,0,2">
+                    <Grid Margin="0,4,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="150" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="240" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="88" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
-                        <ComboBox Grid.Column="1"
+                        <ComboBox Grid.Column="1" MinHeight="38"
                                   ItemsSource="{Binding Path=Choices}"
                                   SelectedItem="{Binding Path=SelectedChoice, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
@@ -145,7 +173,7 @@
                                 Tag="{Binding}" Click="OnRemovePartClick" />
                     </Grid>
                     <TextBlock Text="{Binding Path=EffectText}" TextWrapping="Wrap"
-                               Margin="190,0,0,4" FontSize="12"
+                               Margin="150,0,0,8" FontSize="12"
                                Foreground="{DynamicResource TjTextMuted}" />
                     </StackPanel>
                 </DataTemplate>
@@ -167,16 +195,16 @@
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>
-                    <Grid Margin="0,2,0,2">
+                    <Grid Margin="0,4,0,4">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="150" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="240" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="90" />
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="88" />
+                            <ColumnDefinition Width="88" />
                         </Grid.ColumnDefinitions>
                         <Label Grid.Column="0" Content="{Binding Path=SlotLabel}" />
-                        <ComboBox Grid.Column="1"
+                        <ComboBox Grid.Column="1" MinHeight="38"
                                   ItemsSource="{Binding Path=Choices}"
                                   SelectedItem="{Binding Path=SelectedChoice, Mode=TwoWay}">
                             <ComboBox.ItemTemplate>
@@ -198,7 +226,7 @@
                                 Tag="{Binding}" Click="OnRemoveGenericClick" />
                     </Grid>
                     <TextBlock Text="{Binding Path=EffectText}" TextWrapping="Wrap"
-                               Margin="190,0,0,4" FontSize="12"
+                               Margin="150,0,0,8" FontSize="12"
                                Foreground="{DynamicResource TjTextMuted}" />
                     </StackPanel>
                 </DataTemplate>

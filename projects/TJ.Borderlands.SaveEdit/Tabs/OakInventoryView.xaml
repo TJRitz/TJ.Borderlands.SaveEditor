@@ -12,12 +12,12 @@
             <Setter Property="Background" Value="#121212" />
         </Style>
     </d:DesignerProperties.DesignStyle>
-    <StackPanel Margin="4">
+    <StackPanel Margin="12,10,12,12">
         <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,8" />
-        <Expander Header="Backpack Items And Parts" IsExpanded="True" Margin="0,2,0,2">
+        <Expander Header="Backpack Items And Parts" IsExpanded="True" Margin="0,4,0,4">
             <ContentControl x:Name="ItemEditorHost" />
         </Expander>
-        <Expander Header="Equipped Slots" IsExpanded="True" Margin="0,2,0,2">
+        <Expander Header="Equipped Slots" IsExpanded="True" Margin="0,4,0,4">
             <DataGrid ItemsSource="{Binding Path=EquippedSlots}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" HeadersVisibility="Column" MaxHeight="280">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Slot" Binding="{Binding Path=SlotName}" IsReadOnly="True" Width="220" />
@@ -25,7 +25,7 @@
                 </DataGrid.Columns>
             </DataGrid>
         </Expander>
-        <Expander Header="Character SDUs" IsExpanded="True" Margin="0,2,0,2">
+        <Expander Header="Character SDUs" IsExpanded="True" Margin="0,4,0,4">
             <StackPanel>
                 <TextBlock Text="Levels past the stock max are modded. I show them as stored and never clamp them down behind your back."
                            TextWrapping="Wrap" Margin="0,0,0,6" Foreground="{DynamicResource TjTextMuted}" />

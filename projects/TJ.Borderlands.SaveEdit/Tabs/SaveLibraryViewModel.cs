@@ -204,6 +204,15 @@ namespace TJ.Borderlands.SaveEdit
             SettingsViewModel.SetSaveLibraryOpen(this._IsOpen);
         }
 
+        // Opening a save or profile by any route gives the
+        // editor the full window. This is session-only: the
+        // remembered open/closed choice is untouched, and the
+        // arrow can bring the library straight back.
+        public void CloseForEditing()
+        {
+            this.IsOpen = false;
+        }
+
         // One click on a row: open that save (the shell runs
         // the same loader as the Open button, guards and all),
         // then close the panel so the editor gets the full

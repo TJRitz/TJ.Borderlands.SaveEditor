@@ -38,6 +38,7 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Cleaner Borderlands 3 and Wonderlands inventory pages.** Opening a save or profile now closes the Save Library so the editor gets the full window (the arrow brings it back), the backpack and bank tables wrap their Details text instead of truncating it mid-word, Create Weapon and the Duplicate / Copy Code / Paste Code actions sit in their own clean rows, and the item counts above the backpack and bank update the moment you create, duplicate or paste an item.
 - **Added item serial copy and paste for every game.** You can copy any item as a shareable code — BL1(...), BL2(...), BLOZ(...), BL3(...), WL(...) or BL4(...) — send it to a friend or post it in Discord, and paste it straight into a backpack or bank with the exact level and parts it had. Borderlands 4 codes work in the backpack and the profile bank, and a bare Borderlands 4 serial pastes too. Every pasted code is checked through that game's own serial validation before anything is added, so a damaged, truncated or wrong-game code is refused with a plain reason and your save is never touched. Tested everything: codes round-trip exactly in every game, bad codes are refused, and pasted Borderlands 4 items append cleanly to donated backpacks and banks with automatic backups before anything writes.
 
 ### Build any gun in one click

@@ -623,7 +623,7 @@
                  panel is closed the strip hugs the editor's
                  left edge), then the section content. The panel
                  starts at width 0; when SaveLibrary.IsOpen is
-                 true the storyboard slides it to 320 (on launch
+                 true the storyboard slides it to 288 (on launch
                  too — the panel slides out ready to pick).
                  Picking a save closes it; the arrow reopens it. -->
             <Grid Grid.Row="1">
@@ -698,7 +698,7 @@
                                         <BeginStoryboard>
                                             <Storyboard>
                                                 <DoubleAnimation Storyboard.TargetProperty="Width"
-                                                                 To="320"
+                                                                 To="288"
                                                                  Duration="0:0:0.22">
                                                     <DoubleAnimation.EasingFunction>
                                                         <CubicEase EasingMode="EaseOut" />
@@ -744,7 +744,7 @@
                         </Style>
                     </Border.Style>
                     <ContentControl Content="{Binding Path=SaveLibraryView}"
-                                    Width="320"
+                                    Width="288"
                                     HorizontalAlignment="Left" />
                 </Border>
             <Grid Grid.Column="2"

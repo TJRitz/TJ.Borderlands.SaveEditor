@@ -89,6 +89,7 @@ namespace TJ.Borderlands.SaveEdit
         private bool _IsWonderlands;
         private int _MythPrestigeExperience;
         private string _MythText = string.Empty;
+        private int _UnlockedCustomizationCount;
 
         public ObservableCollection<OakVaultCardRow> VaultCardRows { get; } =
             new ObservableCollection<OakVaultCardRow>();
@@ -103,6 +104,41 @@ namespace TJ.Borderlands.SaveEdit
         // editor as the backpack (2026-12-20).
         public OakItemEditorViewModel ItemEditor { get; } =
             new OakItemEditorViewModel("Bank And Lost Loot Items");
+
+        public OakProfileViewModel()
+        {
+            this.ItemEditor.ItemsChanged += this.RefreshBankText;
+        }
+
+        private void RefreshBankText()
+        {
+            if (this._Profile == null)
+            {
+                return;
+            }
+
+            int bank = 0;
+            int lostLoot = 0;
+            foreach (var row in this.ItemEditor.Items)
+            {
+                if (row.Location == OakItemLocation.LostLoot)
+                {
+                    lostLoot++;
+                }
+                else
+                {
+                    bank++;
+                }
+            }
+
+            this.BankText =
+                bank + " Item(s) In The Bank · " +
+                lostLoot + " Item(s) In Lost Loot · " +
+                this._UnlockedCustomizationCount +
+                " Customization(s) Unlocked. Bank And Lost Loot Gear " +
+                "Edits Below Save With The Profile; Only Items You " +
+                "Change Are Rewritten.";
+        }
 
         public bool IsWonderlands
         {
@@ -419,13 +455,9 @@ namespace TJ.Borderlands.SaveEdit
                     OakItemLocation.LostLoot,
                 },
                 null);
-            this.BankText =
-                profile.BankItemCount + " Item(s) In The Bank · " +
-                profile.LostLootItemCount + " Item(s) In Lost Loot · " +
-                profile.UnlockedCustomizationCount +
-                " Customization(s) Unlocked. Bank And Lost Loot Gear " +
-                "Edits Below Save With The Profile; Only Items You " +
-                "Change Are Rewritten.";
+            this._UnlockedCustomizationCount =
+                profile.UnlockedCustomizationCount;
+            this.RefreshBankText();
             this.NotifyOfPropertyChange(nameof(CanEditProfile));
             this.ProfileStatus =
                 (this._IsWonderlands == true

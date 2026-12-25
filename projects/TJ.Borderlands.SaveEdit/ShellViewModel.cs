@@ -383,6 +383,14 @@ namespace TJ.Borderlands.SaveEdit
             }
         }
 
+        private void CloseSaveLibraryForEditing()
+        {
+            if (this._SaveLibrary != null)
+            {
+                this._SaveLibrary.CloseForEditing();
+            }
+        }
+
         // Added 2026-11-29: Settings tab (theme picker, hide sections,
         // auto-maximize).
         private CharacterSectionViewModel _CharacterSection;
@@ -684,6 +692,10 @@ namespace TJ.Borderlands.SaveEdit
                     {
                         this._SaveLibrary.SetCurrentlyOpen(value);
                     }
+                    if (string.IsNullOrEmpty(value) == false)
+                    {
+                        this.CloseSaveLibraryForEditing();
+                    }
                 }
             }
         }
@@ -744,6 +756,10 @@ namespace TJ.Borderlands.SaveEdit
                     this._Bl1SavePath = value;
                     this.NotifyOfPropertyChange(nameof(Bl1SavePath));
                     this.NotifyOfPropertyChange(nameof(CanWriteSave));
+                    if (string.IsNullOrEmpty(value) == false)
+                    {
+                        this.CloseSaveLibraryForEditing();
+                    }
                 }
             }
         }
@@ -788,6 +804,10 @@ namespace TJ.Borderlands.SaveEdit
                     if (this._SaveLibrary != null)
                     {
                         this._SaveLibrary.SetCurrentlyOpen(value);
+                    }
+                    if (string.IsNullOrEmpty(value) == false)
+                    {
+                        this.CloseSaveLibraryForEditing();
                     }
                 }
             }
@@ -834,6 +854,10 @@ namespace TJ.Borderlands.SaveEdit
                     if (this._SaveLibrary != null)
                     {
                         this._SaveLibrary.SetCurrentlyOpen(value);
+                    }
+                    if (string.IsNullOrEmpty(value) == false)
+                    {
+                        this.CloseSaveLibraryForEditing();
                     }
                 }
             }
@@ -1784,6 +1808,10 @@ namespace TJ.Borderlands.SaveEdit
                     this.NotifyOfPropertyChange(nameof(IsActiveSectionEnabled));
                     this.NotifyOfPropertyChange(nameof(ShowSaveEmptyState));
                     this.NotifyOfPropertyChange(nameof(ShowProfileEmptyState));
+                    if (string.IsNullOrEmpty(value) == false)
+                    {
+                        this.CloseSaveLibraryForEditing();
+                    }
                 }
             }
         }
@@ -4806,6 +4834,10 @@ namespace TJ.Borderlands.SaveEdit
                     yield return result;
                 }
 
+                if (this._Bl4ProfileSection.Profile.CanEditProfile == true)
+                {
+                    this.CloseSaveLibraryForEditing();
+                }
                 this.NotifyOfPropertyChange(nameof(CanWriteProfile));
                 this.NotifyOfPropertyChange(nameof(ProfileHeaderText));
                 yield break;
@@ -4818,6 +4850,10 @@ namespace TJ.Borderlands.SaveEdit
                     yield return result;
                 }
 
+                if (this._OakProfileSection.Profile.CanEditProfile == true)
+                {
+                    this.CloseSaveLibraryForEditing();
+                }
                 this.NotifyOfPropertyChange(nameof(CanWriteProfile));
                 this.NotifyOfPropertyChange(nameof(ProfileHeaderText));
                 yield break;
