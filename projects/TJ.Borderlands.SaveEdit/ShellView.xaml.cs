@@ -48,7 +48,7 @@ namespace TJ.Borderlands.SaveEdit
         private object _LastSectionContent;
 
         // Responsive top bar (TJ, Dec 25 2026): the layout adapts
-        // to the window at any size. Under 1550px the theme title
+        // to the window at any size. Under 1380 device-independent px (about 1725 physical at 125% scaling) the theme title
         // steps aside so the pickers never clip; under that the
         // whole bar scales down proportionally instead of
         // truncating buttons off the right edge.
@@ -58,8 +58,8 @@ namespace TJ.Borderlands.SaveEdit
             if (width <= 0)
                 return;
             this.ThemeTitleBorder.Visibility =
-                width < 1550 ? Visibility.Collapsed : Visibility.Visible;
-            double scale = width >= 1550 ? 1.0 : Math.Max(0.68, width / 1550.0);
+                width < 1380 ? Visibility.Collapsed : Visibility.Visible;
+            double scale = width >= 1380 ? 1.0 : Math.Max(0.68, width / 1380.0);
             this.TopBarGrid.LayoutTransform =
                 scale >= 0.999 ? null : new ScaleTransform(scale, scale);
         }
