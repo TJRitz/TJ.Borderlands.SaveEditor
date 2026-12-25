@@ -5168,7 +5168,7 @@ private static void RunTpsStatTests()
             var bankXaml = File.ReadAllText(root + "/Tabs/BankView.xaml");
             Check(
                 backpackXaml.Contains("ListColumnWidth") &&
-                backpackXaml.Contains("Select an item to see and edit its parts.") &&
+                backpackXaml.Contains("Select an item on the left to see and edit its parts here.") &&
                 bankXaml.Contains("ListColumnWidth") &&
                 invXaml.Contains("ShowBackpackOverlay") &&
                 invXaml.Contains("DoCloseBackpackDetails"),
@@ -5976,8 +5976,8 @@ private static void RunTpsStatTests()
                   paletteThemes == 130 && allPalettesMergeShared,
                 "all 130 theme palettes merge the one shared ComboBox template with the clamp target");
             string sectionSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionView.xaml");
-            Check(sectionSrc.Contains("MinWidth\" Value=\"150\"") && sectionSrc.Contains("Width=\"150\" Height=\"32\""),
-                "dropdown buttons and sync combos share the 150px rhythm (chevron at far right)");
+            Check(sectionSrc.Contains("MinWidth\" Value=\"118\"") && sectionSrc.Contains("Width=\"150\" Height=\"32\""),
+                "dropdown buttons share the compact 118px rhythm, sync combos 150px (chevron at far right)");
             string appSrc = File.ReadAllText(shellRoot + "/App.xaml");
             Check(appSrc.Contains("PART_IncreaseButton") && appSrc.Contains("PART_DecreaseButton"),
                 "number boxes wear the uniform (themed spinner chevrons)");
