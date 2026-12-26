@@ -431,7 +431,7 @@ Open a save and its backpack items show in this list."
                                 <Button Content="Parts Guide" Margin="8,0,0,0" local:TjMessage.Attach="OpenPartsGuide" />
                             </StackPanel>
                         </StackPanel>
-                        <StackPanel Margin="8,8,8,0">
+                        <StackPanel DockPanel.Dock="Top" Margin="8,8,8,0">
                             <TextBlock FontSize="15" FontWeight="Bold"
                                        Foreground="{DynamicResource TjAccent}" TextWrapping="Wrap">
                                 <Run Text="Stat Card — " />
