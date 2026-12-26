@@ -273,10 +273,6 @@
                                   StaysOpenOnClick="True"
                                   IsChecked="{Binding Path=SyncAllPlaythroughUvhm72, Mode=TwoWay}"
                                   Visibility="{Binding Path=SyncAllSupportsOverpower, Converter={StaticResource BooleanToVisibilityConverter1}}" />
-                        <MenuItem Header="{Binding Path=SyncAllCustomLevelValue, StringFormat='Custom (level {0:0})'}"
-                                  IsCheckable="True"
-                                  StaysOpenOnClick="True"
-                                  IsChecked="{Binding Path=SyncAllPlaythroughCustom, Mode=TwoWay}" />
                         <MenuItem StaysOpenOnClick="True">
                             <MenuItem.Header>
                                 <StackPanel Orientation="Horizontal">
@@ -289,7 +285,6 @@
                                             TickFrequency="1"
                                             IsSnapToTickEnabled="True"
                                             VerticalAlignment="Center"
-                                            IsEnabled="{Binding Path=IsSyncAllCustom}"
                                             Value="{Binding Path=SyncAllCustomLevelValue, Mode=TwoWay}" />
                                     <TextBlock Text="{Binding Path=SyncAllCustomLevelValue, StringFormat='{}{0:0}'}"
                                                VerticalAlignment="Center"

@@ -656,8 +656,11 @@ namespace TJ.Borderlands.SaveEdit
                 if (level != SettingsViewModel.CurrentSyncAllCustomLevel ||
                     SettingsViewModel.CurrentSyncAllCapChosen == false)
                 {
+                    // Moving the Level slider is picking
+                    // Custom (TJ menu spec 2026-12-26: no
+                    // separate Custom row).
                     SettingsViewModel.SetSyncAllCap(
-                        SettingsViewModel.CurrentSyncAllPlaythrough,
+                        "Custom",
                         SettingsViewModel.CurrentSyncAllOpLevel,
                         level);
                     this.NotifySyncAllCapChanged();
@@ -712,8 +715,11 @@ namespace TJ.Borderlands.SaveEdit
                 if (opLevel != SettingsViewModel.CurrentSyncAllOpLevel ||
                     SettingsViewModel.CurrentSyncAllCapChosen == false)
                 {
+                    // Moving the Level slider is picking
+                    // Custom (TJ menu spec 2026-12-26: no
+                    // separate Custom row).
                     SettingsViewModel.SetSyncAllCap(
-                        SettingsViewModel.CurrentSyncAllPlaythrough,
+                        "Custom",
                         opLevel,
                         SettingsViewModel.CurrentSyncAllCustomLevel);
                     this.NotifySyncAllCapChanged();
