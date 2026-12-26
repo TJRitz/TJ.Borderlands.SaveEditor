@@ -28,7 +28,7 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-            <ItemsControl ItemsSource="{Binding Path=Lines}">
+            <ItemsControl ItemsSource="{Binding Path=Lines}" VerticalAlignment="Top">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <UniformGrid Columns="2" />
