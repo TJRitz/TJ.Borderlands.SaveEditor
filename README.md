@@ -38,6 +38,8 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Crash fixed: closing Parts Guide** no longer kills the editor.
+- **Stat card drawer.** Right-side slide-out stats, remembered open/closed, live as parts change; closed, parts get the full panel.
 - **Uniform buttons everywhere.** One height, even spacing, grouped widths across the top bar, second row and dialogs.
 - **Sync All menu cleaned up.** No stray number row; Normal, TVHM, UVHM, UVHM 72 OP8, Level slider, OP slider, Sync now.
 - **Sync All cap is one choice again.** Picking a cap unchecks the previous one; two caps never show checkmarks at once.

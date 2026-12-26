@@ -98,6 +98,10 @@
                                                 
                                                                                                 <Expander Header="Coming in the next update" IsExpanded="True" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
+                    <TextBlock Text="Stat Card Drawer" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                        <Run Text="— Stats moved into a right-side slide-out drawer mirroring the save drawer. Open it for full-height stats, close it and parts get the whole panel. It remembers open or closed and updates live as you change parts." />
+                    </TextBlock>
                     <TextBlock Text="Compact Stat Card" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
                         <Run Text="— The Backpack and Bank stat card is compact now: two stat columns, smaller type, capped height, so your part slots stay visible while you edit. The TJ's Perfect line reads normally again instead of stacking one letter at a time. Type, balance, manufacturer and part dropdowns now show their full trait lists, wrapping in the box, with no +3 more truncation. The Sync All cap menu is a single choice again, so two caps never show checkmarks at once." />

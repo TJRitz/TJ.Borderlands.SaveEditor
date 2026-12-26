@@ -384,68 +384,84 @@ Open a profile and its bank items show in this list."
                 </GridSplitter.Style>
             </GridSplitter>
             <Grid Grid.Column="2">
-                <DockPanel>
-                <!-- Stat card footer (Terry, 2026-12-04): always
-                     visible under the editor on the single
-                     Backpack/Bank screens; in the combined view
-                     the center card carries it instead. -->
-                <Border DockPanel.Dock="Bottom"
-                        Margin="4,4,4,4"
-                        Padding="8"
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="30" />
+                </Grid.ColumnDefinitions>
+                <ScrollViewer Grid.Column="0" Padding="4"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto">
+                    <ContentControl x:Name="SelectedSlotHost" />
+                </ScrollViewer>
+                <!-- Stat drawer (TJ, 2026-12-26): stats live in a
+                     right slide-out mirroring the left save
+                     drawer; closed, parts get the full panel. -->
+                <Border Grid.Column="1" ClipToBounds="True"
                         Background="{DynamicResource TjSurface}"
                         BorderBrush="{DynamicResource TjBorder}"
-                        BorderThickness="1"
-                        CornerRadius="6">
+                        BorderThickness="1,0,0,0">
                     <Border.Style>
                         <Style TargetType="Border">
-                            <Setter Property="Visibility" Value="Visible" />
+                            <Setter Property="Width" Value="0" />
                             <Style.Triggers>
-                                <DataTrigger Binding="{Binding Path=SelectedSlot}" Value="{x:Null}">
-                                    <Setter Property="Visibility" Value="Collapsed" />
+                                <DataTrigger Binding="{Binding Path=IsStatDrawerOpen}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard><Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Width" To="380" Duration="0:0:0.22">
+                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard></BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard><Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Width" To="0" Duration="0:0:0.18">
+                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard></BeginStoryboard>
+                                    </DataTrigger.ExitActions>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Border.Style>
-                    <StackPanel>
-                        <TextBlock FontSize="15"
-                                   FontWeight="Bold"
-                                   Foreground="{DynamicResource TjAccent}">
-                            <Run Text="Stat Card — " />
-                            <Run Text="{Binding Path=SelectedSlot.DisplayName, Mode=OneWay}" />
-                        </TextBlock>
-                        <ScrollViewer MaxHeight="185"
-                                      VerticalScrollBarVisibility="Auto"
-                                      Margin="0,6,0,0">
-                            <local:WeaponCardView MaxWidth="640" HorizontalAlignment="Left" DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
-                        </ScrollViewer>
-                        <TextBlock Text="{Binding Path=SelectedSlot.StatNote}"
-                                   Foreground="{DynamicResource TjTextMuted}"
-                                   TextWrapping="Wrap"
-                                   Margin="0,6,0,0" />
-                        <StackPanel Orientation="Horizontal"
-                                    Margin="0,8,0,0">
-                            <Button Content="Apply Best Legal Build"
-                                    HorizontalAlignment="Left"
-                                    Visibility="{Binding Path=SelectedSlot.ShowGodRoll, Converter={StaticResource BooleanToVisibilityConverter1}, FallbackValue=Collapsed}" local:TjMessage.Attach="ApplyBestLegalBuild">
-                                
-                            </Button>
-                            <Button Content="Parts Guide"
-                                    Margin="8,0,0,0"
-                                    HorizontalAlignment="Left" local:TjMessage.Attach="OpenPartsGuide">
-                                
-                            </Button>
+                    <DockPanel Width="380">
+                        <StackPanel DockPanel.Dock="Bottom" Margin="8">
+                            <TextBlock Text="{Binding Path=SelectedSlot.StatNote}"
+                                       Foreground="{DynamicResource TjTextMuted}"
+                                       TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="Apply Best Legal Build"
+                                        Visibility="{Binding Path=SelectedSlot.ShowGodRoll, Converter={StaticResource BooleanToVisibilityConverter1}, FallbackValue=Collapsed}" local:TjMessage.Attach="ApplyBestLegalBuild" />
+                                <Button Content="Parts Guide" Margin="8,0,0,0" local:TjMessage.Attach="OpenPartsGuide" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
+                        <StackPanel Margin="8,8,8,0">
+                            <TextBlock FontSize="15" FontWeight="Bold"
+                                       Foreground="{DynamicResource TjAccent}" TextWrapping="Wrap">
+                                <Run Text="Stat Card — " />
+                                <Run Text="{Binding Path=SelectedSlot.DisplayName, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="4,6,4,0">
+                            <local:WeaponCardView DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
+                        </ScrollViewer>
+                    </DockPanel>
                 </Border>
-                <ScrollViewer Padding="4"
-                              HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto">
-                    <!-- 1.4.1: hosted explicitly via SectionHost so a
-                         detail-view failure lands on the error card
-                         instead of an unhandled dialog. -->
-                    <ContentControl x:Name="SelectedSlotHost" />
-                </ScrollViewer>
-                </DockPanel>
+                <Border Grid.Column="2" Width="30"
+                        Background="{DynamicResource TjBackground}"
+                        BorderBrush="{DynamicResource TjBorder}"
+                        BorderThickness="1,0,0,0">
+                    <Button VerticalAlignment="Top" Margin="3,6,3,0" Padding="0"
+                            MinWidth="0" Height="72"
+                            ToolTip="Stats — show or hide the stat card drawer"
+                            local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]">
+                        <TextBlock Text="Stats" FontSize="12">
+                            <TextBlock.LayoutTransform>
+                                <RotateTransform Angle="-90" />
+                            </TextBlock.LayoutTransform>
+                        </TextBlock>
+                    </Button>
+                </Border>
                 <TextBlock Text="Select an item on the left to see and edit its parts here."
                            HorizontalAlignment="Center"
                            VerticalAlignment="Center"

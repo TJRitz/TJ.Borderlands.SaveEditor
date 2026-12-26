@@ -369,6 +369,7 @@ namespace TJ.Borderlands.SaveEdit
         private static bool _SaveLibraryOpen = true;
         private static List<string> _SaveLibraryFolders = new List<string>();
         private static bool _ShowWeaponCard = true;
+        private static bool _StatDrawerOpen = false; // TJ 2026-12-26: right stat drawer, remembered
         private static string _WeaponCardStyle = "Original Game";
         private static bool _WeaponCardIcons = true;
         private static bool _WeaponCardCompact = false;
@@ -432,6 +433,7 @@ namespace TJ.Borderlands.SaveEdit
             _Borderlands2ExePath = "";
             _Bl1Edition = "";
             _ShowWeaponCard = true;
+            _StatDrawerOpen = false;
             _WeaponCardStyle = "Original Game";
             _WeaponCardIcons = true;
             _WeaponCardCompact = false;
@@ -652,6 +654,7 @@ namespace TJ.Borderlands.SaveEdit
                 }
 
                 if (root.TryGetValue("showWeaponCard", out value) == true && value.Type == JTokenType.Boolean) _ShowWeaponCard = value.Value<bool>();
+                if (root.TryGetValue("statDrawerOpen", out value) == true && value.Type == JTokenType.Boolean) _StatDrawerOpen = value.Value<bool>();
                 if (root.TryGetValue("weaponCardStyle", out value) == true)
                 {
                     var style = value.JsonStringOrNull();
@@ -741,6 +744,7 @@ namespace TJ.Borderlands.SaveEdit
                 root.Add("bl1Edition", new JValue(_Bl1Edition));
                 root.Add("saveLibraryOpen", new JValue(_SaveLibraryOpen));
                 root.Add("showWeaponCard", new JValue(_ShowWeaponCard));
+                root.Add("statDrawerOpen", new JValue(_StatDrawerOpen));
                 root.Add("weaponCardStyle", new JValue(_WeaponCardStyle));
                 root.Add("weaponCardIcons", new JValue(_WeaponCardIcons));
                 root.Add("weaponCardCompact", new JValue(_WeaponCardCompact));
@@ -817,6 +821,8 @@ namespace TJ.Borderlands.SaveEdit
         }
 
         public static bool CurrentShowWeaponCard { get { EnsureLoaded(); return _ShowWeaponCard; } }
+        public static bool CurrentStatDrawerOpen { get { EnsureLoaded(); return _StatDrawerOpen; } }
+        public static void SetStatDrawerOpen(bool open) { EnsureLoaded(); if (_StatDrawerOpen == open) return; _StatDrawerOpen = open; Save(); }
         public static string CurrentWeaponCardStyle { get { EnsureLoaded(); return _WeaponCardStyle; } }
         public static bool CurrentWeaponCardIcons { get { EnsureLoaded(); return _WeaponCardIcons; } }
         public static bool CurrentWeaponCardCompact { get { EnsureLoaded(); return _WeaponCardCompact; } }

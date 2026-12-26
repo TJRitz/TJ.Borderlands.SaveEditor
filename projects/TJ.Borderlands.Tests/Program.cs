@@ -1782,6 +1782,9 @@ private static void RunTpsStatTests()
                 "dialog: native WindowChrome, reflection mechanism deleted");
             Check(chrome.Contains("BorderThickness = dialog == true"),
                 "dialog: caption divider removed (single surface)");
+            Check(chrome.Contains("catch (InvalidOperationException)") &&
+                  chrome.Contains("DefWindowProc(hwnd, msg, wParam, lParam)"),
+                "crash: dead-window automation query falls to DefWindowProc, never kills editor (TJ 2026-12-26)");
             var messageBoxXaml = File.ReadAllText(root + "/Helpers/ThemedMessageBoxWindow.xaml");
             Check(messageBoxXaml.Contains("Background=\"Transparent\"") && messageBoxXaml.Contains("BorderThickness=\"0\""),
                 "dialog: message area paints no second surface");

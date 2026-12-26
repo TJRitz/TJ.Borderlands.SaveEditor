@@ -9,6 +9,8 @@ those lines into that version's section.
 ## [Unreleased]
 
 ### Fixed
+- **Crash fixed: closing Parts Guide.** Closing the Parts Guide dialog could kill the editor when Windows queried the closed window; that path now falls back safely instead of crashing.
+- **Stat card drawer.** Stats moved out of the backpack panel into a right-side slide-out drawer mirroring the save drawer: open it for full-height stats on the selected item, close it and parts get the whole panel. It remembers open or closed and updates live as you change parts, in Backpack and Backpack + Bank.
 - **Uniform buttons everywhere.** Top bar, second row and dialogs share one button height, even spacing and grouped widths, and the Backpack picker no longer stretches taller than its neighbors.
 - **Sync All menu cleaned up.** The stray bare number row under the UVHM options is gone; the menu is Normal, TVHM, UVHM, UVHM 72 OP8, the Level slider (moving it picks Custom), the OP slider, and Sync now.
 - **Sync All cap is one choice again.** Picking a cap in the Sync All menu now unchecks the previous one, so UVHM and UVHM 72 OP8 never show checkmarks at the same time.

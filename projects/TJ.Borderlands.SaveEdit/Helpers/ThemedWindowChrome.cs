@@ -797,6 +797,9 @@ namespace TJ.Borderlands.SaveEdit
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         private static extern IntPtr CallWindowProc(IntPtr prevProc, IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam);
 
+        [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "DefWindowProcW")]
+        private static extern IntPtr DefWindowProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam);
+
         private static bool _FakeMaximized;
         private static NativeRect _FakeRestoreRect;
         private static Action _RefreshChromeState;
@@ -950,7 +953,21 @@ namespace TJ.Borderlands.SaveEdit
                 RefreshMaximizeGlyph(hwnd);
             }
 
-            IntPtr result = CallWindowProc(_PreviousWndProc, hwnd, msg, wParam, lParam);
+            IntPtr result;
+            try
+            {
+                result = CallWindowProc(_PreviousWndProc, hwnd, msg, wParam, lParam);
+            }
+            catch (InvalidOperationException)
+            {
+                // Crash fix (TJ, 2026-12-26 2:27 PM): closing the
+                // Parts Guide dialog, WPF automation queried the
+                // destroyed window (GetWindowText) through this
+                // proc; the detached HwndSubclass threw
+                // InvalidOperationException and killed the editor.
+                // A dead window gets DefWindowProc, never a crash.
+                return DefWindowProc(hwnd, msg, wParam, lParam);
+            }
 
             if (msg == 0x0005 && _FakeMaximized == false) // WM_SIZE
             {
