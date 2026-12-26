@@ -178,8 +178,7 @@
             <ListBox ItemsSource="{Binding Source={StaticResource GroupedParts}}"
                      SelectedItem="{Binding Path=SelectedPart}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     VirtualizingPanel.IsVirtualizing="True"
-                     VirtualizingPanel.VirtualizationMode="Recycling">
+                     VirtualizingPanel.IsVirtualizing="False">
                 <ListBox.GroupStyle>
                     <GroupStyle>
                         <GroupStyle.HeaderTemplate>
