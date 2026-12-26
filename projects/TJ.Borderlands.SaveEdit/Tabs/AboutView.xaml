@@ -100,7 +100,7 @@
                 <StackPanel Margin="4,2,0,0">
                     <TextBlock Text="Parts Guide Redesigned" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
-                        <Run Text="— Search parts by name, manufacturer or effect, flip on Legal only to see just the parts your gun can legally wear, and scan the list grouped by manufacturer with a Legal or Hybrid badge on every row. The detail card leads with the part name and legality verdict, effects read as clean rows, and every button is one even size." />
+                        <Run Text="— Search parts by name, manufacturer or effect, flip on Legal only to see just the parts your gun can legally wear, and scan the list grouped by manufacturer with a Legal or Hybrid badge on every row. The detail card leads with the part name and legality verdict, effects read as clean rows told once (the list shows name and badge, not the same effects again), and every button is one even size." />
                     </TextBlock>
                     <TextBlock Text="Stat Card Drawer" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">

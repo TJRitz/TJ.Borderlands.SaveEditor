@@ -91,6 +91,19 @@ namespace TJ.Borderlands.SaveEdit
         {
             get { return string.IsNullOrEmpty(this.Manufacturer) == true ? "Any manufacturer" : this.Manufacturer; }
         }
+
+        // Summary is a subset of Effects (verified across the
+        // catalog), so showing both tells the same thing twice.
+        // It is the sole WHAT IT DOES line only for parts with
+        // no effect rows (bodies, materials, no-stat parts).
+        public bool ShowSummaryOnly
+        {
+            get
+            {
+                return this.Effects.Count == 0 &&
+                    string.IsNullOrEmpty(this.Summary) == false;
+            }
+        }
     }
 
     internal static class PartsGuideCatalog
@@ -165,6 +178,11 @@ namespace TJ.Borderlands.SaveEdit
                             : null;
                         if (effects != null)
                         {
+                            // A shared note ("Maliwan parts only get
+                            // their bonuses on Maliwan guns") rides
+                            // on every effect row in the data; show
+                            // it once, on the first row carrying it.
+                            var seenNotes = new HashSet<string>(StringComparer.Ordinal);
                             foreach (var enode in effects)
                             {
                                 var eobj = enode as JObject;
@@ -172,11 +190,17 @@ namespace TJ.Borderlands.SaveEdit
                                 {
                                     continue;
                                 }
+                                var note = GetString(eobj, "note");
+                                if (string.IsNullOrEmpty(note) == false &&
+                                    seenNotes.Add(note) == false)
+                                {
+                                    note = null;
+                                }
                                 entry.Effects.Add(new PartsGuideEffect
                                 {
                                     Text = GetString(eobj, "text"),
                                     Good = GetBool(eobj, "good"),
-                                    Note = GetString(eobj, "note"),
+                                    Note = note,
                                 });
                             }
                         }

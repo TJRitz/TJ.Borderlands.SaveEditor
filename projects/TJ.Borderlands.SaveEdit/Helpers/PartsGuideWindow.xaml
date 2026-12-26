@@ -1,7 +1,7 @@
 <!-- Parts Guide window (TJ Ritz's fork, redesigned 2026-12-26).
      Header + search + slot chips on top, manufacturer-grouped
      part list with Legal/Hybrid badges on the left, detail card
-     (name first, legality banner, effects, paints, Apply) on
+     (name first, legality banner, effects once, paints, Apply) on
      the right. All brushes are the Tj* theme resources, every
      button one height, nothing truncated. -->
 <Window x:Class="TJ.Borderlands.SaveEdit.PartsGuideWindow"
@@ -231,6 +231,7 @@
                                                Text="{Binding Path=Name}"
                                                FontSize="14"
                                                FontWeight="Bold"
+                                               VerticalAlignment="Center"
                                                TextWrapping="Wrap" />
                                     <Border Grid.Column="1"
                                             CornerRadius="8"
@@ -262,21 +263,6 @@
                                         </TextBlock>
                                     </Border>
                                 </Grid>
-                                <TextBlock Text="{Binding Path=Summary}"
-                                           FontSize="12"
-                                           TextWrapping="Wrap"
-                                           Margin="0,2,0,0">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Foreground" Value="{DynamicResource TjTextMuted}" />
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True">
-                                                    <Setter Property="Foreground" Value="{DynamicResource TjSelectionText}" />
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
                             </StackPanel>
                         </Grid>
                     </DataTemplate>
@@ -360,16 +346,35 @@
                                     <TextBlock Text="{Binding Path=Note}"
                                                Foreground="{DynamicResource TjTextMuted}"
                                                FontSize="12"
-                                               TextWrapping="Wrap" />
+                                               TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Path=Note}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="{Binding Path=SelectedPart.Summary}"
-                           FontSize="13"
-                           Margin="0,6,0,0"
-                           TextWrapping="Wrap" />
+                <!-- Summary is a subset of Effects, so it shows
+                     only for parts with no effect rows, where it
+                     is the sole WHAT IT DOES line. -->
+                <Border BorderBrush="{DynamicResource TjBorder}"
+                        BorderThickness="3,0,0,0"
+                        Padding="10,4"
+                        Margin="0,0,0,4"
+                        Background="{DynamicResource TjSurface}"
+                        Visibility="{Binding Path=SelectedPart.ShowSummaryOnly, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding Path=SelectedPart.Summary}"
+                               FontSize="14"
+                               TextWrapping="Wrap" />
+                </Border>
 
                 <StackPanel Visibility="{Binding Path=HasVariants, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <TextBlock Text="MANUFACTURER PAINTS" Style="{StaticResource SectionLabel}" />

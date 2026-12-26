@@ -224,6 +224,41 @@ internal static partial class Program
         Check(vm.CountLine.Contains("legal on this gun"),
             "parts guide: count line reports legal parts (" + vm.CountLine + ")");
 
+        // No duplication (Dec 26, 2026): Summary is a subset of
+        // Effects, so the list row and the detail card must not
+        // repeat it beside WHAT IT DOES; it shows only for
+        // parts with no effect rows. Shared effect notes show
+        // once per part, not under every row.
+        var guideXaml = File.ReadAllText(RepoPaths.Root +
+            "/projects/TJ.Borderlands.SaveEdit/Helpers/PartsGuideWindow.xaml");
+        Check(guideXaml.Contains("Path=Summary}") == false &&
+              guideXaml.Contains("ShowSummaryOnly"),
+            "parts guide: effects told once, summary only when no effect rows");
+        var summaryRuleClean = true;
+        var noteRuleClean = true;
+        foreach (var entry in PartsGuideCatalog.Entries)
+        {
+            if (entry.ShowSummaryOnly !=
+                (entry.Effects.Count == 0 &&
+                 string.IsNullOrEmpty(entry.Summary) == false))
+            {
+                summaryRuleClean = false;
+            }
+            var notes = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var effect in entry.Effects)
+            {
+                if (string.IsNullOrEmpty(effect.Note) == false &&
+                    notes.Add(effect.Note) == false)
+                {
+                    noteRuleClean = false;
+                }
+            }
+        }
+        Check(summaryRuleClean,
+            "parts guide: summary-only rule holds across the catalog");
+        Check(noteRuleClean,
+            "parts guide: shared effect note shows once per part");
+
         var root = RepoPaths.Root + "/projects/TJ.Borderlands.SaveEdit";
         Check(File.ReadAllText(root + "/Helpers/PartsGuideWindow.xaml").Contains("Apply To Item"),
             "parts guide: window carries the Apply To Item button");
