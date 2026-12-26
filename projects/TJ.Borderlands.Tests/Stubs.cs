@@ -276,6 +276,8 @@ namespace TJ.Borderlands.SaveEdit
     internal static class SettingsViewModel
     {
         internal static bool CurrentShowWeaponCard { get { return true; } }
+        internal static bool CurrentStatDrawerOpen { get { return false; } }
+        internal static void SetStatDrawerOpen(bool open) { }
         internal static string CurrentWeaponCardStyle { get { return "Original Game"; } }
         internal static bool CurrentWeaponCardIcons { get { return true; } }
         internal static bool CurrentWeaponCardCompact { get { return false; } }
