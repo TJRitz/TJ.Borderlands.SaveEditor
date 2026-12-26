@@ -217,7 +217,9 @@ internal static partial class Program
         Check(effectSearchHits > 0 && vm.VisibleParts.Count == allBarrels,
             "parts guide: search matches effect text and clears cleanly (" +
             effectSearchHits + " critical barrels)");
-        Check(vm.VisibleView != null && vm.VisibleView.GroupDescriptions.Count == 1,
+        Check(File.ReadAllText(RepoPaths.Root +
+                "/projects/TJ.Borderlands.SaveEdit/Helpers/PartsGuideWindow.xaml")
+                .Contains("PropertyGroupDescription"),
             "parts guide: list groups parts by manufacturer");
         Check(vm.CountLine.Contains("legal on this gun"),
             "parts guide: count line reports legal parts (" + vm.CountLine + ")");

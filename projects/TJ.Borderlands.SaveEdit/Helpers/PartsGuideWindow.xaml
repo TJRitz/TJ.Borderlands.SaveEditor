@@ -10,6 +10,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="clr-namespace:TJ.Borderlands.SaveEdit"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         mc:Ignorable="d"
         Title="Parts Guide"
         Width="1120"
@@ -21,6 +22,11 @@
     <Window.Resources>
         <local:PartsGuideThumbConverter x:Key="PartsGuideThumbConverter" />
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <CollectionViewSource x:Key="GroupedParts" Source="{Binding Path=VisibleParts}">
+            <CollectionViewSource.GroupDescriptions>
+                <scm:PropertyGroupDescription PropertyName="ManufacturerLine" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
         <Style x:Key="GuideChip" TargetType="Button"
                BasedOn="{StaticResource {x:Type Button}}">
             <Setter Property="Height" Value="32" />
@@ -169,7 +175,7 @@
 
         <!-- Part list, grouped by manufacturer -->
         <Grid Grid.Row="3" Grid.Column="0">
-            <ListBox ItemsSource="{Binding Path=VisibleView}"
+            <ListBox ItemsSource="{Binding Source={StaticResource GroupedParts}}"
                      SelectedItem="{Binding Path=SelectedPart}"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      VirtualizingPanel.IsVirtualizing="True"

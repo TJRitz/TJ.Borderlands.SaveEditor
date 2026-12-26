@@ -7,8 +7,6 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Windows.Data;
 using TJ.Borderlands.SaveFormats.WillowTwo.Items;
 using TJ.Borderlands.GameInfo;
 
@@ -79,22 +77,6 @@ namespace TJ.Borderlands.SaveEdit
             new ObservableCollection<PartsGuideSlotChip>();
         public ObservableCollection<PartsGuideEntry> VisibleParts { get; } =
             new ObservableCollection<PartsGuideEntry>();
-
-        private ICollectionView _VisibleView;
-        // Parts grouped under manufacturer headers, A-Z.
-        public ICollectionView VisibleView
-        {
-            get
-            {
-                if (this._VisibleView == null)
-                {
-                    this._VisibleView = CollectionViewSource.GetDefaultView(this.VisibleParts);
-                    this._VisibleView.GroupDescriptions.Add(
-                        new PropertyGroupDescription("ManufacturerLine"));
-                }
-                return this._VisibleView;
-            }
-        }
 
         public string HeaderLine
         {
@@ -345,10 +327,6 @@ namespace TJ.Borderlands.SaveEdit
             foreach (var entry in matches)
             {
                 this.VisibleParts.Add(entry);
-            }
-            if (this._VisibleView != null)
-            {
-                this._VisibleView.Refresh();
             }
             this.NotifyOfPropertyChange("CountLine");
             this.NotifyOfPropertyChange("HasNoParts");
