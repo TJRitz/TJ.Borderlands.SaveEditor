@@ -65,6 +65,28 @@ namespace TJ.Borderlands.SaveEdit
         // paint first. Empty when the part has no render.
         public List<PartsGuideVariant> Variants { get; set; } = new List<PartsGuideVariant>();
 
+        // Set by the guide view model for the item being edited:
+        // true = in this item's part pool, false = hybrid-only,
+        // null = no item context (or BL1, which keeps hybrids).
+        public bool? IsLegal { get; set; }
+
+        public string LegalityBadge
+        {
+            get
+            {
+                if (this.IsLegal == null)
+                {
+                    return string.Empty;
+                }
+                return this.IsLegal.Value ? "Legal" : "Hybrid";
+            }
+        }
+
+        public bool HasLegalityBadge
+        {
+            get { return this.IsLegal != null; }
+        }
+
         public string ManufacturerLine
         {
             get { return string.IsNullOrEmpty(this.Manufacturer) == true ? "Any manufacturer" : this.Manufacturer; }

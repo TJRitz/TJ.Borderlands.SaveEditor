@@ -184,6 +184,44 @@ internal static partial class Program
         Check(bl1PaintsLegal,
             "parts guide: BL1 combat rifle paints stay legal (Dahl, Hyperion, Tediore)");
 
+        // Redesign guards (Dec 26, 2026): legal badges, Legal
+        // only filter, effect search, manufacturer grouping.
+        vm.SearchText = string.Empty;
+        vm.LegalOnly = false;
+        var allBarrels = vm.VisibleParts.Count;
+        var anyBadge = false;
+        foreach (var entry in vm.VisibleParts)
+        {
+            if (entry.HasLegalityBadge && entry.LegalityBadge.Length > 0)
+            {
+                anyBadge = true;
+            }
+        }
+        Check(anyBadge, "parts guide: rows carry Legal/Hybrid badges for the edited gun");
+        vm.LegalOnly = true;
+        var legalOnlyClean = vm.VisibleParts.Count > 0 && vm.VisibleParts.Count < allBarrels;
+        foreach (var entry in vm.VisibleParts)
+        {
+            if (entry.IsLegal != true)
+            {
+                legalOnlyClean = false;
+            }
+        }
+        Check(legalOnlyClean,
+            "parts guide: Legal only keeps in-pool parts (" + vm.VisibleParts.Count +
+            " of " + allBarrels + ")");
+        vm.LegalOnly = false;
+        vm.SearchText = "critical";
+        var effectSearchHits = vm.VisibleParts.Count;
+        vm.ClearSearch();
+        Check(effectSearchHits > 0 && vm.VisibleParts.Count == allBarrels,
+            "parts guide: search matches effect text and clears cleanly (" +
+            effectSearchHits + " critical barrels)");
+        Check(vm.VisibleView != null && vm.VisibleView.GroupDescriptions.Count == 1,
+            "parts guide: list groups parts by manufacturer");
+        Check(vm.CountLine.Contains("legal on this gun"),
+            "parts guide: count line reports legal parts (" + vm.CountLine + ")");
+
         var root = RepoPaths.Root + "/projects/TJ.Borderlands.SaveEdit";
         Check(File.ReadAllText(root + "/Helpers/PartsGuideWindow.xaml").Contains("Apply To Item"),
             "parts guide: window carries the Apply To Item button");

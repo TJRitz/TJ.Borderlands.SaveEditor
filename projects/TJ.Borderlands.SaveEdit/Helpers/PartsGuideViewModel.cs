@@ -7,6 +7,8 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows.Data;
 using TJ.Borderlands.SaveFormats.WillowTwo.Items;
 using TJ.Borderlands.GameInfo;
 
@@ -78,6 +80,67 @@ namespace TJ.Borderlands.SaveEdit
         public ObservableCollection<PartsGuideEntry> VisibleParts { get; } =
             new ObservableCollection<PartsGuideEntry>();
 
+        private ICollectionView _VisibleView;
+        // Parts grouped under manufacturer headers, A-Z.
+        public ICollectionView VisibleView
+        {
+            get
+            {
+                if (this._VisibleView == null)
+                {
+                    this._VisibleView = CollectionViewSource.GetDefaultView(this.VisibleParts);
+                    this._VisibleView.GroupDescriptions.Add(
+                        new PropertyGroupDescription("ManufacturerLine"));
+                }
+                return this._VisibleView;
+            }
+        }
+
+        public string HeaderLine
+        {
+            get
+            {
+                var game = this._Game == "BL1" ? "Borderlands 1"
+                    : this._Game == "TPS" ? "The Pre-Sequel" : "Borderlands 2";
+                return game + " " + (this._Kind == "weapon" ? "weapon" : "item") + " parts";
+            }
+        }
+
+        private bool _LegalOnly;
+        public bool LegalOnly
+        {
+            get { return this._LegalOnly; }
+            set
+            {
+                if (this._LegalOnly != value)
+                {
+                    this._LegalOnly = value;
+                    this.NotifyOfPropertyChange("LegalOnly");
+                    this.RefreshVisible();
+                }
+            }
+        }
+
+        public void ToggleLegalOnly()
+        {
+            this.LegalOnly = this.LegalOnly == false;
+        }
+
+        public void ClearSearch()
+        {
+            this.SearchText = string.Empty;
+        }
+
+        public bool HasSearch
+        {
+            get { return string.IsNullOrEmpty(this._SearchText) == false; }
+        }
+
+        public bool HasNoParts
+        {
+            get { return this.VisibleParts.Count == 0; }
+        }
+
         private string _SearchText;
         public string SearchText
         {
@@ -88,6 +151,7 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     this._SearchText = value;
                     this.NotifyOfPropertyChange("SearchText");
+                    this.NotifyOfPropertyChange("HasSearch");
                     this.RefreshVisible();
                 }
             }
@@ -215,9 +279,28 @@ namespace TJ.Borderlands.SaveEdit
         {
             get
             {
-                return this.VisibleParts.Count == 1
+                var line = this.VisibleParts.Count == 1
                     ? "1 part"
                     : this.VisibleParts.Count + " parts";
+                var legal = 0;
+                var judged = false;
+                foreach (var entry in this.VisibleParts)
+                {
+                    if (entry.IsLegal != null)
+                    {
+                        judged = true;
+                        if (entry.IsLegal.Value)
+                        {
+                            legal++;
+                        }
+                    }
+                }
+                if (judged)
+                {
+                    line += "  ·  " + legal + " legal on this " +
+                        (this._Kind == "weapon" ? "gun" : "item");
+                }
+                return line;
             }
         }
 
@@ -226,9 +309,14 @@ namespace TJ.Borderlands.SaveEdit
             this.VisibleParts.Clear();
             if (this._SelectedChip == null)
             {
+                this.NotifyOfPropertyChange("CountLine");
+                this.NotifyOfPropertyChange("HasNoParts");
                 return;
             }
+            var pool = this._Game == "BL1" ? null : this.PoolFor(this._SelectedChip.Slot);
+            var poolSet = pool == null ? null : new HashSet<string>(pool);
             var search = (this._SearchText ?? string.Empty).Trim();
+            var matches = new List<PartsGuideEntry>();
             foreach (var entry in PartsGuideCatalog.Entries)
             {
                 if (entry.Game != this._Game || entry.Kind != this._Kind ||
@@ -236,22 +324,59 @@ namespace TJ.Borderlands.SaveEdit
                 {
                     continue;
                 }
-                if (search.Length > 0 &&
-                    entry.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0 &&
-                    (entry.Manufacturer == null ||
-                     entry.Manufacturer.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0) &&
-                    entry.Summary.IndexOf(search, StringComparison.OrdinalIgnoreCase) < 0)
+                entry.IsLegal = poolSet == null ? (bool?)null : poolSet.Contains(entry.Path);
+                if (this._LegalOnly && entry.IsLegal == false)
                 {
                     continue;
                 }
+                if (search.Length > 0 && this.MatchesSearch(entry, search) == false)
+                {
+                    continue;
+                }
+                matches.Add(entry);
+            }
+            matches.Sort((a, b) =>
+            {
+                var byMaker = string.Compare(a.ManufacturerLine, b.ManufacturerLine,
+                    StringComparison.OrdinalIgnoreCase);
+                return byMaker != 0 ? byMaker
+                    : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase);
+            });
+            foreach (var entry in matches)
+            {
                 this.VisibleParts.Add(entry);
             }
+            if (this._VisibleView != null)
+            {
+                this._VisibleView.Refresh();
+            }
             this.NotifyOfPropertyChange("CountLine");
+            this.NotifyOfPropertyChange("HasNoParts");
             if (this.VisibleParts.Count > 0 &&
                 (this._SelectedPart == null || this.VisibleParts.Contains(this._SelectedPart) == false))
             {
                 this.SelectedPart = this.VisibleParts[0];
             }
+        }
+
+        private bool MatchesSearch(PartsGuideEntry entry, string search)
+        {
+            if (entry.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                entry.ManufacturerLine.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                (entry.Summary != null &&
+                 entry.Summary.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0))
+            {
+                return true;
+            }
+            foreach (var effect in entry.Effects)
+            {
+                if (effect.Text != null &&
+                    effect.Text.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         public bool CanApply

@@ -38,6 +38,7 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Parts Guide redesigned.** You can search parts by name, manufacturer or effect, flip on Legal only to see just the parts your gun can legally wear, and scan the list grouped by manufacturer with a Legal or Hybrid badge on every row. The detail card leads with the part name and legality verdict, effects read as clean rows, and every button is one even size.
 - **Crash fixed: closing Parts Guide** no longer kills the editor.
 - **Stat card drawer where you customize.** Backpack, Bank and Backpack + Bank are for swapping gear, so they carry no stat card at all. Stats live in a smooth right-side slide-out drawer in the Hybrid builder, the Borderlands 4 and Borderlands 3/Wonderlands item editors, Borderlands 1 inventory and Browse Gear, remembered open/closed and live as parts change.
 - **Uniform buttons everywhere.** One height, even spacing, grouped widths across the top bar, second row and dialogs.

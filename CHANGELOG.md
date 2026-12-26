@@ -18,6 +18,7 @@ those lines into that version's section.
 - **Compact stat card.** The stat card is now a tight two-column card with smaller type, and the TJ's Perfect line reads normally again instead of stacking its label one letter at a time.
 
 ### Added
+- **Parts Guide redesigned.** You can search parts by name, manufacturer or effect, flip on Legal only to see just the parts your gun can legally wear, and scan the list grouped by manufacturer with a Legal or Hybrid badge on every row. The detail card leads with the part name and legality verdict, effects read as clean rows, and every button is one even size.
 - **Added generated Borderlands 4 weapon names and card stats.** You can see a gun's full generated name — licensed-part prefix, stat prefix and barrel title together — in your inventory and bank, and its weapon card shows fire rate, magazine and every stat its parts move, like damage, critical damage, reload time and spread. Named legendary and pearl guns keep their own names, and anything the data cannot prove stays blank instead of being invented. Borderlands 4 weapon stat data was extracted by SuperExboom, who shared the in-game data values for this editor to use — thank you. Part names still come from the bl4 project by monokrome and the bl4 Contributors under the BSD 2-Clause License.
 
 ## [1.7.0] - 2026-12-25
