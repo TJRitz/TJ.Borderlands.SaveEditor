@@ -21,6 +21,7 @@ namespace TJ.Borderlands.SaveEdit
 {
     internal sealed class GearBrowserEntry
     {
+        public void ToggleStatDrawer() { SettingsViewModel.SetStatDrawerOpen(SettingsViewModel.CurrentStatDrawerOpen == false); }
         public PickerBuilder.PickerEntry Entry;
         public int SetId;
         public bool IsWeapon;

@@ -16,6 +16,7 @@ namespace TJ.Borderlands.SaveEdit
 {
     internal sealed class Bl4PartRow : TjPropertyChangedBase
     {
+        public void ToggleStatDrawer() { SettingsViewModel.SetStatDrawerOpen(SettingsViewModel.CurrentStatDrawerOpen == false); }
         private readonly Bl4ItemEditorViewModel _Owner;
         private int _PartId;
         private int _Value;

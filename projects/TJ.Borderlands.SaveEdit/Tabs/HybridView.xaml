@@ -1899,12 +1899,13 @@
                                        Text="{Binding Path=Weapon.GameStage}"
                                        Foreground="{DynamicResource TjText}" />
                         </Grid>
-<TextBlock Text="Stat Card"
+<Button Content="Stats" Height="32" MinWidth="88" Margin="0,6,0,0" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
+                        <TextBlock Text="Stat Card"
                                    FontSize="16"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource TjAccent}"
                                    Margin="0,12,0,0" />
-                        <ItemsControl ItemsSource="{Binding Path=Weapon.StatLines}"
+                        <ItemsControl Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter1}}" ItemsSource="{Binding Path=Weapon.StatLines}"
                                       Margin="0,6,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -2283,12 +2284,13 @@
                                    Text="{Binding Path=Item.GameStage}"
                                    Foreground="{DynamicResource TjText}" />
                     </Grid>
-<TextBlock Text="Stat Card"
+<Button Content="Stats" Height="32" MinWidth="88" Margin="0,6,0,0" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
+                        <TextBlock Text="Stat Card"
                                    FontSize="16"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource TjAccent}"
                                    Margin="0,12,0,0" />
-                        <ItemsControl ItemsSource="{Binding Path=Item.StatLines}"
+                        <ItemsControl Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter1}}" ItemsSource="{Binding Path=Item.StatLines}"
                                       Margin="0,6,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>

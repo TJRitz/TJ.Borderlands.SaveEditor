@@ -177,11 +177,12 @@
                         Padding="14,10"
                         Margin="0,10,0,0">
                     <StackPanel>
+                        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,6,0,0" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
                         <TextBlock Text="Stat Card"
                                    FontSize="16"
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource TjAccent}" />
-                        <ItemsControl ItemsSource="{Binding Path=StatLines}"
+                        <ItemsControl Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter1}}" ItemsSource="{Binding Path=StatLines}"
                                       Margin="0,6,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>

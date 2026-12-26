@@ -21,10 +21,11 @@
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </Grid.Resources>
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
-                      Visibility="{Binding Path=ShowWeaponCard, Converter={StaticResource BooleanToVisibilityConverter}}">
+                      Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
             <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
         </ScrollViewer>
     <StackPanel Grid.Column="0" Margin="4">
+        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>

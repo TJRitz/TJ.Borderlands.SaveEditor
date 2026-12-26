@@ -5880,9 +5880,9 @@ private static void RunTpsStatTests()
             var baseItemVmGuardSrc = File.ReadAllText(shellRoot + "/Items/BaseItemViewModel.cs");
             Check(baseWeaponVmGuardSrc.Contains("GearStatEngine.ComputeWeapon") &&
                   baseItemVmGuardSrc.Contains("GearStatEngine.ComputeItem") &&
-                  backpackViewGuardSrc.Contains("Stat card footer") &&
-                  bankViewGuardSrc.Contains("Stat card footer"),
-                "Backpack/Bank editors show a live stat card for the selected gear");
+                  backpackViewGuardSrc.Contains("Stat drawer") &&
+                  bankViewGuardSrc.Contains("Stat drawer"),
+                "Backpack/Bank editors show a live stat drawer for the selected gear");
             var inventoryVmGuardSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionViewModel.cs");
             var inventoryViewGuardSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionView.xaml");
             string bl1InventorySrc = File.ReadAllText(shellRoot + "/Tabs/Bl1InventoryView.xaml");

@@ -25,6 +25,7 @@ namespace TJ.Borderlands.SaveEdit
     [TjExport(typeof(HybridViewModel))]
     internal class HybridViewModel : TjPropertyChangedBase
     {
+        public void ToggleStatDrawer() { SettingsViewModel.SetStatDrawerOpen(SettingsViewModel.CurrentStatDrawerOpen == false); }
         private static readonly Random _UniqueIdRandom = new Random();
 
         // The weapon being built. Wrapped in a BackpackWeaponViewModel so

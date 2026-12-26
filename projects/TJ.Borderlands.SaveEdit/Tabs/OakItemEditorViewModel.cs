@@ -26,6 +26,7 @@ namespace TJ.Borderlands.SaveEdit
 {
     internal sealed class OakItemRow : TjPropertyChangedBase
     {
+        public void ToggleStatDrawer() { SettingsViewModel.SetStatDrawerOpen(SettingsViewModel.CurrentStatDrawerOpen == false); }
         public OakItemLocation Location { get; set; }
         public int Index { get; set; }
         public string LocationName { get; set; }

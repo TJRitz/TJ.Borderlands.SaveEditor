@@ -18,6 +18,7 @@ namespace TJ.Borderlands.SaveEdit
     [TjExport(typeof(Bl1InventoryViewModel))]
     internal class Bl1InventoryViewModel : TjPropertyChangedBase
     {
+        public void ToggleStatDrawer() { SettingsViewModel.SetStatDrawerOpen(SettingsViewModel.CurrentStatDrawerOpen == false); }
         private Bl1SaveGame _Save;
         private Bl1ObjectRow _SelectedRow;
         private string _FilterText = string.Empty;

@@ -822,7 +822,7 @@ namespace TJ.Borderlands.SaveEdit
 
         public static bool CurrentShowWeaponCard { get { EnsureLoaded(); return _ShowWeaponCard; } }
         public static bool CurrentStatDrawerOpen { get { EnsureLoaded(); return _StatDrawerOpen; } }
-        public static void SetStatDrawerOpen(bool open) { EnsureLoaded(); if (_StatDrawerOpen == open) return; _StatDrawerOpen = open; Save(); }
+        public static void SetStatDrawerOpen(bool open) { EnsureLoaded(); if (_StatDrawerOpen == open) return; _StatDrawerOpen = open; if (Current != null) Current.NotifyOfPropertyChange(nameof(StatDrawerOpen)); Save(); }
         public static string CurrentWeaponCardStyle { get { EnsureLoaded(); return _WeaponCardStyle; } }
         public static bool CurrentWeaponCardIcons { get { EnsureLoaded(); return _WeaponCardIcons; } }
         public static bool CurrentWeaponCardCompact { get { EnsureLoaded(); return _WeaponCardCompact; } }
@@ -2076,6 +2076,8 @@ namespace TJ.Borderlands.SaveEdit
         // bind to this through SettingsViewModel.Current (the same
         // x:Static pattern ShellView uses for the hide-section
         // toggles), so flipping it restyles the lists live.
+        public bool StatDrawerOpen { get { return _StatDrawerOpen; } set { if (_StatDrawerOpen == value) return; _StatDrawerOpen = value; this.NotifyOfPropertyChange(nameof(StatDrawerOpen)); Save(); } }
+        public void ToggleStatDrawer() { this.StatDrawerOpen = _StatDrawerOpen == false; }
         public bool ShowWeaponCard { get { return _ShowWeaponCard; } set { if (_ShowWeaponCard == value) return; _ShowWeaponCard = value; this.NotifyOfPropertyChange(nameof(ShowWeaponCard)); Save(); } }
         public string[] WeaponCardStyleOptions { get { return new[] { "Follow Theme", "Original Game", "Modern" }; } }
         public string WeaponCardStyle { get { return _WeaponCardStyle; } set { if (value == null || _WeaponCardStyle == value) return; _WeaponCardStyle = value; this.NotifyOfPropertyChange(nameof(WeaponCardStyle)); Save(); } }
