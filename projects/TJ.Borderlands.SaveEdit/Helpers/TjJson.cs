@@ -123,6 +123,10 @@ namespace TJ.Borderlands.SaveEdit
             using (var stringWriter = new StringWriter(CultureInfo.InvariantCulture))
             using (var writer = new JsonTextWriter(stringWriter))
             {
+                // Settings format is CRLF on every platform; without
+                // this the writer follows the OS newline and the
+                // document stops round-tripping byte-for-byte.
+                stringWriter.NewLine = "\r\n";
                 writer.Formatting = Formatting.Indented;
                 writer.Indentation = 2;
                 writer.IndentChar = ' ';

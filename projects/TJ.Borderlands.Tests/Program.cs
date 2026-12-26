@@ -4647,10 +4647,21 @@ private static void RunTpsStatTests()
             openVersion.Length > 0 && latestVersion.Length > 0 &&
             string.CompareOrdinal(openVersion, latestVersion) > 0 &&
             about.Contains("Header=\"What's new in v" + latestVersion + "\" IsExpanded=\"False\"");
+        // Unversioned staged notes (2026-12-26): before TJ picks
+        // the next version number, the staged expander is headed
+        // "Coming in the next update" instead of claiming a
+        // version. Same rule: it is the one open expander, the
+        // newest numbered entry sits closed under it, and the
+        // CHANGELOG [Unreleased] section carries the entries.
+        int openComingNext = System.Text.RegularExpressions.Regex.Matches(
+            about, "Header=\"Coming in the next update\" IsExpanded=\"True\"").Count;
+        bool openIsComingNext = unreleasedHasEntries &&
+            openComingNext == 1 && openNotes == 0 &&
+            about.Contains("Header=\"What's new in v" + latestVersion + "\" IsExpanded=\"False\"");
         Check(
             latestVersion.Length > 0 &&
-            (openIsLatest || openIsStagedNext) &&
-            openNotes == 1 &&
+            (openIsLatest || openIsStagedNext || openIsComingNext) &&
+            openNotes + openComingNext == 1 &&
             about.Contains("Header=\"What's new in v1.0\" IsExpanded=\"False\""),
             "updates page: patch notes collapsible, latest open");
 
