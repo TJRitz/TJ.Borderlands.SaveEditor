@@ -202,6 +202,99 @@ lines.append('        {')
 for k in sorted(basevals, key=lambda x: (int(x.split(':')[0]), int(x.split(':')[1]))):
     lines.append(f'            {{ {cs(k)}, {cs(basevals[k])} }},')
 lines.append('        };')
+
+# Root manufacturer/type, initializers, part scale/add effects,
+# elemental damage scalar parts (full ratio model).
+lines.append('        // Weapon root -> "manufacturer|type".')
+lines.append('        internal static readonly Dictionary<long, string> Roots =')
+lines.append('            new Dictionary<long, string>')
+lines.append('        {')
+typemap = {'weapon_ps':'Pistol','weapon_sg':'Shotgun','weapon_ar':'AssaultRifle','weapon_sm':'SMG','weapon_sr':'Sniper'}
+for root in sorted(native['items'], key=int):
+    it = native['items'][root]
+    lines.append(f'            {{ {root}, {cs(it["manufacturer"] + "|" + typemap.get(it["base_type"], ""))} }},')
+lines.append('        };')
+lines.append('')
+for name, table in (('TypeInitializers', native['type_initializers']),
+                    ('ManufacturerInitializers', native['manufacturer_initializers'])):
+    lines.append(f'        internal static readonly Dictionary<string, string> {name} =')
+    lines.append('            new Dictionary<string, string>')
+    lines.append('        {')
+    for k, vals in table.items():
+        joined = ';'.join(f'{a}={num(x)}' for a, x in sorted(vals.items()))
+        lines.append(f'            {{ {cs(k.lower())}, {cs(joined)} }},')
+    lines.append('        };')
+    lines.append('')
+attr2under = {'Damage':'weapon_damage','CritDamage':'weapon_damage_modifier_add_critical_hit',
+ 'FireRate':'weapon_fire_rate','ReloadSpeed':'weapon_reload_time','MagSize':'weapon_max_loaded_ammo',
+ 'Accuracy':'weapon_spread','ElementalPower':'weapon_damage_modifier_base_status_effect_damage',
+ 'ADSProficiency':'weapon_zoom_duration'}
+under2attr = {v:k for k,v in attr2under.items()}
+effects = {}
+elemental = {}
+for key, v in pr.items():
+    if ':' not in key:
+        continue
+    try:
+        root = int(key.split(':')[0])
+    except ValueError:
+        continue
+    if not (2 <= root <= 27):
+        continue
+    scales = collections.Counter()
+    adds = collections.Counter()
+    has_scale = collections.defaultdict(lambda: 1.0)
+    for e in v.get('weapon_attribute_effects', []):
+        attr = under2attr.get(e.get('attribute'))
+        if not attr:
+            continue
+        bm = e.get('use_mode_bitmask')
+        if bm is not None and not (int(bm) & 1):
+            continue
+        val = None
+        if e.get('constant') is not None:
+            try: val = float(e['constant'])
+            except (TypeError, ValueError): val = None
+        if val is None:
+            for ref in e.get('datatable_refs', []):
+                if ref.get('value') is not None:
+                    try: val = float(ref['value']); break
+                    except (TypeError, ValueError): pass
+        if e.get('modifier_type') in ('ScaleMultiply', 'ScaleSimple'):
+            has_scale[attr] *= 1.0 if val is None else val
+        elif e.get('modifier_type') in ('PreAdd', 'PostAdd'):
+            adds[attr] += 0.0 if val is None else val
+    parts_out = []
+    for attr, x in sorted(has_scale.items()):
+        if x != 1.0:
+            parts_out.append(f'S:{attr}={num(x)}')
+    for attr, x in sorted(adds.items()):
+        if x != 0:
+            parts_out.append(f'A:{attr}={num(x)}')
+    if parts_out:
+        effects[key] = ';'.join(parts_out)
+    if v['category'] == 'body_ele':
+        for m in v.get('weapon_stat_modifiers', []):
+            if m.get('source_aspect') == 'weapon_element_damage_scalar':
+                elemental[key] = float(m['constant'])
+lines.append('        // Part scale/add effects per stat, keyed')
+lines.append('        // "root:part", value "S:Attr=x;A:Attr=y".')
+lines.append('        internal static readonly Dictionary<string, string> PartEffects =')
+lines.append('            new Dictionary<string, string>')
+lines.append('        {')
+for k in sorted(effects, key=lambda x: (int(x.split(':')[0]), int(x.split(':')[1]))):
+    lines.append(f'            {{ {cs(k)}, {cs(effects[k])} }},')
+lines.append('        };')
+lines.append('')
+lines.append('        // Elemental body part -> damage scalar (0.8).')
+lines.append('        internal static readonly Dictionary<string, double> ElementalScalars =')
+lines.append('            new Dictionary<string, double>')
+lines.append('        {')
+for k in sorted(elemental, key=lambda x: (int(x.split(':')[0]), int(x.split(':')[1]))):
+    lines.append(f'            {{ {cs(k)}, {num(elemental[k])} }},')
+lines.append('        };')
+lines.append('')
+
 lines.append('    }')
 lines.append('}')
 

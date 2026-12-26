@@ -131,8 +131,80 @@ namespace TJ.Borderlands.SaveFormats
                     rarityScale = 1.0;
                 }
             }
-            string manufacturer;
-            ManufacturerKeys.TryGetValue(category, out manufacturer);
+            string rootInfo;
+            string manufacturer = null;
+            string weaponType = null;
+            if (Oak2StatData.Roots.TryGetValue(category, out rootInfo))
+            {
+                var fields = rootInfo.Split('|');
+                manufacturer = fields[0];
+                weaponType = fields.Length > 1
+                    ? fields[1].ToLowerInvariant() : null;
+            }
+            // Part scale/add effects and the elemental
+            // damage scalar, primary fire mode only (the
+            // extractor already filtered by use mode).
+            var scales = new Dictionary<string, double>();
+            var adds = new Dictionary<string, double>();
+            if (parts != null)
+            {
+                foreach (var part in parts)
+                {
+                    string key = category + ":" + part.PartId;
+                    string text;
+                    if (Oak2StatData.PartEffects.TryGetValue(
+                            key, out text))
+                    {
+                        foreach (var entry in text.Split(';'))
+                        {
+                            var eq = entry.IndexOf('=');
+                            double value;
+                            if (eq < 3 || double.TryParse(
+                                    entry.Substring(eq + 1),
+                                    NumberStyles.Float,
+                                    CultureInfo.InvariantCulture,
+                                    out value) == false)
+                            {
+                                continue;
+                            }
+                            var attr = entry.Substring(2, eq - 2);
+                            if (entry[0] == 'S')
+                            {
+                                double existing;
+                                scales.TryGetValue(attr, out existing);
+                                scales[attr] = (existing == 0
+                                    ? 1.0 : existing) * value;
+                            }
+                            else
+                            {
+                                double existing;
+                                adds.TryGetValue(attr, out existing);
+                                adds[attr] = existing + value;
+                            }
+                        }
+                    }
+                    double elemental;
+                    if (Oak2StatData.ElementalScalars.TryGetValue(
+                            key, out elemental))
+                    {
+                        double existing;
+                        scales.TryGetValue("Damage", out existing);
+                        scales["Damage"] = (existing == 0
+                            ? 1.0 : existing) * elemental;
+                    }
+                }
+            }
+            string manInitText, typeInitText;
+            var manInit = manufacturer != null &&
+                Oak2StatData.ManufacturerInitializers.TryGetValue(
+                    manufacturer, out manInitText)
+                ? ParsePairs(manInitText)
+                : new Dictionary<string, double>();
+            var typeInit = weaponType != null &&
+                Oak2StatData.TypeInitializers.TryGetValue(
+                    weaponType, out typeInitText)
+                ? ParsePairs(typeInitText)
+                : new Dictionary<string, double>();
             var ratios = new Dictionary<string, double>();
             foreach (var pair in Oak2StatData.Stats)
             {
@@ -150,9 +222,35 @@ namespace TJ.Borderlands.SaveFormats
                 }
                 double delta = pts * rarityScale *
                     pair.Value.Scalar * multiplier;
-                ratios[pair.Key] = pair.Value.Invert == true
+                if (pair.Key == "CritDamage")
+                {
+                    // Critical damage is additive.
+                    double manAdd, typeAdd, partAdd;
+                    manInit.TryGetValue("CritDamage", out manAdd);
+                    typeInit.TryGetValue("CritDamage", out typeAdd);
+                    adds.TryGetValue("CritDamage", out partAdd);
+                    ratios[pair.Key] = 1.0 + delta + manAdd +
+                        typeAdd + partAdd;
+                    continue;
+                }
+                double ratio = pair.Value.Invert == true
                     ? 1.0 - delta
                     : 1.0 + delta;
+                double scale;
+                if (scales.TryGetValue(pair.Key, out scale))
+                {
+                    ratio *= scale;
+                }
+                double init;
+                if (manInit.TryGetValue(pair.Key, out init))
+                {
+                    ratio *= init;
+                }
+                if (typeInit.TryGetValue(pair.Key, out init))
+                {
+                    ratio *= init;
+                }
+                ratios[pair.Key] = ratio;
             }
             return ratios;
         }
@@ -217,7 +315,6 @@ namespace TJ.Borderlands.SaveFormats
             var thresholds = Thresholds(category);
             string best = null;
             double bestPriority = double.MinValue;
-            bool bestIsSingle = false;
             foreach (var row in strategy.Names)
             {
                 var fields = row.Split('|');
@@ -249,14 +346,10 @@ namespace TJ.Borderlands.SaveFormats
                 double priority;
                 double.TryParse(fields[2], NumberStyles.Float,
                     CultureInfo.InvariantCulture, out priority);
-                bool isSingle = kind == "single";
-                if (priority > bestPriority ||
-                    (priority == bestPriority && isSingle &&
-                     bestIsSingle == false))
+                if (priority > bestPriority)
                 {
                     best = fields[3];
                     bestPriority = priority;
-                    bestIsSingle = isSingle;
                 }
             }
             return best;
@@ -336,8 +429,7 @@ namespace TJ.Borderlands.SaveFormats
             }
             string rarity, namedTitle;
             RarityComponent(category, parts, out rarity, out namedTitle);
-            if (namedTitle != null &&
-                (rarity == "Legendary" || rarity == "Pearl"))
+            if (namedTitle != null)
             {
                 return namedTitle;
             }
