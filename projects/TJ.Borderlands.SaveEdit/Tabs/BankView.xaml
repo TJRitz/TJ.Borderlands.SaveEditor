@@ -387,11 +387,18 @@ Open a profile and its bank items show in this list."
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <ScrollViewer Grid.Column="0" Padding="4"
-                              HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto">
-                    <ContentControl x:Name="SelectedSlotHost" />
-                </ScrollViewer>
+                <DockPanel Grid.Column="0">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="8,4,8,8">
+                        <Button Content="Apply Best Legal Build"
+                                Visibility="{Binding Path=SelectedSlot.ShowGodRoll, Converter={StaticResource BooleanToVisibilityConverter1}, FallbackValue=Collapsed}" local:TjMessage.Attach="ApplyBestLegalBuild" />
+                        <Button Content="Parts Guide" Margin="8,0,0,0" local:TjMessage.Attach="OpenPartsGuide" />
+                    </StackPanel>
+                    <ScrollViewer Padding="4"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <ContentControl x:Name="SelectedSlotHost" />
+                    </ScrollViewer>
+                </DockPanel>
                 <!-- No stat card here (TJ, 2026-12-26): Backpack/Bank
                      are for swapping gear; stats live in the
                      Inventory/item-customization drawer. -->
