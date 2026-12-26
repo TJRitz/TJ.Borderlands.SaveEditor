@@ -9,6 +9,7 @@ those lines into that version's section.
 ## [Unreleased]
 
 ### Fixed
+- **Sync All cap is one choice again.** Picking a cap in the Sync All menu now unchecks the previous one, so UVHM and UVHM 72 OP8 never show checkmarks at the same time.
 - **Full trait lists in every dropdown.** Type, balance, manufacturer and part rows now show every trait they carry, wrapping in the box, instead of cutting the list off with a "+3 more" you cannot open.
 - **Compact stat card, parts stay visible.** The Backpack and Bank stat card is now a tight two-column card with smaller type and a capped height, so your part slots stay on screen while you edit instead of hiding under a half-panel card you had to scroll past. The TJ's Perfect line also reads normally again instead of stacking its label one letter at a time.
 

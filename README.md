@@ -38,6 +38,7 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Sync All cap is one choice again.** Picking a cap unchecks the previous one; two caps never show checkmarks at once.
 - **Full trait lists in every dropdown.** Type, balance, manufacturer and part rows show every trait, wrapping in the box, with no "+3 more" truncation.
 - **Compact stat card, parts stay visible.** The Backpack and Bank stat card is a tight two-column card with smaller type and a capped height, so your part slots stay on screen while you edit, and the TJ's Perfect line reads normally instead of stacking one letter at a time.
 - **Cleaner Backpack + Bank layout at every window size.** The top toolbar pickers stay fully visible beside the theme title, which now scales inside its own capped box instead of clipping them, the backpack and bank panels share the window evenly with a slim transfer strip between them, each side gives its part editor more width than its item list, and an empty backpack or bank says what belongs there instead of showing a blank void. Fullscreen, windowed, or small, the page adapts instead of truncating.

@@ -759,6 +759,10 @@ namespace TJ.Borderlands.SaveEdit
             this.NotifyOfPropertyChange(nameof(SyncAllPlaythroughNormal));
             this.NotifyOfPropertyChange(nameof(SyncAllPlaythroughTvhm));
             this.NotifyOfPropertyChange(nameof(SyncAllPlaythroughUvhm));
+            // Uvhm72 was missing here, so its menu checkmark
+            // never refreshed and two caps looked checked at
+            // once (TJ, 2026-12-26). Radio: exactly one tick.
+            this.NotifyOfPropertyChange(nameof(SyncAllPlaythroughUvhm72));
             this.NotifyOfPropertyChange(nameof(SyncAllPlaythroughCustom));
             this.NotifyOfPropertyChange(nameof(IsSyncAllCustom));
             this.NotifyOfPropertyChange(nameof(SyncAllCustomLevelValue));
