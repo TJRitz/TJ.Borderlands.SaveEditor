@@ -176,6 +176,10 @@ namespace TJ.Borderlands.SaveEdit
                 "are counted, and stacking a part stacks whatever it adds.");
             this.WeaponCard.Add("Item Level", this._Level.ToString(),
                 "Higher level scales the item's damage and stats.");
+            foreach (var stat in this._Item.CardStats)
+            {
+                this.WeaponCard.Add(stat.Label, stat.Value, stat.Detail);
+            }
             var counts = new System.Collections.Generic.Dictionary<string, int>();
             foreach (var row in this.PartRows)
             {

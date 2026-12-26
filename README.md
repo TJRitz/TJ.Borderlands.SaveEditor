@@ -4,7 +4,7 @@
 
 ## Help fund Borderlands 4 Super Deluxe for the editor
 
-TJ's Borderlands Save Editor already supports Borderlands 1, 2, Pre-Sequel, 3, Wonderlands, and 4. Borderlands 4 parts, items, rarity, and named legendary names are already in. The last gap is generated weapon prefixes and full card stats, and the DLC items need the DLC data.
+TJ's Borderlands Save Editor already supports Borderlands 1, 2, Pre-Sequel, 3, Wonderlands, and 4. Borderlands 4 parts, items, rarity, named legendary names, generated weapon names and card stats are already in. The DLC items still need the DLC data.
 
 Buying Super Deluxe lets the editor support its DLC items and data directly, extracted from a copy TJ owns. Super Deluxe is $42.89 on sale through January 4, or about $45.46 with tax. One supporter has already donated $15, leaving only $30.46 to go. The Ko-fi goal is set to $35 to cover payment-processing fees, so seven people giving $5 would finish it.
 
@@ -248,6 +248,7 @@ Yes. Donations are welcome at paypal.me/TerryRitzXO, nobody is forced to pay.
 - The Kiss Land title font was made by QMM / Alexander.
 - Borderlands 4 save editing is possible because **Matt Lohrke** and **jczito** sacrificed their own Borderlands 4 character and profile saves to build and prove it against. Thank you both.
 - Borderlands 4 part names come from the **bl4** project by **monokrome** and the bl4 Contributors — https://github.com/monokrome/bl4 — used under the BSD 2-Clause License (copyright notice and license in `Oak2PartNames.cs`). Thank you.
+- Borderlands 4 weapon stat data was extracted by **SuperExboom**, who shared the in-game data values for this editor to use. Thank you.
 - The fork is **free**. Nobody is forced to pay. Donations are welcome: [PayPal](https://www.paypal.me/TerryRitzXO).
 - Made with love by TJ ❤️
 

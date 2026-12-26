@@ -163,9 +163,7 @@ namespace TJ.Borderlands.SaveFormats
         // Generated prefix/base name proven by the parts
         // (shield augment words, enhancement stat prefix
         // and core name), a gun's licensed-part prefix
-        // word, or null. The stat prefix and title need
-        // stat-point data no clean table provides, so
-        // they stay blank rather than guessed.
+        // word, or null.
         public string GeneratedName
         {
             get
@@ -174,6 +172,33 @@ namespace TJ.Borderlands.SaveFormats
                     ? Oak2PartNames.GeneratedName(
                           this.TypeId, this.Parts)
                     : null;
+            }
+        }
+        // Full generated weapon name: licensed-part prefix
+        // + stat prefix + barrel title, or the named
+        // legendary/pearl name alone. Null when the data
+        // cannot prove a name; never guessed.
+        public string FullName
+        {
+            get
+            {
+                return this.HasHeader == true
+                    ? Oak2WeaponStats.FullName(
+                          this.TypeId, this.Parts)
+                    : null;
+            }
+        }
+        // Computed card stat lines for a weapon (fire
+        // rate, magazine, and every stat its parts move),
+        // empty for non-weapons.
+        public System.Collections.Generic.List<Oak2CardStat> CardStats
+        {
+            get
+            {
+                return this.HasHeader == true
+                    ? Oak2WeaponStats.CardStats(
+                          this.TypeId, this.Parts, this.Rarity)
+                    : new System.Collections.Generic.List<Oak2CardStat>();
             }
         }
         public List<Oak2ItemPart> Parts { get; private set; }
@@ -209,8 +234,10 @@ namespace TJ.Borderlands.SaveFormats
             get
             {
                 var text = this.HasHeader == true
-                    ? ((this.DisplayName ?? this.GeneratedName) != null
-                          ? (this.DisplayName ?? this.GeneratedName) + " · "
+                    ? ((this.FullName ?? this.DisplayName ??
+                        this.GeneratedName) != null
+                          ? (this.FullName ?? this.DisplayName ??
+                             this.GeneratedName) + " · "
                           : "") +
                       (this.Rarity != null ? this.Rarity + " " : "") +
                       (this.TypeName ?? "Item Type " + this.TypeId) +

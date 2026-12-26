@@ -102,7 +102,53 @@ internal static partial class Program
         RunBl4PanelTests();
         RunBl4RegistrationTests();
         RunBl4WiringStaticTests();
+        RunBl4WeaponNameTests();
         RunBl4CorpusTests();
+    }
+
+    private static System.Collections.Generic.List<Oak2ItemPart> Bl4Parts(
+        params long[] ids)
+    {
+        var parts = new System.Collections.Generic.List<Oak2ItemPart>();
+        foreach (var id in ids)
+        {
+            parts.Add(new Oak2ItemPart { PartId = id });
+        }
+        return parts;
+    }
+
+    private static void RunBl4WeaponNameTests()
+    {
+        // Named legendary component suppresses prefixes and
+        // is the whole name (root 2, comp 54 = Zipper).
+        Check(Oak2WeaponStats.FullName(2, Bl4Parts(54, 8, 42)) == "Zipper",
+            "BL4 weapon name: named legendary keeps its own name alone");
+        // Barrel title from barrel part (root 2, barrel 8).
+        Check(Oak2WeaponStats.Title(2, Bl4Parts(95, 8)) == "Bonn-91",
+            "BL4 weapon name: barrel title resolves from the barrel part");
+        // Stat points sum from parts (root 2 grip 42 = Damage +1).
+        var points = Oak2WeaponStats.StatPoints(2, Bl4Parts(42, 42, 43));
+        Check(points.ContainsKey("Damage") && points["Damage"] == 2 &&
+              points.ContainsKey("FireRate") && points["FireRate"] == 1,
+            "BL4 weapon stats: part stat points sum, stacked parts included");
+        // Ratios move with points and rarity; inverted stats
+        // move below 1.0.
+        var ratios = Oak2WeaponStats.StatRatios(
+            2, Bl4Parts(42, 42, 44), "Common");
+        Check(ratios["Damage"] > 1.0 && ratios["ReloadSpeed"] < 1.0,
+            "BL4 weapon stats: ratios rise for damage and fall for reload time");
+        // Full generated name carries the barrel title and
+        // never invents a word for an unknown root.
+        var full = Oak2WeaponStats.FullName(2, Bl4Parts(95, 8, 42));
+        Check(full != null && full.EndsWith("Bonn-91") &&
+              Oak2WeaponStats.FullName(9999, Bl4Parts(1)) == null,
+            "BL4 weapon name: generated name ends with the barrel title, unknown roots stay blank");
+        // Card stats: moved stats appear, unmoved stay out.
+        var card = Oak2WeaponStats.CardStats(
+            2, Bl4Parts(95, 8, 42), "Common");
+        Check(card.Exists(s => s.Label == "Damage") &&
+              card.Exists(s => s.Label == "Critical Damage") == false,
+            "BL4 card stats: moved stats listed, unmoved stats omitted");
     }
 
     private static void RunBl4YamlTests()

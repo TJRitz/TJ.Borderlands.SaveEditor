@@ -6,6 +6,11 @@ in-app Updates page (`Tabs/AboutView.xaml`), the release notes in
 change lands, add it under **Unreleased** first; when a version ships, move
 those lines into that version's section.
 
+## [Unreleased]
+
+### Added
+- **Added generated Borderlands 4 weapon names and card stats.** You can see a gun's full generated name — licensed-part prefix, stat prefix and barrel title together — in your inventory and bank, and its weapon card shows fire rate, magazine and every stat its parts move, like damage, critical damage, reload time and spread. Named legendary and pearl guns keep their own names, and anything the data cannot prove stays blank instead of being invented. Borderlands 4 weapon stat data was extracted by SuperExboom, who shared the in-game data values for this editor to use — thank you. Part names still come from the bl4 project by monokrome and the bl4 Contributors under the BSD 2-Clause License.
+
 ## [1.7.0] - 2026-12-25
 
 ### Added

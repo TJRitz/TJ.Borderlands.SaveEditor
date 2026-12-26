@@ -96,7 +96,15 @@
         <StackPanel Grid.Row="3"
                     Margin="4">
                                                 
-                                                                                                <Expander Header="What's new in v1.7.0" IsExpanded="True" Margin="0,4,0,4">
+                                                                                                <Expander Header="Coming in the next update" IsExpanded="True" Margin="0,4,0,4">
+                <StackPanel Margin="4,2,0,0">
+                    <TextBlock Text="Borderlands 4 Weapon Names And Card Stats" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                        <Run Text="— Added generated Borderlands 4 weapon names and card stats. You can see a gun's full generated name — licensed-part prefix, stat prefix and barrel title together — in your inventory and bank, and its weapon card shows fire rate, magazine and every stat its parts move. Named legendary and pearl guns keep their own names. Anything the data cannot prove stays blank instead of being invented. Weapon stat data extracted by SuperExboom; thank you." />
+                    </TextBlock>
+                </StackPanel>
+                                                </Expander>
+<Expander Header="What's new in v1.7.0" IsExpanded="False" Margin="0,4,0,4">
                 <StackPanel Margin="4,2,0,0">
                                                             <TextBlock Text="ShadowEvil Community Theme" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
@@ -1214,6 +1222,8 @@
             <Run Text="Borderlands 4 save editing is possible because " /><Run Text="Matt Lohrke" FontWeight="Bold" /><Run Text=" and " /><Run Text="jczito" FontWeight="Bold" /><Run Text=" sacrificed their own Borderlands 4 character and profile saves for me to build and prove it against. I don't own Borderlands 4, so without them there would be nothing to test on — thank you both." />
             <LineBreak />
             <Run Text="Borderlands 4 part names come from the " /><Run Text="bl4" FontWeight="Bold" /><Run Text=" project by " /><Run Text="monokrome" FontWeight="Bold" /><Run Text=" and the bl4 Contributors, used under the BSD 2-Clause License — thank you." />
+            <LineBreak />
+            <Run Text="Borderlands 4 weapon stat data was extracted by " /><Run Text="SuperExboom" FontWeight="Bold" /><Run Text=", who shared the in-game data values for this editor to use — thank you." />
         </TextBlock>
         <TextBlock Grid.Row="10"
                    TextWrapping="Wrap"
