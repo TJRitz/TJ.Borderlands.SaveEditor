@@ -38,6 +38,7 @@ Your saves are backed up automatically before anything writes, so you do not hav
 
 ## What's new in this fork
 
+- **Uniform buttons everywhere.** One height, even spacing, grouped widths across the top bar, second row and dialogs.
 - **Sync All menu cleaned up.** No stray number row; Normal, TVHM, UVHM, UVHM 72 OP8, Level slider, OP slider, Sync now.
 - **Sync All cap is one choice again.** Picking a cap unchecks the previous one; two caps never show checkmarks at once.
 - **Full trait lists in every dropdown.** Type, balance, manufacturer and part rows show every trait, wrapping in the box, with no "+3 more" truncation.

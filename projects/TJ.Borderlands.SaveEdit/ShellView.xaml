@@ -110,7 +110,7 @@
                      does apply. LayoutLint Rule T flags the trap. -->
                 <Style TargetType="{x:Type local:TjDropDownButton}" BasedOn="{StaticResource {x:Type local:TjDropDownButton}}">
                     <Setter Property="Height" Value="32" />
-                    <Setter Property="MinWidth" Value="104" />
+                    <Setter Property="MinWidth" Value="100" />
                     <Setter Property="Padding" Value="6,3" />
                     <Setter Property="Margin" Value="0,0,6,0" />
                     <Setter Property="FontSize" Value="12" />
@@ -215,7 +215,7 @@
                       SelectionChanged="OnSectionPickerSelectionChanged"
                       Width="148"
                       IsEditable="False"
-                      Margin="8,0,0,0"
+                      Margin="0,0,6,0" Height="32"
                       VerticalAlignment="Center"
                       Focusable="False"
                       Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=IsNavigationDropdown, Converter={StaticResource BooleanToVisibilityConverter1}}"
@@ -255,8 +255,8 @@
                       SelectedIndex="{Binding Path=InventoryViewIndex, Mode=TwoWay}"
                       Width="148"
                       IsEditable="False"
-                      Margin="8,2,0,2"
-                      VerticalAlignment="Stretch"
+                      Margin="0,0,6,0" Height="32"
+                      VerticalAlignment="Center"
                       Focusable="False"
                       Background="{DynamicResource TjControlBackground}"
                       Foreground="{DynamicResource TjText}"
@@ -293,7 +293,7 @@
                       IsEnabled="{Binding Path=IsGameSwitcherEnabled}"
                       Width="148"
                       IsEditable="False"
-                      Margin="8,0,0,0"
+                      Margin="0,0,6,0" Height="32"
                       VerticalAlignment="Center"
                       Focusable="False"
                       Background="{DynamicResource TjControlBackground}"
@@ -318,7 +318,7 @@
                       Height="32"
                       FontSize="12"
                       IsEditable="False"
-                      Margin="8,0,0,0"
+                      Margin="0,0,6,0"
                       VerticalAlignment="Center"
                       Focusable="False"
                       Background="{DynamicResource TjControlBackground}"

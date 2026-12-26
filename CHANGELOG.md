@@ -9,6 +9,7 @@ those lines into that version's section.
 ## [Unreleased]
 
 ### Fixed
+- **Uniform buttons everywhere.** Top bar, second row and dialogs share one button height, even spacing and grouped widths, and the Backpack picker no longer stretches taller than its neighbors.
 - **Sync All menu cleaned up.** The stray bare number row under the UVHM options is gone; the menu is Normal, TVHM, UVHM, UVHM 72 OP8, the Level slider (moving it picks Custom), the OP slider, and Sync now.
 - **Sync All cap is one choice again.** Picking a cap in the Sync All menu now unchecks the previous one, so UVHM and UVHM 72 OP8 never show checkmarks at the same time.
 - **Full trait lists in every dropdown.** Type, balance, manufacturer and part rows now show every trait they carry, wrapping in the box, instead of cutting the list off with a "+3 more" you cannot open.
