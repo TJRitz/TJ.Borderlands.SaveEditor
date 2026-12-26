@@ -5173,8 +5173,8 @@ private static void RunTpsStatTests()
             Check(
                 File.ReadAllText(root + "/Tabs/InventorySectionView.xaml.cs").Contains("LogicalTreeHelper.GetParent") &&
                 secAt >= 0 && viewAt > secAt && gameAt > viewAt &&
-                shellXamlPicker.Contains("VerticalAlignment=\"Stretch\""),
-                "1.0.12: drag ancestor walk survives text runs; view picker between section and game pickers, stretched to match");
+                shellXamlPicker.Contains("x:Name=\"InventoryViewPicker\"") && shellXamlPicker.Contains("Height=\"32\""),
+                "1.0.12: drag ancestor walk survives text runs; view picker between section and game pickers, uniform 32 height (TJ 2026-12-26, no stretch)");
             var shellXaml2 = File.ReadAllText(root + "/ShellView.xaml");
             var shellVmProto = File.ReadAllText(root + "/ShellViewModel.cs");
             Check(
