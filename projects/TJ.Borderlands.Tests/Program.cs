@@ -504,6 +504,11 @@ private static void RunTpsStatTests()
             Check(godRoll.PerfectNote != null &&
                     godRoll.PerfectNote.IndexOf("TJ's Perfect", StringComparison.Ordinal) >= 0,
                 "TPS: Perfect match counting runs (" + godRoll.PerfectNote + ")");
+            var perfectLine = GodRollAnalyzer.ToStatLines(godRoll)
+                .FirstOrDefault(l => l.Label == "TJ's Perfect");
+            Check(perfectLine != null && string.IsNullOrEmpty(perfectLine.Value) &&
+                    perfectLine.Detail == godRoll.PerfectNote,
+                "stat card: TJ's Perfect note rides in Detail, never the value column (letter-stack bug)");
             // Piercing Rounds counts toward Perfect in TPS.
             var perfect = new BaseWeapon(reddy)
             {
@@ -1163,6 +1168,9 @@ private static void RunTpsStatTests()
             Console.WriteLine("  type text: " + dahlAr);
             Check(dahlAr != null && dahlAr.IndexOf("shots/s", StringComparison.Ordinal) >= 0,
                 "type row carries fire-rate trait");
+            Check(dahlAr != null && dahlAr.IndexOf(" more", StringComparison.Ordinal) < 0 &&
+                    jakobsSniper.IndexOf(" more", StringComparison.Ordinal) < 0,
+                "dropdown trait lists are never truncated with +N more");
 
             // Manufacturer: signature traits + plain maker-bonus line.
             var jakobs = GearStatEngine.DescribeManufacturerEffects(

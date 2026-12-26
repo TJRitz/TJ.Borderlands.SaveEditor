@@ -648,9 +648,13 @@ namespace TJ.Borderlands.SaveEdit
             {
                 lines.Add(new GearStatLine
                 {
+                    // The note is a sentence, so it rides in
+                    // Detail under the label; putting it in
+                    // Value starved the label column to one
+                    // letter wide (TJ screenshot 2026-12-26).
                     Label = "TJ's Perfect",
-                    Value = result.PerfectNote,
-                    Detail = string.Empty,
+                    Value = string.Empty,
+                    Detail = result.PerfectNote,
                 });
             }
 

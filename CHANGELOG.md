@@ -8,6 +8,10 @@ those lines into that version's section.
 
 ## [Unreleased]
 
+### Fixed
+- **Full trait lists in every dropdown.** Type, balance, manufacturer and part rows now show every trait they carry, wrapping in the box, instead of cutting the list off with a "+3 more" you cannot open.
+- **Compact stat card, parts stay visible.** The Backpack and Bank stat card is now a tight two-column card with smaller type and a capped height, so your part slots stay on screen while you edit instead of hiding under a half-panel card you had to scroll past. The TJ's Perfect line also reads normally again instead of stacking its label one letter at a time.
+
 ### Added
 - **Added generated Borderlands 4 weapon names and card stats.** You can see a gun's full generated name — licensed-part prefix, stat prefix and barrel title together — in your inventory and bank, and its weapon card shows fire rate, magazine and every stat its parts move, like damage, critical damage, reload time and spread. Named legendary and pearl guns keep their own names, and anything the data cannot prove stays blank instead of being invented. Borderlands 4 weapon stat data was extracted by SuperExboom, who shared the in-game data values for this editor to use — thank you. Part names still come from the bl4 project by monokrome and the bl4 Contributors under the BSD 2-Clause License.
 

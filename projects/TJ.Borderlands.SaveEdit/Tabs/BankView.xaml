@@ -413,10 +413,10 @@ Open a profile and its bank items show in this list."
                             <Run Text="Stat Card — " />
                             <Run Text="{Binding Path=SelectedSlot.DisplayName, Mode=OneWay}" />
                         </TextBlock>
-                        <ScrollViewer MaxHeight="300"
+                        <ScrollViewer MaxHeight="185"
                                       VerticalScrollBarVisibility="Auto"
                                       Margin="0,6,0,0">
-                            <local:WeaponCardView DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
+                            <local:WeaponCardView MaxWidth="640" HorizontalAlignment="Left" DataContext="{Binding Path=SelectedSlot.WeaponCard}" />
                         </ScrollViewer>
                         <TextBlock Text="{Binding Path=SelectedSlot.StatNote}"
                                    Foreground="{DynamicResource TjTextMuted}"

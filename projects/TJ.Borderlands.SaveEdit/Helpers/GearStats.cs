@@ -3161,14 +3161,9 @@ namespace TJ.Borderlands.SaveEdit
                 return null;
             }
 
-            var shown = texts.Take(4).ToList();
-            var result = string.Join(" | ", shown.ToArray());
-            if (texts.Count > 4)
-            {
-                result += ", +" + (texts.Count - 4) + " more";
-            }
-
-            return result;
+            // Full trait list, no "+N more" truncation
+            // (TJ, 2026-12-26): the dropdown wraps instead.
+            return string.Join(" | ", texts.ToArray());
         }
 
         // Type, Balance and Manufacturer rows say what they do
@@ -3250,14 +3245,9 @@ namespace TJ.Borderlands.SaveEdit
                 return null;
             }
 
-            var shown = texts.Take(5).ToList();
-            var result = string.Join(" | ", shown.ToArray());
-            if (texts.Count > 5)
-            {
-                result += ", +" + (texts.Count - 5) + " more";
-            }
-
-            return result;
+            // Full trait list, no "+N more" truncation
+            // (TJ, 2026-12-26): the dropdown wraps instead.
+            return string.Join(" | ", texts.ToArray());
         }
 
         private static string DescribeBaseTrait(GearBaseValue baseValue)
@@ -3374,7 +3364,6 @@ namespace TJ.Borderlands.SaveEdit
                 .OrderByDescending(g => groupEffects[g.Key].Type == "scale" ? 1 : 0)
                 .ThenByDescending(g => Math.Abs(Median(g.Value)))
                 .ThenByDescending(g => g.Value.Count)
-                .Take(3)
                 .Select(g =>
                 {
                     var sample = groupEffects[g.Key];

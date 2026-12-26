@@ -3,43 +3,90 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="480">
-    <Border x:Name="CardBorder" CornerRadius="10" Padding="10"
-            BorderThickness="2" Margin="8,0,0,0">
+             mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="240">
+    <!-- Compact stat card (TJ, 2026-12-26): parts editing is
+         primary, the card is secondary. Two stat columns,
+         small type, tight padding, empty detail/note rows
+         collapse instead of eating height. The value column
+         is capped and wraps so a long value can never starve
+         the label column into one-letter-wide stacking
+         (the TJ's Perfect letter-stack bug). -->
+    <Border x:Name="CardBorder" CornerRadius="8" Padding="7,5,7,5"
+            BorderThickness="2" Margin="4,0,0,0">
         <StackPanel>
             <TextBlock x:Name="TitleText" Text="{Binding Path=Title}"
-                       FontWeight="Bold" FontSize="16" TextWrapping="Wrap" />
+                       FontWeight="Bold" FontSize="14" TextWrapping="Wrap" />
             <TextBlock x:Name="SubtitleText" Text="{Binding Path=Subtitle}"
-                       TextWrapping="Wrap" Margin="0,2,0,6" Opacity="0.85" />
+                       FontSize="11" TextWrapping="Wrap" Margin="0,1,0,3" Opacity="0.85">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=Subtitle}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
             <ItemsControl ItemsSource="{Binding Path=Lines}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Grid Margin="0,2,0,2">
+                        <Grid Margin="0,1,6,1">
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="24" />
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="17" />
+                                <ColumnDefinition Width="*" MinWidth="52" />
+                                <ColumnDefinition Width="Auto" MaxWidth="150" />
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Path=Icon}"
-                                       FontSize="14" VerticalAlignment="Center" />
+                                       FontSize="11" VerticalAlignment="Center" />
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding Path=Label}"
-                                       TextWrapping="Wrap" VerticalAlignment="Center" />
+                                       FontSize="12" TextWrapping="Wrap"
+                                       VerticalAlignment="Center" />
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Path=Value}"
-                                       FontWeight="Bold" Margin="10,0,0,0"
+                                       FontSize="12" FontWeight="Bold" Margin="6,0,0,0"
+                                       TextWrapping="Wrap" TextAlignment="Right"
                                        VerticalAlignment="Center" />
                             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                                        Text="{Binding Path=Detail}" TextWrapping="Wrap"
-                                       Opacity="0.8" FontSize="12" />
+                                       Opacity="0.8" FontSize="11">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Path=Detail}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Path=Detail}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <TextBlock x:Name="NoteText" Text="{Binding Path=Note}"
-                       TextWrapping="Wrap" Margin="0,10,0,0" Opacity="0.8" FontSize="12" />
+                       TextWrapping="Wrap" Margin="0,4,0,0" Opacity="0.8" FontSize="11">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=Note}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </StackPanel>
     </Border>
 </UserControl>
