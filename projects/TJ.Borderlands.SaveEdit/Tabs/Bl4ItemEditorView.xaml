@@ -15,15 +15,15 @@
     <Grid Margin="4">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="340" />
         </Grid.ColumnDefinitions>
         <Grid.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </Grid.Resources>
-        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"
-                      Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
-        </ScrollViewer>
+        <local:StatDrawerOverlay Panel.ZIndex="10">
+            <local:StatDrawerOverlay.DrawerContent>
+                <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
+            </local:StatDrawerOverlay.DrawerContent>
+        </local:StatDrawerOverlay>
     <StackPanel Grid.Column="0" Margin="4">
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />

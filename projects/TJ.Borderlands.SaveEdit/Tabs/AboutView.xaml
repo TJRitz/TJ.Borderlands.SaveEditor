@@ -100,11 +100,11 @@
                 <StackPanel Margin="4,2,0,0">
                     <TextBlock Text="Stat Card Drawer" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
-                        <Run Text="— Stats moved into a right-side slide-out drawer mirroring the save drawer. Open it for full-height stats, close it and parts get the whole panel. It remembers open or closed and updates live as you change parts." />
+                        <Run Text="— Backpack, Bank and Backpack + Bank are for swapping gear, so they carry no stat card at all now. Stats live in a smooth right-side slide-out drawer where you customize: the Hybrid builder, the Borderlands 4 and Borderlands 3/Wonderlands item editors, Borderlands 1 inventory and Browse Gear. Open it for full-height stats, close it and parts get the whole panel. It remembers open or closed, updates live as you change parts, and slides without the lag or glitch." />
                     </TextBlock>
                     <TextBlock Text="Compact Stat Card" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
-                        <Run Text="— The Backpack and Bank stat card is compact now: two stat columns, smaller type, capped height, so your part slots stay visible while you edit. The TJ's Perfect line reads normally again instead of stacking one letter at a time. Type, balance, manufacturer and part dropdowns now show their full trait lists, wrapping in the box, with no +3 more truncation. The Sync All cap menu is a single choice again, so two caps never show checkmarks at once." />
+                        <Run Text="— The stat card is compact now: two stat columns and smaller type. The TJ's Perfect line reads normally again instead of stacking one letter at a time. Type, balance, manufacturer and part dropdowns now show their full trait lists, wrapping in the box, with no +3 more truncation. The Sync All cap menu is a single choice again, so two caps never show checkmarks at once." />
                     </TextBlock>
                     <TextBlock Text="Borderlands 4 Weapon Names And Card Stats" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource TjAccent}" Margin="0,8,0,2" />
                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">

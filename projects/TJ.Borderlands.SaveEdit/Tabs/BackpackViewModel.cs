@@ -544,18 +544,6 @@ namespace TJ.Borderlands.SaveEdit
         // opens the menu instead, because no cap is saved yet.
         // The cap itself lives in SettingsViewModel so both tabs
         // share it.
-        public bool IsStatDrawerOpen
-        {
-            get { return SettingsViewModel.CurrentStatDrawerOpen; }
-        }
-
-        public void ToggleStatDrawer()
-        {
-            SettingsViewModel.SetStatDrawerOpen(
-                SettingsViewModel.CurrentStatDrawerOpen == false);
-            this.NotifyOfPropertyChange(nameof(IsStatDrawerOpen));
-        }
-
         public string SyncAllCapLabel
         {
             get

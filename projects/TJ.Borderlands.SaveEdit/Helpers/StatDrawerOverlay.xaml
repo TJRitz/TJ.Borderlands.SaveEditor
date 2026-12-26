@@ -1,0 +1,77 @@
+<!-- Stat drawer overlay (TJ, 2026-12-26): stats slide over the
+     customization surface from the right. The slide animates
+     RenderTransform only, so the parts layout underneath never
+     reflows frame by frame (animating Width was the lag/glitch
+     TJ reported). Lives in Inventory/item-customization surfaces
+     only; Backpack/Bank swap views carry no stat card. -->
+<UserControl x:Class="TJ.Borderlands.SaveEdit.StatDrawerOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TJ.Borderlands.SaveEdit"
+             Width="380"
+             HorizontalAlignment="Right"
+             VerticalAlignment="Stretch"
+             CacheMode="BitmapCache">
+    <UserControl.RenderTransform>
+        <TranslateTransform X="400" />
+    </UserControl.RenderTransform>
+    <UserControl.Style>
+        <Style TargetType="UserControl">
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen}" Value="True">
+                    <Setter Property="IsHitTestVisible" Value="True" />
+                    <DataTrigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                 To="0" Duration="0:0:0.18">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseOut" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.EnterActions>
+                    <DataTrigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(TranslateTransform.X)"
+                                                 To="400" Duration="0:0:0.15">
+                                    <DoubleAnimation.EasingFunction>
+                                        <CubicEase EasingMode="EaseIn" />
+                                    </DoubleAnimation.EasingFunction>
+                                </DoubleAnimation>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </DataTrigger.ExitActions>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Style>
+    <Border Background="{DynamicResource TjSurface}"
+            BorderBrush="{DynamicResource TjBorder}"
+            BorderThickness="1,0,0,0"
+            Padding="10,8">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Stat Card"
+                           FontSize="15" FontWeight="Bold"
+                           Foreground="{DynamicResource TjAccent}"
+                           VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="✕" Width="32" Height="32"
+                        MinWidth="32" Padding="0"
+                        ToolTip="Close the stat drawer"
+                        Click="OnCloseClick" />
+            </Grid>
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <ContentPresenter Content="{Binding Path=DrawerContent, RelativeSource={RelativeSource AncestorType=local:StatDrawerOverlay}}" />
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

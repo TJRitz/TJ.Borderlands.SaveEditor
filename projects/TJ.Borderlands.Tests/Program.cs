@@ -5878,23 +5878,38 @@ private static void RunTpsStatTests()
                 "unified bar: one eight-button bar acting on the active panel (layout fork retired)");
             var baseWeaponVmGuardSrc = File.ReadAllText(shellRoot + "/Items/BaseWeaponViewModel.cs");
             var baseItemVmGuardSrc = File.ReadAllText(shellRoot + "/Items/BaseItemViewModel.cs");
+            var statDrawerOverlaySrc = File.ReadAllText(shellRoot + "/Helpers/StatDrawerOverlay.xaml");
+            var bl4ItemEditorGuardSrc = File.ReadAllText(shellRoot + "/Tabs/Bl4ItemEditorView.xaml");
+            var oakItemEditorGuardSrc = File.ReadAllText(shellRoot + "/Tabs/OakItemEditorView.xaml");
             Check(baseWeaponVmGuardSrc.Contains("GearStatEngine.ComputeWeapon") &&
                   baseItemVmGuardSrc.Contains("GearStatEngine.ComputeItem") &&
-                  backpackViewGuardSrc.Contains("Stat drawer") &&
-                  bankViewGuardSrc.Contains("Stat drawer"),
-                "Backpack/Bank editors show a live stat drawer for the selected gear");
+                  backpackViewGuardSrc.Contains("StatDrawerOverlay") == false &&
+                  bankViewGuardSrc.Contains("StatDrawerOverlay") == false &&
+                  backpackViewGuardSrc.Contains("WeaponCardView") == false &&
+                  bankViewGuardSrc.Contains("WeaponCardView") == false,
+                "swap views carry no stat card: Backpack/Bank are for trading gear (TJ 2026-12-26)");
+            Check(statDrawerOverlaySrc.Contains("RenderTransform.(TranslateTransform.X)") &&
+                  statDrawerOverlaySrc.Contains("DoubleAnimation") &&
+                  statDrawerOverlaySrc.Contains("Storyboard.TargetProperty=\"Width\"") == false &&
+                  bl4ItemEditorGuardSrc.Contains("StatDrawerOverlay") &&
+                  oakItemEditorGuardSrc.Contains("StatDrawerOverlay"),
+                "stat drawer slides on RenderTransform only, no Width animation reflow (lag/glitch fix)");
             var inventoryVmGuardSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionViewModel.cs");
             var inventoryViewGuardSrc = File.ReadAllText(shellRoot + "/Tabs/InventorySectionView.xaml");
             string bl1InventorySrc = File.ReadAllText(shellRoot + "/Tabs/Bl1InventoryView.xaml");
             Check(bl1InventorySrc.Contains("ToolTip=\"{Binding Path=SelectedItem.DisplayName") &&
                   bl1InventorySrc.Contains("Height=\"32\""),
                 "BL1 inventory wears the same uniform (32px controls, wrapping part combos)");
-            Check(inventoryViewGuardSrc.Contains("Slim transfer strip") &&
-                  backpackViewGuardSrc.Contains("Stat Card —"),
-                "overhaul: slim transfer strip, per-side stat cards");
+            Check(inventoryViewGuardSrc.Contains("Slim transfer strip"),
+                "overhaul: slim transfer strip between swap panels");
             Check(inventoryViewGuardSrc.Contains("DoTransferToBank") && inventoryViewGuardSrc.Contains("DoTransferToBackpack"),
                 "combined view: transfer strip moves gear both ways");
             var hybridViewGuardSrc = File.ReadAllText(shellRoot + "/Tabs/HybridView.xaml");
+            var gearBrowserGuardSrc = File.ReadAllText(shellRoot + "/Helpers/GearBrowserWindow.xaml");
+            Check(hybridViewGuardSrc.Contains("StatDrawerOverlay") &&
+                  bl1InventorySrc.Contains("StatDrawerOverlay") &&
+                  gearBrowserGuardSrc.Contains("StatDrawerOverlay"),
+                "stat drawer lives on customization surfaces: Hybrid, BL1 inventory, Gear Browser");
             Check(hybridVmGuardSrc.Contains("BodyPartEffects") &&
                   hybridVmGuardSrc.Contains("ItemMaterialPartEffects") &&
                   hybridViewGuardSrc.Contains("BodyPartEffects"),

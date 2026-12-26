@@ -211,7 +211,11 @@
             </GroupBox>
 
             <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
-            <GroupBox Header="Stat Card" Margin="0,6,0,0" Visibility="{Binding Source={x:Static local:SettingsViewModel.Current}, Path=StatDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter1}}">
+        </StackPanel>
+        </ScrollViewer>
+
+        <local:StatDrawerOverlay Grid.Row="0" Grid.RowSpan="4" Grid.Column="0" Grid.ColumnSpan="2" Panel.ZIndex="10">
+            <local:StatDrawerOverlay.DrawerContent>
                 <StackPanel>
                     <local:WeaponCardView DataContext="{Binding Path=WeaponCard}"
  />
@@ -229,8 +233,7 @@
                                 local:TjMessage.Attach="[Event Click] = [Action OpenPartsGuide]" />
                     </StackPanel>
                 </StackPanel>
-            </GroupBox>
-        </StackPanel>
-        </ScrollViewer>
+            </local:StatDrawerOverlay.DrawerContent>
+        </local:StatDrawerOverlay>
     </Grid>
 </UserControl>
