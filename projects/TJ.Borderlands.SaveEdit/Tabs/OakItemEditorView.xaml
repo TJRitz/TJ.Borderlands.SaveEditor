@@ -32,10 +32,10 @@
             <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
         </ScrollViewer>
     <StackPanel Grid.Column="0" Margin="0,0,16,0">
-        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
+        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
         <TextBlock Text="{Binding Path=SummaryText}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="20" />
         <Border Background="{DynamicResource TjSurface}"
                 BorderBrush="{DynamicResource TjBorder}"

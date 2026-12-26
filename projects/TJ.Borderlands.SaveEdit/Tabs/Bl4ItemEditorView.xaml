@@ -25,10 +25,10 @@
             <local:WeaponCardView DataContext="{Binding Path=WeaponCard}" />
         </ScrollViewer>
     <StackPanel Grid.Column="0" Margin="4">
-        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
         <StackPanel.Resources>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </StackPanel.Resources>
+        <Button Content="Stats" Height="32" MinWidth="88" Margin="0,0,0,6" HorizontalAlignment="Left" ToolTip="Stats — show or hide the stat drawer" local:TjMessage.Attach="[Event Click] = [Action ToggleStatDrawer]" />
         <TextBlock Text="Borderlands 4 Item Parts" FontWeight="Bold" FontSize="15" Margin="0,0,0,2" />
         <TextBlock Text="{Binding Path=Title}" FontWeight="Bold" Margin="0,0,0,2" TextWrapping="Wrap" />
         <TextBlock Text="{Binding Path=DetailText}" TextWrapping="Wrap" Margin="0,0,0,8"
