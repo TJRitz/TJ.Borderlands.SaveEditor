@@ -1912,20 +1912,6 @@
                             <TextBlock Text="{Binding Path=BodyPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=BodyPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=BodyPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -1940,20 +1926,6 @@
                             <TextBlock Text="{Binding Path=GripPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=GripPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=GripPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -1968,20 +1940,6 @@
                             <TextBlock Text="{Binding Path=BarrelPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=BarrelPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=BarrelPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -1996,20 +1954,6 @@
                             <TextBlock Text="{Binding Path=SightPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=SightPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=SightPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2024,20 +1968,6 @@
                             <TextBlock Text="{Binding Path=StockPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=StockPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=StockPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2052,20 +1982,6 @@
                             <TextBlock Text="{Binding Path=ElementalPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=ElementalPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=ElementalPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2080,20 +1996,6 @@
                             <TextBlock Text="{Binding Path=Accessory1PartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=Accessory1PartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=Accessory1PartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2108,20 +2010,6 @@
                             <TextBlock Text="{Binding Path=Accessory2PartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=Accessory2PartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=Accessory2PartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2136,20 +2024,6 @@
                             <TextBlock Text="{Binding Path=MaterialPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=MaterialPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=MaterialPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                         </Grid>
                         <Grid Margin="0,1">
@@ -2263,20 +2137,6 @@
                             <TextBlock Text="{Binding Path=AlphaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=AlphaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=AlphaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2291,20 +2151,6 @@
                             <TextBlock Text="{Binding Path=BetaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=BetaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=BetaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2319,20 +2165,6 @@
                             <TextBlock Text="{Binding Path=GammaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=GammaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=GammaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2347,20 +2179,6 @@
                             <TextBlock Text="{Binding Path=DeltaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=DeltaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=DeltaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2375,20 +2193,6 @@
                             <TextBlock Text="{Binding Path=EpsilonPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=EpsilonPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=EpsilonPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2403,20 +2207,6 @@
                             <TextBlock Text="{Binding Path=ZetaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=ZetaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=ZetaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2431,20 +2221,6 @@
                             <TextBlock Text="{Binding Path=EtaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=EtaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=EtaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2459,20 +2235,6 @@
                             <TextBlock Text="{Binding Path=ThetaPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=ThetaPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=ThetaPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">
@@ -2487,20 +2249,6 @@
                             <TextBlock Text="{Binding Path=ItemMaterialPartName}"
                                        Foreground="{DynamicResource TjText}"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="{Binding Path=ItemMaterialPartEffects}"
-                                       Foreground="{DynamicResource TjAccent}"
-                                       FontSize="11"
-                                       TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Path=ItemMaterialPartEffects}" Value="">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </StackPanel>
                     </Grid>
                     <Grid Margin="0,1">

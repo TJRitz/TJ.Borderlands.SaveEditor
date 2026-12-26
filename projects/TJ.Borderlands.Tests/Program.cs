@@ -5787,8 +5787,8 @@ private static void RunTpsStatTests()
             var pickerFxSrc = File.ReadAllText(shellRoot + "/Helpers/PickerBuilder.cs");
             Check(gearStatsSrc.Contains("DescribePartEffects") &&
                   gearStatsSrc.Contains("IntervalToRate") &&
-                  pickerFxSrc.Contains("GearStatEngine.DescribePartEffects"),
-                "BL2/TPS part rows describe effects in real percentages");
+                  pickerFxSrc.Contains("GearStatEngine.DescribePartEffects") == false,
+                "part rows name only; effects told once in drawer/guide");
             var themeManagerSrc = File.ReadAllText(shellRoot + "/Helpers/ThemeManager.cs");
             var settingsThemeSrc = File.ReadAllText(shellRoot + "/Tabs/SettingsViewModel.cs");
             var tpsThemeCount = Directory.GetFiles(shellRoot + "/Themes/PreSequel", "*.xaml").Length;
@@ -5860,8 +5860,8 @@ private static void RunTpsStatTests()
             var hybridVmGuardSrc = File.ReadAllText(shellRoot + "/Tabs/HybridViewModel.cs");
             var partConverterAt = hybridVmGuardSrc.IndexOf("class PartDisplayNameConverter", StringComparison.Ordinal);
             Check(partConverterAt >= 0 &&
-                  hybridVmGuardSrc.IndexOf("DescribePartEffects", partConverterAt, StringComparison.Ordinal) > partConverterAt,
-                "part rows say what the part does (PartDisplayNameConverter appends effects)");
+                  hybridVmGuardSrc.IndexOf("DescribePartEffects", partConverterAt, StringComparison.Ordinal) < 0,
+                "part rows name only (converter does not append effects)");
             Check(hybridVmGuardSrc.Contains("_UniversalWeaponAssetsNoNames") &&
                   hybridVmGuardSrc.Contains("universalNoNames.ExceptWith(nameParts)") &&
                   hybridVmGuardSrc.Contains("_UniversalItemAssetsNoNames"),

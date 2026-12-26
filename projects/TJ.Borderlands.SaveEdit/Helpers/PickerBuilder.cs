@@ -256,14 +256,10 @@ namespace TJ.Borderlands.SaveEdit
                 }
             }
 
-            // Part rows say what the part does (2026-12-04, the
-            // BL1 treatment extended to BL2/TPS): real percentages
-            // from the gear-stats data, appended after the name.
-            var effects = GearStatEngine.DescribePartEffects(path);
-            if (string.IsNullOrEmpty(effects) == false)
-            {
-                display += " — " + effects;
-            }
+            // TJ 2026-12-26: part rows show the name only.
+            // What a part does is told once, in the stat
+            // drawer and Parts Guide detail, never repeated
+            // under every part name in Backpack/Bank rows.
 
             return display;
         }

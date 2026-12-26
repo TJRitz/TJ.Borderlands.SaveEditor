@@ -3142,19 +3142,9 @@ namespace TJ.Borderlands.SaveEdit
                 return path;
             }
 
-            // Part rows say what the part does (Terry,
-            // 2026-12-04: the Backpack part dropdowns showed
-            // bare names — the effects append lived only in
-            // the WithDlc converter, which the Type/Balance
-            // combos use; the part combos use this one).
-            var display = HybridViewModel.FriendlyPartName(path);
-            var effects = GearStatEngine.DescribePartEffects(path);
-            if (string.IsNullOrEmpty(effects) == false)
-            {
-                display += " — " + effects;
-            }
-
-            return display;
+            // TJ 2026-12-26: name only; effects told once
+            // in the stat drawer / Parts Guide detail.
+            return HybridViewModel.FriendlyPartName(path);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
